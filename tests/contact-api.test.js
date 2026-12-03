@@ -322,3 +322,27 @@ test("rejects missing JSON content type", async () => {
   const res = await callHandler(req);
   assert.equal(res.statusCode, 415);
 });
+
+
+test("rejects accessor-backed request fields without invoking getters", async () => {
+  let invoked = false;
+  const body = {
+    name: "Test Customer",
+    email: "customer@example.com",
+    service: "Website development",
+    message: "I need a responsive website for my business."
+  };
+  Object.defineProperty(body, "email", {
+    enumerable: true,
+    get() { invoked = true; return "customer@example.com"; }
+  });
+  const res = await callHandler({ method: "POST", headers: { "content-type": "application/json" }, body });
+  assert.equal(res.statusCode, 400);
+  assert.equal(invoked, false);
+});
+
+test("rejects proxy-backed request records when reflection throws", async () => {
+  const body = new Proxy({}, { ownKeys() { throw new Error("blocked reflection"); } });
+  const res = await callHandler({ method: "POST", headers: { "content-type": "application/json" }, body });
+  assert.equal(res.statusCode, 400);
+});
