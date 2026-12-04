@@ -247,3 +247,7 @@ img,video{max-width:100%;height:auto}
 
 /* Control feedback and disabled states */
 :where(input,select,textarea)::placeholder{color:var(--muted);opacity:1}:where(button:disabled){opacity:.55;cursor:not-allowed}.primary:active,.secondary:active{transform:translateY(0)}
+
+/* Typography hierarchy and long-content resilience */
+:where(h1,h2,h3){text-wrap:balance}:where(p,li){text-wrap:pretty}.wrap,.hero-copy{min-width:0}
+
