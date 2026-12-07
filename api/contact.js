@@ -1,5 +1,26 @@
 const { randomBytes } = require("node:crypto");
 
+function readPlainRequestRecord(value) {
+  try {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return null;
+    if (Object.getOwnPropertySymbols(value).length) return null;
+    const descriptors = Object.getOwnPropertyDescriptors(value);
+    const keys = Object.keys(descriptors);
+    if (keys.length > 32) return null;
+    const record = Object.create(null);
+    for (const key of keys) {
+      const descriptor = descriptors[key];
+      if (!descriptor.enumerable || !Object.prototype.hasOwnProperty.call(descriptor, "value") || typeof descriptor.value !== "string") return null;
+      record[key] = descriptor.value;
+    }
+    return record;
+  } catch {
+    return null;
+  }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -17,17 +38,18 @@ module.exports = async function handler(req, res) {
   if (typeof req.body === "string" && Buffer.byteLength(req.body, "utf8") > 16 * 1024) {
     return res.status(413).json({ error: "Enquiry payload is too large." });
   }
-  if (req.body && typeof req.body === "object") {
-    let parsedSize;
-    try { parsedSize = Buffer.byteLength(JSON.stringify(req.body), "utf8"); }
+  let rawBody = req.body;
+  if (typeof rawBody === "string") {
+    try { rawBody = JSON.parse(rawBody); }
     catch { return res.status(400).json({ error: "Invalid enquiry data." }); }
-    if (parsedSize > 16 * 1024) {
-      return res.status(413).json({ error: "Enquiry payload is too large." });
-    }
   }
-  const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch { return {}; } })() : (req.body || {});
-  if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return res.status(400).json({ error: "Invalid enquiry data." });
+  const body = readPlainRequestRecord(rawBody);
+  if (!body) return res.status(400).json({ error: "Invalid enquiry data." });
+  let parsedSize;
+  try { parsedSize = Buffer.byteLength(JSON.stringify(body), "utf8"); }
+  catch { return res.status(400).json({ error: "Invalid enquiry data." }); }
+  if (parsedSize > 16 * 1024) {
+    return res.status(413).json({ error: "Enquiry payload is too large." });
   }
   if (Object.keys(body).length === 0) {
     return res.status(400).json({ error: "Enquiry cannot be empty." });
