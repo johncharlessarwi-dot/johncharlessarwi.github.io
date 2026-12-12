@@ -10,6 +10,8 @@
 
 # John Charles Sarwi — Developer Portfolio
 
+[![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+
 A responsive developer portfolio with GitHub project discovery, public activity, a GitHub Actions delivery activity feed, and a project enquiry form.
 
 **Website:** https://john-charles-sarwi-portfolio.vercel.app/  
