@@ -1,18 +1,52 @@
 (() => {
   const menu = document.getElementById("menu");
   const nav = document.getElementById("nav");
-  if (!menu || !nav) return;
-  const setOpen = open => {
-    nav.classList.toggle("open", open);
-    menu.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
-    menu.textContent = open ? "×" : "☰";
-  };
-  menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)));
-  document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
-  document.addEventListener("click", event => {
-    if (!nav.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+
+  if (menu && nav) {
+    const setOpen = open => {
+      nav.classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      menu.textContent = open ? "×" : "☰";
+    };
+    menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
+    document.addEventListener("click", event => {
+      if (!nav.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+    });
+    window.addEventListener("resize", () => { if (window.innerWidth > 680) setOpen(false); });
+  }
+
+  // Progressive enhancement: reveal content as it enters the viewport.
+  // Content remains visible when JavaScript, IntersectionObserver or motion support is unavailable.
+  const revealSelector = [
+    ".hero", ".page-hero", ".section", ".band", ".page-panel", ".path-card",
+    ".card", ".featured-case", ".resume-preview", ".faq-item", ".page-cta",
+    ".pricing-intro", ".pricing-table-wrap", ".profile-tile", ".product-tile"
+  ].join(",");
+  const revealItems = [...document.querySelectorAll(revealSelector)];
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach(item => item.classList.add("motion-reveal", "is-visible"));
+    return;
+  }
+
+  revealItems.forEach((item, index) => {
+    item.classList.add("motion-reveal");
+    if (item.matches(".profile-tile,.product-tile,.path-card,.page-panel,.card,.faq-item")) {
+      item.style.setProperty("--reveal-delay", `${(index % 4) * 65}ms`);
+    }
   });
-  window.addEventListener("resize", () => { if (window.innerWidth > 680) setOpen(false); });
+
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      currentObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -36px 0px", threshold: 0.08 });
+
+  revealItems.forEach(item => observer.observe(item));
 })();
