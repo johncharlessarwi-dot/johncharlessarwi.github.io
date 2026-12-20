@@ -31,7 +31,7 @@ async function api(path){
  if(path==="/users/"+USER)return data.profile||{public_repos:0,followers:0};
  if(path.startsWith("/users/"+USER+"/repos"))return Array.isArray(data.repos)?data.repos:[];
  if(path.startsWith("/users/"+USER+"/events/public"))return Array.isArray(data.events)?data.events:[];
- const match=path.match(/^\\/repos\\/[^/]+\\/([^/]+)\\/commits/);
+ const match=path.match(/^\/repos\/[^/]+\/([^/]+)\/commits/);
  if(match){const name=decodeURIComponent(match[1]);const commit=data.commits?.[name];return commit?[commit]:[]}
  throw Error("Unsupported GitHub data request.");
 }
