@@ -76,12 +76,15 @@ test("secondary GitHub feeds load only when their sections approach the viewport
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(app, /observeFeed\("projects"/);
+  assert.ok(app.includes('{rootMargin:"0px",threshold:0.01}'));
   assert.match(app, /observeFeed\("events"/);
   assert.match(app, /observeFeed\("deployments-list"/);
   assert.match(app, /observeFeed\("project-updates"/);
   assert.ok(!app.includes("scheduleSecondaryLoads"));
   const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(home, /id="sync" aria-live="polite">GITHUB PROFILE DATA/);
+  assert.ok(!home.includes("github-leaderboard.js"));
+  assert.match(home, /data-ranking-scope="tanzania"/);
   assert.doesNotMatch(home, /Connecting to GitHub/);
   assert.match(css, /content-visibility:auto/);
   assert.match(css, /contain-intrinsic-size:auto 850px/);
