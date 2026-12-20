@@ -53,3 +53,39 @@ for (const [width, height] of [[320, 568], [568, 320], [768, 1024], [1440, 900]]
     }
   });
 }
+
+test("about page has no horizontal overflow at an effective 200% zoom width", { skip: !chrome && !process.env.CI }, () => {
+  assert.ok(chrome, "Install Chrome or provide CHROME_BIN");
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "zoom-layout-"));
+  try {
+    const html = fs.readFileSync(path.join(root, "about.html"), "utf8");
+    const probe = `<script>
+      addEventListener("load", () => {
+        document.body.style.zoom = "200%";
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const doc = document.documentElement;
+          const overflow = doc.scrollWidth > doc.clientWidth + 1;
+          if (!overflow) parent.postMessage("zoom-layout-ok", "*");
+        }));
+      });
+    </script>`;
+    const base = pathToFileURL(root + path.sep).href;
+    const fixture = path.join(temp, "page.html");
+    fs.writeFileSync(fixture, html.replace(/<head>/i, '<head><base href="' + base + '">').replace("</body>", probe + "</body>"));
+    const frame = path.join(temp, "viewport.html");
+    fs.writeFileSync(frame, `<!doctype html><style>*{margin:0;border:0}</style>
+      <script>onmessage = event => { if (event.source === frames[0] && event.data === "zoom-layout-ok") document.body.dataset.zoomLayout = "ok"; };</script>
+      <iframe src="page.html" width="720" height="900"></iframe>`);
+    const result = spawnSync(chrome, [
+      "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
+      "--disable-background-networking", "--host-resolver-rules=MAP * ~NOTFOUND",
+      "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1",
+      "--user-data-dir=" + path.join(temp, "profile"), "--window-size=1000,1200",
+      "--virtual-time-budget=3000", "--dump-dom", pathToFileURL(frame).href,
+    ], { encoding: "utf8", timeout: 30000, maxBuffer: 8 * 1024 * 1024 });
+    assert.equal(result.status, 0, result.error?.message || result.stderr);
+    assert.match(result.stdout, /<body[^>]*data-zoom-layout="ok"/);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});
