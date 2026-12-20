@@ -53,11 +53,22 @@ jobs:
               --quiet
           done
           node scripts/lighthouse-summary.js lighthouse-reports
+      - name: Install ChromeDriver for axe
+        run: npx --yes browser-driver-manager install chrome
+      - name: Run axe WCAG 2.2 AA checks
+        run: |
+          mkdir -p axe-reports
+          npx --yes @axe-core/cli@4.14.1 --chrome-options="no-sandbox,disable-dev-shm-usage" --tags=wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=1000 --timeout=120 --exit --save axe.json --dir ./axe-reports/ \
+            http://127.0.0.1:4173/index.html http://127.0.0.1:4173/projects.html \
+            http://127.0.0.1:4173/contact.html http://127.0.0.1:4173/resume.html
+          node scripts/axe-summary.js axe-reports/axe.json
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-lighthouse-mobile-reports
-          path: lighthouse-reports/*.json
+          path: |
+            lighthouse-reports/*.json
+            axe-reports/*.json
           if-no-files-found: warn
           retention-days: 14

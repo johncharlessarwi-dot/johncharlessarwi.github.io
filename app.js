@@ -143,6 +143,7 @@ async function submitProject(e){
  }catch(err){status.textContent=err.message+" You can also email johncharlessarwi@gmail.com directly."}
  finally{button.disabled=false;button.textContent="Send project request ↗"}
 }
+let lastCaseTrigger=null;
 const caseDialog=$("case-study-dialog");
 $("projects").addEventListener("click",e=>{
  const trigger=e.target.closest("[data-case-study]");if(!trigger)return;
@@ -154,15 +155,38 @@ $("projects").addEventListener("click",e=>{
  $("case-study-repository").textContent=p.name;
  $("case-study-updated").textContent=p.updated_at?"Repository last updated "+new Date(p.updated_at).toLocaleDateString():"Explore the source repository for implementation details.";
  $("case-study-links").innerHTML=(safeExternalUrl(p.live)?'<a class="primary" href="'+safe(safeExternalUrl(p.live))+'" target="_blank" rel="noreferrer">Open live project ↗</a>':"")+(safeExternalUrl(p.url)?'<a class="secondary" href="'+safe(safeExternalUrl(p.url))+'" target="_blank" rel="noreferrer">Explore source ↗</a>':"");
+ lastCaseTrigger=trigger;
  caseDialog.showModal();
+ $("case-study-close").focus();
 });
 $("case-study-close").addEventListener("click",()=>caseDialog.close());
 caseDialog.addEventListener("click",e=>{if(e.target===caseDialog)caseDialog.close()});
+caseDialog.addEventListener("close",()=>{if(lastCaseTrigger?.isConnected)lastCaseTrigger.focus()});
+caseDialog.addEventListener("keydown",e=>{
+ if(e.key==="Escape"){e.preventDefault();caseDialog.close();return}
+ if(e.key!=="Tab")return;
+ const focusable=[...caseDialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
+ if(!focusable.length){e.preventDefault();return}
+ const first=focusable[0],last=focusable[focusable.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;showAllProjects=false;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));renderProjects()});
 let projectSearchFrame=0;
 $("search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();showAllProjects=false;if(projectSearchFrame)cancelAnimationFrame(projectSearchFrame);projectSearchFrame=requestAnimationFrame(()=>{projectSearchFrame=0;renderProjects()})});
 $("projects-more")?.addEventListener("click",()=>{showAllProjects=!showAllProjects;renderProjects()});
 $("refresh-deployments")?.addEventListener("click",loadDeployments);
+const techMarquee=$("tech-marquee"),marqueeToggle=$("marquee-toggle");
+if(techMarquee&&marqueeToggle){
+ const reduceMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+ const setMarqueePaused=paused=>{
+  techMarquee.classList.toggle("is-paused",paused);
+  marqueeToggle.setAttribute("aria-pressed",String(paused));
+  marqueeToggle.textContent=paused?"Resume marquee":"Pause marquee";
+ };
+ if(reduceMotion){setMarqueePaused(true);marqueeToggle.disabled=true;marqueeToggle.textContent="Motion reduced"}
+ else marqueeToggle.addEventListener("click",()=>setMarqueePaused(!techMarquee.classList.contains("is-paused")));
+}
 const projectForm=$("project-form");
 if(projectForm){
  const budgetField=projectForm.querySelector('[name="budget"]')?.closest("label");
