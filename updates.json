@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-20T07:38:17.431Z",
+  "generatedAt": "2026-12-20T07:54:14.088Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "92fb9816534c1d34b8eed470689974d3a7b156c1",
+      "shortSha": "92fb981",
+      "date": "2026-12-20T07:54:01Z",
+      "title": "feat(portfolio): aurora animations and GitHub contributor ranking",
+      "summary": "feat(portfolio): aurora animations and GitHub contributor ranking",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1"
+    },
     {
       "sha": "0a7c421f6711ce9e964de2df6fea76f490ad40ee",
       "shortSha": "0a7c421",
@@ -153,14 +161,6 @@
       "title": "Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18",
       "summary": "Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3f763509d30097eb4e653083399be11e0edadb4b"
-    },
-    {
-      "sha": "dc199e135b0f77a476013ddd955fad500a0fa30d",
-      "shortSha": "dc199e1",
-      "date": "2026-11-18T18:06:58Z",
-      "title": "docs: feature the developer profile in the README header",
-      "summary": "docs: feature the developer profile in the README header",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/dc199e135b0f77a476013ddd955fad500a0fa30d"
     }
   ]
 }

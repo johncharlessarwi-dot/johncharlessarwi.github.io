@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 20 Dec 2026 07:38:17 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 07:54:14 GMT</lastBuildDate>
+    <item>
+  <title>feat(portfolio): aurora animations and GitHub contributor ranking</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1</guid>
+  <pubDate>Sun, 20 Dec 2026 07:54:01 GMT</pubDate>
+  <description>feat(portfolio): aurora animations and GitHub contributor ranking</description>
+</item>
     <item>
   <title>security: harden contact request records and disclosure</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee</link>
@@ -137,12 +144,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3f763509d30097eb4e653083399be11e0edadb4b</guid>
   <pubDate>Wed, 18 Nov 2026 18:09:07 GMT</pubDate>
   <description>Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18</description>
-</item>
-    <item>
-  <title>docs: feature the developer profile in the README header</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/dc199e135b0f77a476013ddd955fad500a0fa30d</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/dc199e135b0f77a476013ddd955fad500a0fa30d</guid>
-  <pubDate>Wed, 18 Nov 2026 18:06:58 GMT</pubDate>
-  <description>docs: feature the developer profile in the README header</description>
 </item>
 </channel></rss>
