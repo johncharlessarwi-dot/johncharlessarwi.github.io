@@ -15,7 +15,25 @@ const $=id=>document.getElementById(id);
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Escape HTML separately; only absolute HTTPS URLs are safe for external href attributes.
 function safeExternalUrl(value){try{const url=new URL(String(value));return url.protocol==="https:"?url.href:null}catch{return null}}
-async function api(path){const r=await fetch(API+path,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub "+r.status);return r.json()}
+let githubSnapshotPromise;
+async function githubSnapshot(){
+ if(!githubSnapshotPromise){
+  githubSnapshotPromise=fetch("/api/github",{headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)})
+   .then(response=>{if(!response.ok)throw Error("GitHub data is temporarily unavailable.");return response.json()})
+   .then(data=>{if(data.staleFallback)throw Error(data.message||"GitHub data is temporarily unavailable.");return data})
+   .catch(error=>{githubSnapshotPromise=null;throw error});
+ }
+ return githubSnapshotPromise;
+}
+async function api(path){
+ const data=await githubSnapshot();
+ if(path==="/users/"+USER)return data.profile||{public_repos:0,followers:0};
+ if(path.startsWith("/users/"+USER+"/repos"))return Array.isArray(data.repos)?data.repos:[];
+ if(path.startsWith("/users/"+USER+"/events/public"))return Array.isArray(data.events)?data.events:[];
+ const match=path.match(/^\\/repos\\/[^/]+\\/([^/]+)\\/commits/);
+ if(match){const name=decodeURIComponent(match[1]);const commit=data.commits?.[name];return commit?[commit]:[]}
+ throw Error("Unsupported GitHub data request.");
+}
 function category(r){const s=(r.name+" "+(r.description||"")).toLowerCase();return /ai|agent|assistant|automation|bot/.test(s)?"ai":/system|management|erp|pharmacy|agrovet|microfinance|attendance|network/.test(s)?"systems":"web"}
 function renderProjects(){
  const shown=projects.filter(p=>(filter==="all"||p.category===filter)&&p.searchText.includes(query));
@@ -38,7 +56,7 @@ async function loadProjects(){
   const names=new Set(featured.map(p=>p.name.toLowerCase()));
   const rest=repos.filter(r=>!names.has(r.name.toLowerCase())).map(r=>({name:r.name,title:r.name.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),category:category(r),description:r.description||"A public repository by John Charles Sarwi. Explore the source for details.",url:r.html_url,stars:r.stargazers_count,updated_at:r.updated_at,tags:[r.language||"Software",r.fork?"Fork":"GitHub"]}));
   projects=[...top,...rest].map(p=>({...p,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();
- }catch(e){$("sync").textContent="GITHUB DATA TEMPORARILY UNAVAILABLE";$("projects").innerHTML='<div class="empty">GitHub is temporarily unavailable. <a href="https://github.com/'+USER+'?tab=repositories">Browse repositories directly ↗</a></div>'}
+ }catch(e){$("sync").textContent="CURATED PROJECT LIST · GITHUB TEMPORARILY UNAVAILABLE";projects=featured.map(p=>({...p,url:null,stars:0,updated_at:null,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();}
 }
 async function loadEvents(){
  try{
@@ -56,7 +74,7 @@ async function loadEvents(){
    return '<div class="event"><time>'+new Date(e.created_at).toLocaleDateString("en",{day:"2-digit",month:"short",year:"numeric"})+'</time><div>'+safe(action)+' <a href="https://github.com/'+safe(e.repo.name)+'" target="_blank" rel="noreferrer">'+safe(e.repo.name.split("/").pop())+'</a><small>'+safe(detail)+'</small></div></div>'
   }).join(""):'<p class="empty">No recent public activity to display yet.</p>';
   $("activitytime").textContent="UPDATED "+new Date().toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"});
- }catch(e){$("events").textContent="Public activity is temporarily unavailable.";$("activitytime").textContent="OFFLINE"}
+ }catch(e){$("events").innerHTML='<p class="empty">Public activity is temporarily unavailable. <a href="https://github.com/'+USER+'?tab=activity">View activity on GitHub ↗</a></p>';$("activitytime").textContent="OFFLINE"}
 }
 async function loadProjectUpdates(){
  const box=$("project-updates"),label=$("project-updates-status");
