@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const { spawnSync } = require("node:child_process");
 
 const root = path.join(__dirname, "..");
 const pages = [
@@ -58,4 +59,11 @@ test("mobile Lighthouse workflow measures core page routes on throttled 4G", () 
   assert.match(workflow, /--throttling\.rttMs=150/);
   assert.match(workflow, /--throttling\.cpuSlowdownMultiplier=4/);
   for (const page of ["index.html", "projects.html", "contact.html", "resume.html"]) assert.ok(workflow.includes(page));
+});
+
+test("homepage JavaScript files pass Node syntax validation", () => {
+  for (const file of ["app.js", "navigation.js", "analytics.js", "github-leaderboard.js"]) {
+    const result = spawnSync(process.execPath, ["--check", path.join(root, file)], { encoding: "utf8" });
+    assert.equal(result.status, 0, file + " has a syntax error: " + result.stderr);
+  }
 });
