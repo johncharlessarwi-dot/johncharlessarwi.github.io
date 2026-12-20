@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-20T07:54:14.088Z",
+  "generatedAt": "2026-12-20T09:24:02.415Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "3b3c2314c08a5faea73c2aa58f6133fd0cf87456",
+      "shortSha": "3b3c231",
+      "date": "2026-12-20T09:23:49Z",
+      "title": "feat: animated portfolio contributor and updates UI",
+      "summary": "feat: animated portfolio contributor and updates UI",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456"
+    },
     {
       "sha": "92fb9816534c1d34b8eed470689974d3a7b156c1",
       "shortSha": "92fb981",
@@ -153,14 +161,6 @@
       "title": "feat: add developer credit and direct WhatsApp contact",
       "summary": "feat: add developer credit and direct WhatsApp contact",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/077da0b47331728923b15ea17d4874cb9624a646"
-    },
-    {
-      "sha": "3f763509d30097eb4e653083399be11e0edadb4b",
-      "shortSha": "3f76350",
-      "date": "2026-11-18T18:09:07Z",
-      "title": "Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18",
-      "summary": "Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3f763509d30097eb4e653083399be11e0edadb4b"
     }
   ]
 }

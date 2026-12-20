@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 20 Dec 2026 07:54:14 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:24:02 GMT</lastBuildDate>
+    <item>
+  <title>feat: animated portfolio contributor and updates UI</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456</guid>
+  <pubDate>Sun, 20 Dec 2026 09:23:49 GMT</pubDate>
+  <description>feat: animated portfolio contributor and updates UI</description>
+</item>
     <item>
   <title>feat(portfolio): aurora animations and GitHub contributor ranking</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1</link>
@@ -137,12 +144,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/077da0b47331728923b15ea17d4874cb9624a646</guid>
   <pubDate>Thu, 19 Nov 2026 17:32:49 GMT</pubDate>
   <description>feat: add developer credit and direct WhatsApp contact</description>
-</item>
-    <item>
-  <title>Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3f763509d30097eb4e653083399be11e0edadb4b</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3f763509d30097eb4e653083399be11e0edadb4b</guid>
-  <pubDate>Wed, 18 Nov 2026 18:09:07 GMT</pubDate>
-  <description>Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18</description>
 </item>
 </channel></rss>
