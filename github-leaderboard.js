@@ -37,6 +37,7 @@
     leadersList.replaceChildren();
     ordered.slice(0, 7).forEach((person, index) => {
       const item = element("li", "github-leader-item");
+      if (person.login.toLowerCase() === ownerLogin) item.classList.add("is-owner");
       const position = element("span", "github-leader-position", "#" + (index + 1));
       const link = element("a", "github-leader-name", person.login);
       link.href = "https://github.com/" + encodeURIComponent(person.login);
