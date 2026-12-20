@@ -328,13 +328,14 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#55e6e00d,transparent 35
 .github-leaders-head{display:flex;justify-content:space-between;gap:10px;padding-bottom:15px;border-bottom:1px solid var(--line)}
 #github-leaders-status{color:#8fe0b2}
 #github-leader-list{list-style:none;margin:0;padding:0}
-#github-leader-list li{display:grid;grid-template-columns:28px 30px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff0d;font-size:11px}
-.github-leader-list-rank{font:10px var(--mono);color:#9aaec6}
+#github-leader-list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff0d;font-size:11px}
+.github-leader-list-rank,.github-leader-position{font:10px var(--mono);color:#9aaec6}
 .github-leader-avatar{width:28px;height:28px;border-radius:50%;border:1px solid #ffffff25}
 .github-leader-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e6effc}
 .github-leader-count{font:9px var(--mono);color:var(--cyan)}
+.github-leader-item .github-leader-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e6effc}
 .github-leader-self .github-leader-name{color:#fff;font-weight:800}
-.github-leader-self{background:linear-gradient(90deg,#55e6e012,transparent)}
+.github-leader-self,.github-leader-item.is-owner{background:linear-gradient(90deg,#55e6e012,transparent)}
 .github-leader-loading{display:block!important;color:var(--muted);padding:20px 0!important}
 .github-rank-note{font-size:9px;line-height:1.7;color:#8192a9;margin:14px 0 0}
 @media(max-width:700px){.github-stage-head{align-items:flex-start;flex-direction:column}.github-rank-panel{grid-template-columns:1fr}.github-stage{padding-top:58px;padding-bottom:60px}}
