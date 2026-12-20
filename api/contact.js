@@ -1,4 +1,38 @@
-const { randomBytes } = require("node:crypto");
+const { createHash, randomBytes } = require("node:crypto");
+
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const RATE_LIMIT_MAX = 5;
+const contactRateLimits = new Map();
+
+function getClientIp(req) {
+  const headers = req.headers || {};
+  const forwarded = headers["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) return forwarded.split(",")[0].trim().slice(0, 100);
+  const realIp = headers["x-real-ip"];
+  return typeof realIp === "string" ? realIp.trim().slice(0, 100) : "";
+}
+
+function checkRateLimit(req, now = Date.now()) {
+  const ip = getClientIp(req);
+  if (!ip) return { allowed: true, retryAfter: 0 };
+  const key = createHash("sha256").update(ip).digest("hex");
+  let bucket = contactRateLimits.get(key);
+  if (!bucket || now - bucket.startedAt >= RATE_LIMIT_WINDOW_MS) {
+    bucket = { startedAt: now, count: 0 };
+    contactRateLimits.set(key, bucket);
+  }
+  if (bucket.count >= RATE_LIMIT_MAX) {
+    return { allowed: false, retryAfter: Math.max(1, Math.ceil((RATE_LIMIT_WINDOW_MS - (now - bucket.startedAt)) / 1000)) };
+  }
+  bucket.count += 1;
+  if (contactRateLimits.size > 5000) {
+    for (const [entry, value] of contactRateLimits) {
+      if (now - value.startedAt >= RATE_LIMIT_WINDOW_MS) contactRateLimits.delete(entry);
+    }
+  }
+  return { allowed: true, retryAfter: 0 };
+}
+
 
 function readPlainRequestRecord(value) {
   try {
@@ -62,6 +96,11 @@ module.exports = async function handler(req, res) {
   }
   const clean = (value, max) => typeof value === "string" ? value.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, max) : "";
   if (clean(body.website, 200)) return res.status(200).json({ ok: true });
+  const limit = checkRateLimit(req);
+  if (!limit.allowed) {
+    res.setHeader("Retry-After", String(limit.retryAfter));
+    return res.status(429).json({ error: "Too many enquiries. Please wait before trying again." });
+  }
   const cleanMessage = (value, max) => typeof value === "string" ? value.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, " ").trim().slice(0, max) : "";
   if (typeof body.message === "string" && body.message.length > 4000) {
     return res.status(413).json({ error: "Project description is too long." });
@@ -84,7 +123,7 @@ module.exports = async function handler(req, res) {
   if (body.message !== undefined && typeof body.message !== "string") {
     return res.status(400).json({ error: "Project description must be text." });
   }
-  const optionalLimits = { phone: 40, company: 120, budget: 100, timeline: 100, contactPreference: 40 };
+  const optionalLimits = { phone: 40, company: 120, budget: 100, timeline: 100, contactPreference: 40, role: 100, jobType: 40, portfolioUrl: 2048, turnstileToken: 2048 };
   if (Object.entries(optionalLimits).some(([key, max]) => typeof body[key] === "string" && body[key].length > max)) {
     return res.status(413).json({ error: "An optional enquiry field is too long." });
   }
@@ -116,7 +155,7 @@ module.exports = async function handler(req, res) {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || result.ok !== true || result.orderId !== orderId) return res.status(502).json({ error: "We could not deliver your order email. Please try again or contact us directly." });
-    return res.status(200).json({ ok: true, orderId });
+    return res.status(200).json({ ok: true, orderId, persisted: databaseSaved });
   } catch (error) {
     console.error("Order email delivery failed.");
     return res.status(502).json({ error: "Email delivery failed. Please try again later." });
