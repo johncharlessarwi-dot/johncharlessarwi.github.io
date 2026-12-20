@@ -185,7 +185,7 @@ function observeFeed(id,callback){
   if(!entries.some(entry=>entry.isIntersecting))return;
   observer.disconnect();
   callback();
- },{rootMargin:"320px 0px",threshold:0.01});
+ },{rootMargin:"0px",threshold:0.01});
  observer.observe(node);
 }
 observeFeed("projects",()=>{loadedFeeds.add("projects");ensureProjects()});
