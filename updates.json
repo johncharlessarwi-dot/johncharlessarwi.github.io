@@ -1,14 +1,166 @@
 {
-  "generatedAt": "2026-12-20T07:30:00.000Z",
+  "generatedAt": "2026-12-20T07:37:03.361Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
     {
+      "sha": "08117e116dbf4601263b6f7d89b938ceea5653f3",
+      "shortSha": "08117e1",
+      "date": "2026-12-20T07:36:50Z",
+      "title": "feat(marketing): publish automated public updates hub",
+      "summary": "feat(marketing): publish automated public updates hub",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/08117e116dbf4601263b6f7d89b938ceea5653f3"
+    },
+    {
       "sha": "4e4083f649d17c9cbc53d635cb21276f808ef48d",
       "shortSha": "4e4083f",
-      "date": "2026-12-20T07:34:30.000Z",
+      "date": "2026-12-20T07:34:36Z",
       "title": "feat(portfolio): launch Moshi-based SaaS developer profile",
-      "summary": "Published the Moshi, Kilimanjaro profile correction, SaaS-style portfolio improvements, responsive product showcase and progressive page animations.",
+      "summary": "feat(portfolio): launch Moshi-based SaaS developer profile",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/4e4083f649d17c9cbc53d635cb21276f808ef48d"
+    },
+    {
+      "sha": "b41c03d5e9574702d8e102846895633ec5faba97",
+      "shortSha": "b41c03d",
+      "date": "2026-12-16T14:08:14Z",
+      "title": "docs: add evidence-based enterprise acceptance checklist",
+      "summary": "docs: add evidence-based enterprise acceptance checklist",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b41c03d5e9574702d8e102846895633ec5faba97"
+    },
+    {
+      "sha": "fb2fefa948e5034def24c58a8e7c807440f8006f",
+      "shortSha": "fb2fefa",
+      "date": "2026-12-16T14:08:12Z",
+      "title": "docs: adopt JOSA enterprise engineering standard",
+      "summary": "docs: adopt JOSA enterprise engineering standard",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fb2fefa948e5034def24c58a8e7c807440f8006f"
+    },
+    {
+      "sha": "a7710a8001de7a7551661307884e90b2fe69ae92",
+      "shortSha": "a7710a8",
+      "date": "2026-12-12T13:08:51Z",
+      "title": "docs: add proprietary license badge",
+      "summary": "docs: add proprietary license badge",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a7710a8001de7a7551661307884e90b2fe69ae92"
+    },
+    {
+      "sha": "ab7428a4189276b832d1b328705f752c70dbad7f",
+      "shortSha": "ab7428a",
+      "date": "2026-12-12T13:07:27Z",
+      "title": "docs: add proprietary software license",
+      "summary": "docs: add proprietary software license",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab7428a4189276b832d1b328705f752c70dbad7f"
+    },
+    {
+      "sha": "47bfc69fcfbb31a2fcb70fde6907fb64ecf24710",
+      "shortSha": "47bfc69",
+      "date": "2026-12-06T19:35:41Z",
+      "title": "UI/UX: mobile and accessibility polish (#13)",
+      "summary": "UI/UX: mobile and accessibility polish (#13)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/47bfc69fcfbb31a2fcb70fde6907fb64ecf24710"
+    },
+    {
+      "sha": "977ba9a892e22a8a2a27ea58cbef4adebef3c868",
+      "shortSha": "977ba9a",
+      "date": "2026-11-24T04:32:44Z",
+      "title": "Merge pull request #11 from johncharlessarwi-dot/improvements/responsive-navigation-nov24",
+      "summary": "Merge pull request #11 from johncharlessarwi-dot/improvements/responsive-navigation-nov24",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/977ba9a892e22a8a2a27ea58cbef4adebef3c868"
+    },
+    {
+      "sha": "8bf8c16c1e70693712a88e066f8680cae8c6d5d3",
+      "shortSha": "8bf8c16",
+      "date": "2026-11-24T04:29:41Z",
+      "title": "test(nav): measure the exact viewport independently of browser chrome",
+      "summary": "test(nav): measure the exact viewport independently of browser chrome",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8bf8c16c1e70693712a88e066f8680cae8c6d5d3"
+    },
+    {
+      "sha": "b9e5fb3430ab126c3e8a1d0e71a6ef8ae53a4ed2",
+      "shortSha": "b9e5fb3",
+      "date": "2026-11-24T04:29:01Z",
+      "title": "test(nav): check the contact link in Chrome at four window sizes",
+      "summary": "test(nav): check the contact link in Chrome at four window sizes",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b9e5fb3430ab126c3e8a1d0e71a6ef8ae53a4ed2"
+    },
+    {
+      "sha": "b696096b7922d5e521080a920e29cf5595390bb6",
+      "shortSha": "b696096",
+      "date": "2026-11-24T04:25:22Z",
+      "title": "test(nav): check mobile menu visibility and scrolling",
+      "summary": "test(nav): check mobile menu visibility and scrolling",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b696096b7922d5e521080a920e29cf5595390bb6"
+    },
+    {
+      "sha": "c8e90c7a851fed6d6ec358cf347027562ca9a1f2",
+      "shortSha": "c8e90c7",
+      "date": "2026-11-24T04:22:41Z",
+      "title": "fix(nav): let short-screen visitors scroll through the site menu",
+      "summary": "fix(nav): let short-screen visitors scroll through the site menu",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/c8e90c7a851fed6d6ec358cf347027562ca9a1f2"
+    },
+    {
+      "sha": "042c03170fbf0c2e587955d7b6797b81f432fd51",
+      "shortSha": "042c031",
+      "date": "2026-11-21T17:12:25Z",
+      "title": "Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening",
+      "summary": "Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/042c03170fbf0c2e587955d7b6797b81f432fd51"
+    },
+    {
+      "sha": "30c4046bb235367b50d667a78e5fda16af9a1978",
+      "shortSha": "30c4046",
+      "date": "2026-11-20T15:17:47Z",
+      "title": "Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp",
+      "summary": "Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/30c4046bb235367b50d667a78e5fda16af9a1978"
+    },
+    {
+      "sha": "cc901acc08409082959fdf16b66c74612ba57d57",
+      "shortSha": "cc901ac",
+      "date": "2026-11-20T15:15:28Z",
+      "title": "docs: place the direct WhatsApp contact below the profile photo",
+      "summary": "docs: place the direct WhatsApp contact below the profile photo",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cc901acc08409082959fdf16b66c74612ba57d57"
+    },
+    {
+      "sha": "9e9ee39ef631e7ecb97a260bce786f90b7537cb9",
+      "shortSha": "9e9ee39",
+      "date": "2026-11-19T17:42:02Z",
+      "title": "Merge pull request #9 from johncharlessarwi-dot/improvements/ui-developer-contact",
+      "summary": "Merge pull request #9 from johncharlessarwi-dot/improvements/ui-developer-contact",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9e9ee39ef631e7ecb97a260bce786f90b7537cb9"
+    },
+    {
+      "sha": "077da0b47331728923b15ea17d4874cb9624a646",
+      "shortSha": "077da0b",
+      "date": "2026-11-19T17:32:49Z",
+      "title": "feat: add developer credit and direct WhatsApp contact",
+      "summary": "feat: add developer credit and direct WhatsApp contact",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/077da0b47331728923b15ea17d4874cb9624a646"
+    },
+    {
+      "sha": "3f763509d30097eb4e653083399be11e0edadb4b",
+      "shortSha": "3f76350",
+      "date": "2026-11-18T18:09:07Z",
+      "title": "Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18",
+      "summary": "Merge pull request #8 from johncharlessarwi-dot/improvements/readme-profile-header-nov18",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3f763509d30097eb4e653083399be11e0edadb4b"
+    },
+    {
+      "sha": "dc199e135b0f77a476013ddd955fad500a0fa30d",
+      "shortSha": "dc199e1",
+      "date": "2026-11-18T18:06:58Z",
+      "title": "docs: feature the developer profile in the README header",
+      "summary": "docs: feature the developer profile in the README header",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/dc199e135b0f77a476013ddd955fad500a0fa30d"
+    },
+    {
+      "sha": "9c4ffedeaee933507647755d0d5a3a47bd43ce9f",
+      "shortSha": "9c4ffed",
+      "date": "2026-11-17T16:50:34Z",
+      "title": "ci(security): remove persisted checkout credentials from api-tests.yml",
+      "summary": "ci(security): remove persisted checkout credentials from api-tests.yml",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9c4ffedeaee933507647755d0d5a3a47bd43ce9f"
     }
   ]
 }
