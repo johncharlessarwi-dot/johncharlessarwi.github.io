@@ -1,0 +1,65 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const pages = [
+  "index.html", "about.html", "projects.html", "updates.html", "services.html",
+  "pricing.html", "resume.html", "contact.html", "bizflow-ai.html",
+  "software-developer-tanzania.html", "custom-software-development-tanzania.html",
+  "privacy.html", "terms.html"
+];
+
+test("all public pages have a valid language, one h1, a main landmark and a working skip link", () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.match(html, /<html[^>]*lang="en"/i, page + " needs lang=en");
+    assert.equal((html.match(/<h1\\b/gi) || []).length, 1, page + " must have exactly one h1");
+    const main = html.match(/<main\\b[^>]*\\bid="([^"]+)"/i);
+    assert.ok(main, page + " needs a named main landmark");
+    assert.ok(html.includes('class="skip-link" href="#' + main[1] + '"'), page + " skip link must target main");
+  }
+});
+
+test("primary navigation exposes a label and current page state", () => {
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    if (!/<nav\\b/i.test(html)) continue;
+    assert.match(html, /<nav[^>]*aria-label="Primary navigation"/i, page + " navigation needs a label");
+    const current = html.match(/<a[^>]*aria-current="page"[^>]*>/i);
+    if (html.includes('href="./' + page + '"')) {
+      assert.ok(current, page + " current nav link needs aria-current");
+      assert.ok(current[0].includes('href="./' + page + '"'), page + " aria-current must be on its own link");
+    }
+  }
+});
+
+test("project overview dialog traps focus and restores focus to its opener", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(html, /<dialog[^>]*aria-labelledby="case-study-title"[^>]*aria-describedby="case-study-summary"/);
+  assert.match(app, /caseDialog\\.addEventListener\\("keydown"/);
+  assert.match(app, /caseDialog\\.addEventListener\\("close"/);
+  assert.match(app, /lastCaseTrigger\\.focus\\(\\)/);
+});
+
+test("technology marquee can be paused and reduced motion disables animation", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(html, /id="marquee-toggle"[^>]*aria-pressed="false"/);
+  assert.match(app, /setMarqueePaused/);
+  assert.match(css, /\\.kinetic-marquee\\.is-paused \\.kinetic-track/);
+  assert.match(css, /@media\\(prefers-reduced-motion:reduce\\)/);
+  assert.match(css, /\\.kinetic-track\\{animation:none!important\\}/);
+});
+
+test("touch controls and keyboard focus indicators meet the site-wide minimum", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /nav a,#menu,button,\\.primary,\\.secondary,\\.case-study-links a\\{min-height:44px\\}/);
+  assert.match(css, /:focus-visible/);
+  const resume = fs.readFileSync(path.join(root, "resume.html"), "utf8");
+  assert.match(resume, /color:#556274/);
+  assert.match(resume, /\\.contact a\\{display:inline-flex;align-items:center;min-height:44px/);
+});
