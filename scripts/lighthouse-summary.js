@@ -17,5 +17,7 @@ if (!files.length) {
     const lcp = audits["largest-contentful-paint"]?.numericValue;
     const cls = audits["cumulative-layout-shift"]?.numericValue;
     console.log("| " + file.replace(/\.json$/, "") + " | " + score("performance") + " | " + score("accessibility") + " | " + score("best-practices") + " | " + score("seo") + " | " + (Number.isFinite(lcp) ? (lcp / 1000).toFixed(2) + "s" : "n/a") + " | " + (Number.isFinite(cls) ? cls.toFixed(3) : "n/a") + " |");
+    const failed = Object.values(audits).filter(audit => audit && audit.score !== null && audit.score < 0.9 && ["performance", "accessibility"].some(category => (categories[category]?.auditRefs || []).some(ref => ref.id === audit.id)));
+    for (const audit of failed.slice(0, 8)) console.log("  - " + audit.id + ": " + audit.title + (audit.displayValue ? " (" + audit.displayValue + ")" : ""));
   }
 }
