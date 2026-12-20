@@ -12,6 +12,7 @@ const featured=[
 let projects=[],filter="all",query="",showAllProjects=false;
 const INITIAL_PROJECT_LIMIT=12;
 const $=id=>document.getElementById(id);
+const setBusy=(id,value)=>$(id)?.setAttribute("aria-busy",String(value));
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // Escape HTML separately; only absolute HTTPS URLs are safe for external href attributes.
 function safeExternalUrl(value){try{const url=new URL(String(value));return url.protocol==="https:"?url.href:null}catch{return null}}
@@ -40,6 +41,7 @@ function renderProjects(){
  const visible=showAllProjects?shown:shown.slice(0,INITIAL_PROJECT_LIMIT);
  $("count").textContent="SHOWING "+shown.length+" / "+projects.length+" PROJECTS";
  $("projects").innerHTML=visible.length?visible.map(p=>'<article class="card"><div class="cardtop"><span>'+({web:"WEB APPLICATION",ai:"AI & AUTOMATION",systems:"BUSINESS SYSTEM"}[p.category])+'</span><span>★ '+(p.stars||0)+'</span></div><h3>'+safe(p.title)+'</h3><p>'+safe(p.description||"A public software project by John Charles Sarwi. Explore the source for more details.")+'</p><div class="cardtags">'+p.tags.slice(0,3).map(t=>"<span>"+safe(t)+"</span>").join("")+'</div><div class="cardlinks"><button class="case-study-trigger" type="button" data-case-study="'+safe(p.name)+'">Case study ↗</button>'+(safeExternalUrl(p.url)?'<a href="'+safe(safeExternalUrl(p.url))+'" target="_blank" rel="noreferrer">Source code ↗</a>':'<span>Private source</span>')+(safeExternalUrl(p.live)?'<a href="'+safe(safeExternalUrl(p.live))+'" target="_blank" rel="noreferrer">Live preview ↗</a>':"")+'</div></article>').join(""):'<div class="empty">No projects match your search.</div>';
+ setBusy("projects",false);
  const more=$("projects-more");
  if(more){
   more.hidden=shown.length<=INITIAL_PROJECT_LIMIT;
@@ -73,8 +75,9 @@ async function loadEvents(){
    if(e.type==="ForkEvent"){action="had a repository forked";detail="A new public fork"}
    return '<div class="event"><time>'+new Date(e.created_at).toLocaleDateString("en",{day:"2-digit",month:"short",year:"numeric"})+'</time><div>'+safe(action)+' <a href="https://github.com/'+safe(e.repo.name)+'" target="_blank" rel="noreferrer">'+safe(e.repo.name.split("/").pop())+'</a><small>'+safe(detail)+'</small></div></div>'
   }).join(""):'<p class="empty">No recent public activity to display yet.</p>';
+  setBusy("events",false);
   $("activitytime").textContent="UPDATED "+new Date().toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"});
- }catch(e){$("events").innerHTML='<p class="empty">Public activity is temporarily unavailable. <a href="https://github.com/'+USER+'?tab=activity">View activity on GitHub ↗</a></p>';$("activitytime").textContent="OFFLINE"}
+ }catch(e){$("events").innerHTML='<p class="empty">Public activity is temporarily unavailable. <a href="https://github.com/'+USER+'?tab=activity">View activity on GitHub ↗</a></p>';setBusy("events",false);$("activitytime").textContent="OFFLINE"}
 }
 async function loadProjectUpdates(){
  const box=$("project-updates"),label=$("project-updates-status");
@@ -82,7 +85,7 @@ async function loadProjectUpdates(){
  label.textContent="CHECKING PROJECT REPOSITORIES…";
  const featuredNames=new Set(featured.map(p=>p.name.toLowerCase()));
  const targets=projects.filter(p=>p.url&&featuredNames.has(p.name.toLowerCase())).slice(0,8);
- if(!targets.length){label.textContent="NO PUBLIC FEATURED REPOSITORY UPDATES AVAILABLE";box.innerHTML='<p class="empty">Latest commit details will appear when a featured repository is publicly accessible.</p>';return;}
+ if(!targets.length){label.textContent="NO PUBLIC FEATURED REPOSITORY UPDATES AVAILABLE";box.innerHTML='<p class="empty">Latest commit details will appear when a featured repository is publicly accessible.</p>';setBusy("project-updates",false);return;}
  const results=await Promise.allSettled(targets.map(async p=>{
   const r=await api("/repos/"+USER+"/"+encodeURIComponent(p.name)+"/commits?per_page=1");
   if(!r.length)return null;
@@ -92,6 +95,7 @@ async function loadProjectUpdates(){
  const updates=results.filter(x=>x.status==="fulfilled"&&x.value).map(x=>x.value).sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
  label.textContent=updates.length+" PROJECT REPOSITORIES · LATEST COMMIT PER PROJECT";
  box.innerHTML=updates.length?updates.map(u=>'<article class="update-card"><div class="update-top"><b>'+safe(u.project)+'</b><time>'+safe(u.date?new Date(u.date).toLocaleString("en",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Date unavailable")+'</time></div><p>'+safe(u.message.split("\\n")[0])+'</p><a href="'+safe(u.url)+'" target="_blank" rel="noreferrer">View commit · '+safe(u.sha.slice(0,7))+' ↗</a></article>').join(""):'<p class="empty">No recent commit details could be loaded for the featured repositories.</p>';
+ setBusy("project-updates",false);
 }
 function timeAgo(value){const d=Date.now()-new Date(value).getTime(),m=Math.max(0,Math.floor(d/60000));if(m<60)return m+"m ago";if(m<1440)return Math.floor(m/60)+"h ago";return Math.floor(m/1440)+"d ago"}
 async function loadDeployments(){
@@ -103,6 +107,7 @@ async function loadDeployments(){
   if(r.status===503){
    status.textContent="DELIVERY ACTIVITY UNAVAILABLE";
    list.innerHTML='<div class="empty">Public workflow activity is temporarily unavailable. Please refresh in a moment.</div>';
+   setBusy("deployments-list",false);
    return;
   }
   if(!r.ok)throw Error("Deployment feed unavailable");
@@ -110,6 +115,7 @@ async function loadDeployments(){
   if(data.unavailable){
    status.textContent="DELIVERY ACTIVITY UNAVAILABLE";
    list.innerHTML='<div class="empty">GitHub does not currently provide public workflow-run access for this feed. You can still inspect the source repository directly.</div>';
+   setBusy("deployments-list",false);
    return;
   }
   status.textContent="LIVE GITHUB ACTIONS · "+items.length+" RECENT WORKFLOW RUNS";
@@ -120,7 +126,8 @@ async function loadDeployments(){
    const href=safeExternalUrl(d.url);
    return '<article class="deploy-card"><div class="deploy-card-top"><span>'+safe(name)+'</span><span class="deploy-state '+safe(state)+'">'+safe(d.state||"UNKNOWN")+'</span></div><h3>'+safe(title)+'</h3><p>'+(d.branch?"Branch: "+safe(d.branch)+" · ":"")+safe(d.commitRef||"Workflow run")+'</p><div class="deploy-meta"><span>'+safe(shortSha)+' · '+safe(timeAgo(d.createdAt))+'</span>'+(href?'<a href="'+safe(href)+'" target="_blank" rel="noreferrer">View workflow ↗</a>':"<span>URL unavailable</span>")+'</div></article>'
   }).join(""):'<div class="empty">No recent GitHub Actions workflow runs were returned.</div>';
- }catch(e){status.textContent="DELIVERY ACTIVITY UNAVAILABLE";list.innerHTML='<div class="empty">The public workflow feed could not be loaded. Check GitHub Actions and refresh shortly.</div>'}
+  setBusy("deployments-list",false);
+ }catch(e){status.textContent="DELIVERY ACTIVITY UNAVAILABLE";list.innerHTML='<div class="empty">The public workflow feed could not be loaded. Check GitHub Actions and refresh shortly.</div>';setBusy("deployments-list",false)}
 }
 async function submitProject(e){
  e.preventDefault();
