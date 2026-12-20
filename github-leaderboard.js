@@ -1,33 +1,78 @@
 (() => {
   "use strict";
+
+  const rankValue = document.getElementById("github-rank");
+  const rankLabel = document.getElementById("github-rank-label");
+  const leadersList = document.getElementById("github-leader-list");
+  const leadersStatus = document.getElementById("github-leaders-status");
+  if (!rankValue || !rankLabel || !leadersList || !leadersStatus) return;
+
+  const ownerLogin = "johncharlessarwi-dot";
   const endpoint = "https://api.github.com/repos/johncharlessarwi-dot/johncharlessarwi.github.io/contributors?per_page=100";
-  const list = document.getElementById("github-leader-list");
-  const rank = document.getElementById("github-rank");
-  const label = document.getElementById("github-rank-label");
-  const status = document.getElementById("github-leaders-status");
-  if (!list || !rank || !label || !status) return;
-  const username = "johncharlessarwi-dot";
-  const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  fetch(endpoint, {headers:{"Accept":"application/vnd.github+json"}, cache:"no-store"})
-    .then((response) => { if (!response.ok) throw new Error("GitHub contributor data is temporarily unavailable."); return response.json(); })
-    .then((contributors) => {
-      if (!Array.isArray(contributors) || contributors.length === 0) throw new Error("No public contributor statistics are available yet.");
-      const ordered = contributors.slice().sort((a,b) => (b.contributions||0)-(a.contributions||0));
-      const ownIndex = ordered.findIndex((person) => person.login?.toLowerCase() === username);
-      rank.textContent = ownIndex >= 0 ? "#" + (ownIndex + 1) : "—";
-      label.textContent = ownIndex >= 0
-        ? (ordered[ownIndex].contributions || 0).toLocaleString() + " recorded contributions in this repository"
-        : "Your account is not listed in the current public contributor response.";
-      list.innerHTML = ordered.slice(0,7).map((person,index) => {
-        const self = person.login?.toLowerCase() === username;
-        return '<li class="' + (self ? "github-leader-self" : "") + '"><span class="github-leader-list-rank">#' + (index+1) + '</span><img class="github-leader-avatar" src="' + safe(person.avatar_url) + '" alt="" loading="lazy" width="28" height="28"><a class="github-leader-name" href="' + safe(person.html_url) + '" target="_blank" rel="noopener noreferrer">' + safe(person.login) + (self ? " · YOU" : "") + '</a><span class="github-leader-count">' + (person.contributions||0).toLocaleString() + ' commits</span></li>';
-      }).join("");
-      status.textContent = "UPDATED LIVE";
-    })
-    .catch((error) => {
-      rank.textContent = "—";
-      label.textContent = error.message;
-      status.textContent = "UNAVAILABLE";
-      list.innerHTML = '<li class="github-leader-loading">Open the repository insights page to inspect contributor statistics.</li>';
+
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function isContributor(value) {
+    return value && typeof value.login === "string" &&
+      /^[a-zA-Z0-9-]{1,39}$/.test(value.login) &&
+      Number.isSafeInteger(value.contributions) && value.contributions >= 0;
+  }
+
+  function render(contributors) {
+    const ordered = contributors.filter(isContributor).sort((a, b) =>
+      b.contributions - a.contributions || a.login.localeCompare(b.login)
+    );
+    const ownIndex = ordered.findIndex(person => person.login.toLowerCase() === ownerLogin);
+
+    rankValue.textContent = ownIndex >= 0 ? "#" + (ownIndex + 1) : "—";
+    rankLabel.textContent = ownIndex >= 0
+      ? ordered[ownIndex].contributions.toLocaleString() + " contributions in this repository"
+      : "No contributor record returned for this profile.";
+
+    leadersList.replaceChildren();
+    ordered.slice(0, 7).forEach((person, index) => {
+      const item = element("li", "github-leader-item");
+      if (person.login.toLowerCase() === ownerLogin) item.classList.add("is-owner");
+      const position = element("span", "github-leader-position", "#" + (index + 1));
+      const link = element("a", "github-leader-name", person.login);
+      link.href = "https://github.com/" + encodeURIComponent(person.login);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      const count = element("span", "github-leader-count", person.contributions.toLocaleString());
+      item.append(position, link, count);
+      leadersList.append(item);
     });
+
+    if (!ordered.length) {
+      leadersList.append(element("li", "github-leader-loading", "No public contributor data is available."));
+    }
+    leadersStatus.textContent = ordered.length ? "UPDATED LIVE" : "NO DATA";
+  }
+
+  async function load() {
+    leadersStatus.textContent = "LOADING";
+    try {
+      const response = await fetch(endpoint, {
+        headers: { Accept: "application/vnd.github+json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw new Error("Contributor data is temporarily unavailable.");
+      const contributors = await response.json();
+      if (!Array.isArray(contributors)) throw new Error("Unexpected GitHub response.");
+      render(contributors);
+    } catch {
+      rankValue.textContent = "—";
+      rankLabel.textContent = "Contributor ranking is temporarily unavailable.";
+      leadersList.replaceChildren(element("li", "github-leader-loading", "Open the public GitHub contributor graph to verify repository activity."));
+      leadersStatus.textContent = "TEMPORARILY OFFLINE";
+    }
+  }
+
+  load();
 })();
