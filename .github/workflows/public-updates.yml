@@ -1,0 +1,97 @@
+name: Publish public developer updates
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "updates.json"
+      - "updates.xml"
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-updates-feed
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Refresh public update feeds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build feeds from public Git history
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const { owner, repo } = context.repo;
+            const response = await github.rest.repos.listCommits({
+              owner,
+              repo,
+              per_page: 30
+            });
+            const updates = response.data
+              .filter(commit => !/^chore\(marketing\): refresh public activity feeds/i.test(commit.commit.message))
+              .slice(0, 20)
+              .map(commit => {
+                const message = commit.commit.message.split("\n")[0].trim();
+                const date = commit.commit.author?.date || commit.commit.committer?.date;
+                return {
+                  sha: commit.sha,
+                  shortSha: commit.sha.slice(0, 7),
+                  date,
+                  title: message,
+                  summary: message,
+                  url: commit.html_url
+                };
+              });
+            const generatedAt = new Date().toISOString();
+            const payload = {
+              generatedAt,
+              source: `https://github.com/${owner}/${repo}`,
+              updates
+            };
+            fs.writeFileSync("updates.json", JSON.stringify(payload, null, 2) + "\n");
+            const xml = value => String(value ?? "").replace(/[<>&'"]/g, char => ({
+              "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;"
+            })[char]);
+            const items = updates.map(item => `    <item>
+              <title>${xml(item.title)}</title>
+              <link>${xml(item.url)}</link>
+              <guid isPermaLink="true">${xml(item.url)}</guid>
+              <pubDate>${new Date(item.date).toUTCString()}</pubDate>
+              <description>${xml(item.summary)}</description>
+            </item>`).join("\n");
+            const rss = `<?xml version="1.0" encoding="UTF-8"?>
+            <rss version="2.0"><channel>
+              <title>John Charles Sarwi — Public Build Updates</title>
+              <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
+              <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
+              <language>en-TZ</language>
+              <lastBuildDate>${new Date(generatedAt).toUTCString()}</lastBuildDate>
+            ${items}
+            </channel></rss>
+            `;
+            fs.writeFileSync("updates.xml", rss);
+      - name: Commit changed feeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates.json updates.xml
+          if git diff --cached --quiet; then
+            echo "Public update feeds are already current."
+            exit 0
+          fi
+          git commit -m "chore(marketing): refresh public activity feeds"
+          git push origin main
