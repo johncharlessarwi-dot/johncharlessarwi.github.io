@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const directory = process.argv[2] || ".lighthouse";
+const directory = process.argv[2] || "lighthouse-reports";
 const files = fs.readdirSync(directory).filter(file => file.endsWith(".json")).sort();
 if (!files.length) {
   console.error("No Lighthouse JSON reports were found.");
