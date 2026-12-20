@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-20T18:04:02.660Z",
+  "generatedAt": "2026-12-20T18:23:18.015Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "df1c77fade0add4e106d8c27305c6e0530399e71",
+      "shortSha": "df1c77f",
+      "date": "2026-12-20T18:23:06Z",
+      "title": "a11y(portfolio): improve keyboard and motion accessibility",
+      "summary": "a11y(portfolio): improve keyboard and motion accessibility",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71"
+    },
     {
       "sha": "685bb55ea5e67b0fb99ade0d83e4130e23c26a78",
       "shortSha": "685bb55",
@@ -153,14 +161,6 @@
       "title": "Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening",
       "summary": "Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/042c03170fbf0c2e587955d7b6797b81f432fd51"
-    },
-    {
-      "sha": "30c4046bb235367b50d667a78e5fda16af9a1978",
-      "shortSha": "30c4046",
-      "date": "2026-11-20T15:17:47Z",
-      "title": "Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp",
-      "summary": "Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/30c4046bb235367b50d667a78e5fda16af9a1978"
     }
   ]
 }
