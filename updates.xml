@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 20 Dec 2026 07:37:03 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 07:38:17 GMT</lastBuildDate>
+    <item>
+  <title>security: harden contact request records and disclosure</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee</guid>
+  <pubDate>Sun, 20 Dec 2026 07:38:04 GMT</pubDate>
+  <description>security: harden contact request records and disclosure</description>
+</item>
     <item>
   <title>feat(marketing): publish automated public updates hub</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/08117e116dbf4601263b6f7d89b938ceea5653f3</link>
@@ -137,12 +144,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/dc199e135b0f77a476013ddd955fad500a0fa30d</guid>
   <pubDate>Wed, 18 Nov 2026 18:06:58 GMT</pubDate>
   <description>docs: feature the developer profile in the README header</description>
-</item>
-    <item>
-  <title>ci(security): remove persisted checkout credentials from api-tests.yml</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9c4ffedeaee933507647755d0d5a3a47bd43ce9f</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9c4ffedeaee933507647755d0d5a3a47bd43ce9f</guid>
-  <pubDate>Tue, 17 Nov 2026 16:50:34 GMT</pubDate>
-  <description>ci(security): remove persisted checkout credentials from api-tests.yml</description>
 </item>
 </channel></rss>

@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-20T07:37:03.361Z",
+  "generatedAt": "2026-12-20T07:38:17.431Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "0a7c421f6711ce9e964de2df6fea76f490ad40ee",
+      "shortSha": "0a7c421",
+      "date": "2026-12-20T07:38:04Z",
+      "title": "security: harden contact request records and disclosure",
+      "summary": "security: harden contact request records and disclosure",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee"
+    },
     {
       "sha": "08117e116dbf4601263b6f7d89b938ceea5653f3",
       "shortSha": "08117e1",
@@ -153,14 +161,6 @@
       "title": "docs: feature the developer profile in the README header",
       "summary": "docs: feature the developer profile in the README header",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/dc199e135b0f77a476013ddd955fad500a0fa30d"
-    },
-    {
-      "sha": "9c4ffedeaee933507647755d0d5a3a47bd43ce9f",
-      "shortSha": "9c4ffed",
-      "date": "2026-11-17T16:50:34Z",
-      "title": "ci(security): remove persisted checkout credentials from api-tests.yml",
-      "summary": "ci(security): remove persisted checkout credentials from api-tests.yml",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9c4ffedeaee933507647755d0d5a3a47bd43ce9f"
     }
   ]
 }
