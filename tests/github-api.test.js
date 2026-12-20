@@ -41,7 +41,8 @@ test("GET returns a cached same-origin GitHub snapshot", async () => {
     const res = mockResponse();
     await handler({ method: "GET" }, res);
     assert.equal(res.statusCode, 200);
-    assert.match(res.headers["Cache-Control"], /s-maxage=1800/);\n    assert.match(res.headers["Cache-Control"], /stale-while-revalidate=86400/);\n    assert.equal(res.body.partial, false);\n    assert.equal(res.body.feeds.featuredCommits, "available");
+    assert.match(res.headers["Cache-Control"], /s-maxage=1800/);
+    assert.match(res.headers["Cache-Control"], /stale-while-revalidate=86400/);\n    assert.equal(res.body.partial, false);\n    assert.equal(res.body.feeds.featuredCommits, "available");
     assert.equal(res.body.profile.public_repos, 31);
     assert.equal(res.body.repos.length, 8);
     assert.equal(res.body.events.length, 1);
