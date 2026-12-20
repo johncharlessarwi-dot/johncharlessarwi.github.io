@@ -71,3 +71,14 @@ test("homepage JavaScript files pass Node syntax validation", () => {
     assert.equal(result.status, 0, file + " has a syntax error: " + result.stderr);
   }
 });
+
+test("secondary GitHub feeds load only when their sections approach the viewport", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(app, /observeFeed\("events"/);
+  assert.match(app, /observeFeed\("deployments-list"/);
+  assert.match(app, /observeFeed\("project-updates"/);
+  assert.ok(!app.includes("scheduleSecondaryLoads"));
+  assert.match(css, /content-visibility:auto/);
+  assert.match(css, /contain-intrinsic-size:auto 850px/);
+});
