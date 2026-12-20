@@ -25,12 +25,12 @@ function doPost(e) {
         typeof data.name !== "string" || data.name.length > 100 || /[\r\n]/.test(data.name)) {
       throw new Error("Invalid email display fields");
     }
-    var visibleFields = ["name", "email", "phone", "company", "service", "budget", "timeline", "contactPreference", "message"];
+    var visibleFields = ["name", "email", "phone", "company", "service", "budget", "timeline", "contactPreference", "inquiryType", "role", "jobType", "portfolioUrl", "message"];
     var unsafeDirectional = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/;
     if (visibleFields.some(function (field) { return typeof data[field] === "string" && unsafeDirectional.test(data[field]); })) {
       throw new Error("Unsupported directional control");
     }
-    var optionalLimits = { phone: 40, company: 120, budget: 100, timeline: 100, contactPreference: 40 };
+    var optionalLimits = { phone: 40, company: 120, budget: 100, timeline: 100, contactPreference: 40, role: 100, jobType: 40, portfolioUrl: 2048 };
     Object.keys(optionalLimits).forEach(function (field) {
       if (data[field] !== undefined && (typeof data[field] !== "string" || data[field].length > optionalLimits[field])) {
         throw new Error("Invalid optional field");
@@ -53,7 +53,7 @@ function doPost(e) {
     var plain = "NEW PROJECT ORDER — " + data.orderId + "\n\n" +
       fields.map(function (field) { return field[0] + ": " + field[1]; }).join("\n") +
       "\n\nPROJECT DETAILS\n" + data.message;
-    var html = "<h2>New project order received</h2><h3>Reference: " + escapeHtml(data.orderId) +
+    var html = "<h2>" + (inquiryType === "job" ? "New job opportunity enquiry" : "New business enquiry") + "</h2><h3>Reference: " + escapeHtml(data.orderId) +
       "</h3><table cellpadding='8' cellspacing='0' style='border-collapse:collapse'>" +
       fields.map(function (field) { return "<tr><td><b>" + escapeHtml(field[0]) +
       "</b></td><td>" + escapeHtml(field[1]) + "</td></tr>"; }).join("") +
@@ -64,7 +64,7 @@ function doPost(e) {
       pruneOldReceipts(props);
       var receiptKey = "ORDER_DONE_" + data.orderId;
       if (props.getProperty(receiptKey)) return output({ ok: true, orderId: data.orderId });
-      GmailApp.sendEmail(inbox, "New project order " + data.orderId + " — " + data.service,
+      GmailApp.sendEmail(inbox, (inquiryType === "job" ? "New job opportunity " : "New business enquiry ") + data.orderId + " — " + data.service,
         plain, { htmlBody: html, replyTo: data.email, name: "JOHN ONLINE SERVICES AND APPLICATIONS" });
       props.setProperty(receiptKey, new Date().toISOString());
     } finally {
