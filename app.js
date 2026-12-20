@@ -175,7 +175,8 @@ $("year").textContent=new Date().getFullYear();
 if ($("form-started-at")) $("form-started-at").value=String(Date.now());
 // Load secondary GitHub feeds only as their sections approach the viewport.
 const loadedFeeds=new Set();
-const projectsReady=loadProjects();
+let projectsReady=null;
+function ensureProjects(){if(!projectsReady)projectsReady=loadProjects();return projectsReady;}
 function observeFeed(id,callback){
  const node=$(id);
  if(!node){callback();return}
@@ -187,9 +188,10 @@ function observeFeed(id,callback){
  },{rootMargin:"320px 0px",threshold:0.01});
  observer.observe(node);
 }
+observeFeed("projects",()=>{loadedFeeds.add("projects");ensureProjects()});
 observeFeed("events",()=>{loadedFeeds.add("events");loadEvents()});
 observeFeed("deployments-list",()=>{loadedFeeds.add("deployments");loadDeployments()});
-observeFeed("project-updates",()=>{loadedFeeds.add("project-updates");projectsReady.then(loadProjectUpdates)});
+observeFeed("project-updates",()=>{loadedFeeds.add("project-updates");ensureProjects().then(loadProjectUpdates)});
 const FEED_REFRESH_INTERVAL=300000;
 function refreshSecondaryFeeds(){
  if(document.visibilityState!=="visible")return;
