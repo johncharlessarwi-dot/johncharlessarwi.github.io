@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-20T17:43:33.288Z",
+  "generatedAt": "2026-12-20T18:04:02.660Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "685bb55ea5e67b0fb99ade0d83e4130e23c26a78",
+      "shortSha": "685bb55",
+      "date": "2026-12-20T18:03:48Z",
+      "title": "perf(portfolio): improve mobile loading and Lighthouse coverage",
+      "summary": "perf(portfolio): improve mobile loading and Lighthouse coverage",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78"
+    },
     {
       "sha": "960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c",
       "shortSha": "960cefa",
@@ -153,14 +161,6 @@
       "title": "Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp",
       "summary": "Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/30c4046bb235367b50d667a78e5fda16af9a1978"
-    },
-    {
-      "sha": "cc901acc08409082959fdf16b66c74612ba57d57",
-      "shortSha": "cc901ac",
-      "date": "2026-11-20T15:15:28Z",
-      "title": "docs: place the direct WhatsApp contact below the profile photo",
-      "summary": "docs: place the direct WhatsApp contact below the profile photo",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cc901acc08409082959fdf16b66c74612ba57d57"
     }
   ]
 }

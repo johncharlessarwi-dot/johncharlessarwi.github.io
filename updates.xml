@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 20 Dec 2026 17:43:33 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 18:04:02 GMT</lastBuildDate>
+    <item>
+  <title>perf(portfolio): improve mobile loading and Lighthouse coverage</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78</guid>
+  <pubDate>Sun, 20 Dec 2026 18:03:48 GMT</pubDate>
+  <description>perf(portfolio): improve mobile loading and Lighthouse coverage</description>
+</item>
     <item>
   <title>fix(portfolio): cache GitHub data behind Vercel</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c</link>
@@ -137,12 +144,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/30c4046bb235367b50d667a78e5fda16af9a1978</guid>
   <pubDate>Fri, 20 Nov 2026 15:17:47 GMT</pubDate>
   <description>Merge pull request #10 from johncharlessarwi-dot/improvements/readme-direct-whatsapp</description>
-</item>
-    <item>
-  <title>docs: place the direct WhatsApp contact below the profile photo</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cc901acc08409082959fdf16b66c74612ba57d57</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cc901acc08409082959fdf16b66c74612ba57d57</guid>
-  <pubDate>Fri, 20 Nov 2026 15:15:28 GMT</pubDate>
-  <description>docs: place the direct WhatsApp contact below the profile photo</description>
 </item>
 </channel></rss>
