@@ -72,6 +72,7 @@ test("mobile workflow runs axe WCAG 2.2 AA and retains violation reports", () =>
   assert.ok(workflow.includes("@axe-core/cli@4.14.1"));
   assert.ok(workflow.includes("--tags=wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa"));
   assert.ok(workflow.includes("--save axe.json --dir ./axe-reports/"));
+  assert.ok(workflow.includes("--exit --save axe.json"));
   assert.ok(!workflow.includes("--stdout"));
   assert.ok(workflow.includes("node scripts/axe-summary.js"));
   assert.ok(workflow.includes("axe-reports/*.json"));
