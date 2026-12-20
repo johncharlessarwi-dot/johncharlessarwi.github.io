@@ -173,19 +173,28 @@ if(projectForm){
 }
 $("year").textContent=new Date().getFullYear();
 if ($("form-started-at")) $("form-started-at").value=String(Date.now());
-// Load the project catalogue first; defer secondary feeds until the browser is idle.
-function scheduleSecondaryLoads(){
- const run=()=>{loadEvents();loadDeployments();loadProjectUpdates()};
- if("requestIdleCallback" in window) window.requestIdleCallback(run,{timeout:2500});
- else window.setTimeout(run,1200);
+// Load secondary GitHub feeds only as their sections approach the viewport.
+const loadedFeeds=new Set();
+const projectsReady=loadProjects();
+function observeFeed(id,callback){
+ const node=$(id);
+ if(!node){callback();return}
+ if(!("IntersectionObserver" in window)){callback();return}
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  observer.disconnect();
+  callback();
+ },{rootMargin:"320px 0px",threshold:0.01});
+ observer.observe(node);
 }
-loadProjects();
-scheduleSecondaryLoads();
+observeFeed("events",()=>{loadedFeeds.add("events");loadEvents()});
+observeFeed("deployments-list",()=>{loadedFeeds.add("deployments");loadDeployments()});
+observeFeed("project-updates",()=>{loadedFeeds.add("project-updates");projectsReady.then(loadProjectUpdates)});
 const FEED_REFRESH_INTERVAL=300000;
 function refreshSecondaryFeeds(){
  if(document.visibilityState!=="visible")return;
- loadEvents();
- loadDeployments();
+ if(loadedFeeds.has("events"))loadEvents();
+ if(loadedFeeds.has("deployments"))loadDeployments();
 }
 setInterval(refreshSecondaryFeeds,FEED_REFRESH_INTERVAL);
 document.addEventListener("visibilitychange",()=>{
