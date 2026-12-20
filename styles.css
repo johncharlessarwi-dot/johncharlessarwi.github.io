@@ -488,3 +488,11 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#55e6e00d,transparent 35
 @keyframes portfolio-skeleton{to{background-position:-200% 0}}
 @keyframes portfolio-shimmer{to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){.skeleton,.skeleton::after{animation:none}}
+
+/* Skip off-screen layout and paint until long-form sections approach the viewport. */
+@supports(content-visibility:auto){
+  main>.section:not(.hero),main>.band,main>.kinetic-showcase,main>.live-deployments,main>.faq-section{
+    content-visibility:auto;
+    contain-intrinsic-size:auto 850px;
+  }
+}
