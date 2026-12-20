@@ -63,3 +63,12 @@ test("touch controls and keyboard focus indicators meet the site-wide minimum", 
   assert.match(resume, /color:#556274/);
   assert.match(resume, /\.contact a\{display:inline-flex;align-items:center;min-height:44px/);
 });
+
+test("mobile workflow runs axe WCAG 2.2 AA and retains violation reports", () => {
+  const workflow = fs.readFileSync(path.join(root, ".github/workflows/lighthouse.yml"), "utf8");
+  assert.ok(workflow.includes("@axe-core/cli@4.14.1"));
+  assert.ok(workflow.includes("--tags=wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa"));
+  assert.ok(workflow.includes("node scripts/axe-summary.js"));
+  assert.ok(workflow.includes("axe-reports/*.json"));
+  assert.ok(fs.existsSync(path.join(root, "scripts/axe-summary.js")));
+});
