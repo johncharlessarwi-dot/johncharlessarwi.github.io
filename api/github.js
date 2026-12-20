@@ -50,7 +50,7 @@ module.exports = async function handler(req, res) {
   const availableRepos = new Set(Array.isArray(repos) ? repos.map(repo => String(repo.name || "").toLowerCase()) : []);
   const commitEntries = await Promise.all(FEATURED_REPOS.map(async name => {
     if (!availableRepos.has(name.toLowerCase())) return [name, null];
-    const commits = await settled(github("/repos/" + REPO + "/../" + name + "/commits?per_page=1"), []);
+    const commits = await settled(github("/repos/" + USER + "/" + encodeURIComponent(name) + "/commits?per_page=1"), []);
     const commit = Array.isArray(commits) && commits.length ? commits[0] : null;
     return [name, commit];
   }));
