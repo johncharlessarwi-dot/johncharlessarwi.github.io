@@ -34,7 +34,7 @@ jobs:
           exit 1
       - name: Run Lighthouse on mobile throttled 4G
         run: |
-          mkdir -p .lighthouse
+          mkdir -p lighthouse-reports
           for page in index.html projects.html contact.html resume.html; do
             npx --yes lighthouse@12.6.1 "http://127.0.0.1:4173/$page" \
               --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
