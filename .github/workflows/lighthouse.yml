@@ -49,15 +49,15 @@ jobs:
               --throttling.throughputKbps=1600 \
               --only-categories=performance,accessibility,best-practices,seo \
               --output=json \
-              --output-path=".lighthouse/${page%.html}.json" \
+              --output-path="lighthouse-reports/${page%.html}.json" \
               --quiet
           done
-          node scripts/lighthouse-summary.js .lighthouse
+          node scripts/lighthouse-summary.js lighthouse-reports
       - name: Upload Lighthouse reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-lighthouse-mobile-reports
-          path: .lighthouse/*.json
+          path: lighthouse-reports/*.json
           if-no-files-found: warn
           retention-days: 14
