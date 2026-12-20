@@ -1,5 +1,4 @@
 const USER = "johncharlessarwi-dot";
-const REPO = USER + "/johncharlessarwi.github.io";
 const API = "https://api.github.com";
 const FEATURED_REPOS = [
   "bizflow-ai",
