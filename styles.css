@@ -339,3 +339,17 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#55e6e00d,transparent 35
 .github-rank-note{font-size:9px;line-height:1.7;color:#8192a9;margin:14px 0 0}
 @media(max-width:700px){.github-stage-head{align-items:flex-start;flex-direction:column}.github-rank-panel{grid-template-columns:1fr}.github-stage{padding-top:58px;padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){.hero h1 em,.heading h2 em,.github-stage h2 em,.hero .visual:before,.github-stage-glow{animation:none!important}}
+
+/* Homepage public build updates */
+.home-updates{padding-top:74px;padding-bottom:78px}
+.home-updates-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home-update-card{min-width:0;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320);transition:transform .25s,border-color .25s,box-shadow .25s}
+.home-update-card:hover{transform:translateY(-5px);border-color:#55e6e077;box-shadow:0 18px 42px #0004}
+.home-update-meta{font:9px var(--mono);letter-spacing:.08em;color:#8c9bb1}
+.home-update-card h3{font-size:15px;line-height:1.55;margin:14px 0 8px;overflow-wrap:anywhere}
+.home-update-card p{font-size:11px;line-height:1.8;color:var(--muted);min-height:40px}
+.home-update-card>a{font-size:10px;color:var(--cyan)}
+.home-updates-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.home-updates-empty{grid-column:1/-1;padding:22px;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+@media(max-width:760px){.home-updates-grid{grid-template-columns:1fr}.home-update-card p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.home-update-card{transition:none}}
