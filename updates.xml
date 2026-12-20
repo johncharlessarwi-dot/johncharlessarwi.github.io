@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 20 Dec 2026 17:39:36 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 17:43:33 GMT</lastBuildDate>
+    <item>
+  <title>fix(portfolio): cache GitHub data behind Vercel</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c</guid>
+  <pubDate>Sun, 20 Dec 2026 17:43:18 GMT</pubDate>
+  <description>fix(portfolio): cache GitHub data behind Vercel</description>
+</item>
     <item>
   <title>feat(portfolio): add Tanzania-wide GitHub ranking</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e3d80f23cf010984877cd8da9efd63eb1ca1e00d</link>
@@ -137,12 +144,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cc901acc08409082959fdf16b66c74612ba57d57</guid>
   <pubDate>Fri, 20 Nov 2026 15:15:28 GMT</pubDate>
   <description>docs: place the direct WhatsApp contact below the profile photo</description>
-</item>
-    <item>
-  <title>Merge pull request #9 from johncharlessarwi-dot/improvements/ui-developer-contact</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9e9ee39ef631e7ecb97a260bce786f90b7537cb9</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/9e9ee39ef631e7ecb97a260bce786f90b7537cb9</guid>
-  <pubDate>Thu, 19 Nov 2026 17:42:02 GMT</pubDate>
-  <description>Merge pull request #9 from johncharlessarwi-dot/improvements/ui-developer-contact</description>
 </item>
 </channel></rss>
