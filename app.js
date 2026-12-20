@@ -1,4 +1,4 @@
-const USER="johncharlessarwi-dot",API="https://api.github.com";
+const USER="johncharlessarwi-dot";
 const featured=[
 {name:"bizflow-ai",title:"BizFlow AI",category:"ai",description:"AI-assisted business management for sales, stock, expenses and business intelligence.",live:"https://bizflow-ai-xi.vercel.app/",tags:["Next.js","AI","Business intelligence"]},
 {name:"fima-microfinance-management-system",title:"FIMA Microfinance Management",category:"systems",description:"A digital microfinance management platform for lending operations and financial workflows.",live:"https://fima-microfinance-management-system.vercel.app/",tags:["Next.js","Financial systems"]},
@@ -50,7 +50,7 @@ function renderProjects(){
 async function loadProjects(){
  try{
   const [profile,repos]=await Promise.all([api("/users/"+USER),api("/users/"+USER+"/repos?type=public&sort=updated&per_page=100")]);
-  $("repos").textContent=profile.public_repos;$("followers").textContent=profile.followers;$("stars").textContent=repos.reduce((n,r)=>n+r.stargazers_count,0);$("sync").textContent="LIVE DATA · GITHUB PROFILE SYNCED";
+  const safeProfile=profile||{public_repos:repos.length,followers:0};$("repos").textContent=safeProfile.public_repos;$("followers").textContent=safeProfile.followers;$("stars").textContent=repos.reduce((n,r)=>n+r.stargazers_count,0);$("sync").textContent=profile?"CACHED GITHUB DATA · UPDATED "+new Date().toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"}):"PARTIAL GITHUB DATA · PROFILE TEMPORARILY UNAVAILABLE";
   const map=new Map(repos.map(r=>[r.name.toLowerCase(),r]));
   const top=featured.map(p=>{const r=map.get(p.name.toLowerCase());return {...p,url:r?.html_url||null,stars:r?.stargazers_count||0,updated_at:r?.updated_at||null}});
   const names=new Set(featured.map(p=>p.name.toLowerCase()));
