@@ -169,6 +169,17 @@ module.exports = async function handler(req, res) {
     }
   }
 
+  const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const webhookSecret = process.env.ORDER_WEBHOOK_SECRET;
+  if (!webhookUrl || !webhookSecret) {
+    return res.status(503).json({ error: "Order email is not fully configured yet. Please email johncharlessarwi@gmail.com directly." });
+  }
+
+  // Never send the shared webhook secret to a non-Google endpoint.
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(webhookUrl)) {
+    return res.status(503).json({ error: "Order delivery endpoint is misconfigured." });
+  }
+
   const orderId = "JOS-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + randomBytes(4).toString("hex").slice(0, 8).toUpperCase();
   let databaseSaved = false;
   const supabaseUrl = process.env.SUPABASE_URL;
@@ -204,17 +215,6 @@ module.exports = async function handler(req, res) {
       return res.status(503).json({ error: "We could not securely save your enquiry. Please try again later." });
     }
     databaseSaved = true;
-  }
-
-  const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
-  const webhookSecret = process.env.ORDER_WEBHOOK_SECRET;
-  if (!webhookUrl || !webhookSecret) {
-    return res.status(503).json({ error: "Order email is not fully configured yet. Please email johncharlessarwi@gmail.com directly." });
-  }
-
-  // Never send the shared webhook secret to a non-Google endpoint.
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(webhookUrl)) {
-    return res.status(503).json({ error: "Order delivery endpoint is misconfigured." });
   }
 
   const payload = { secret: webhookSecret, orderId, inquiryType, name, email, phone, company, service, role, jobType, portfolioUrl, budget, timeline, contactPreference, message, submittedAt: new Date().toISOString() };
