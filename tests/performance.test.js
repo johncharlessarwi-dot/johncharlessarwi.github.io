@@ -56,10 +56,10 @@ test("static assets have immutable caching while root scripts remain revalidatab
 test("mobile Lighthouse workflow measures core page routes on throttled 4G", () => {
   const workflow = fs.readFileSync(path.join(root, ".github/workflows/lighthouse.yml"), "utf8");
   assert.match(workflow, /--form-factor=mobile/);
-  assert.match(workflow, /node scripts\\/lighthouse-server\\.js/);
+  assert.ok(workflow.includes("node scripts/lighthouse-server.js"));
   const previewServer = fs.readFileSync(path.join(root, "scripts/lighthouse-server.js"), "utf8");
   assert.match(previewServer, /Content-Encoding/);
-  assert.match(previewServer, /api\\/github/);
+  assert.ok(previewServer.includes("/api/github"));
   assert.match(workflow, /--throttling\.rttMs=150/);
   assert.match(workflow, /--throttling\.cpuSlowdownMultiplier=4/);
   for (const page of ["index.html", "projects.html", "contact.html", "resume.html"]) assert.ok(workflow.includes(page));
