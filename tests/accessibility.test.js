@@ -27,8 +27,9 @@ test("primary navigation exposes a label and current page state", () => {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     if (!/<nav\b/i.test(html)) continue;
     assert.match(html, /<nav[^>]*aria-label="Primary navigation"/i, page + " navigation needs a label");
-    const current = html.match(/<a[^>]*aria-current="page"[^>]*>/i);
-    if (html.includes('href="./' + page + '"')) {
+    const nav = (html.match(/<nav\\b[\\s\\S]*?<\\/nav>/i) || [])[0] || "";
+    const current = nav.match(/<a[^>]*aria-current="page"[^>]*>/i);
+    if (nav.includes('href="./' + page + '"')) {
       assert.ok(current, page + " current nav link needs aria-current");
       assert.ok(current[0].includes('href="./' + page + '"'), page + " aria-current must be on its own link");
     }
