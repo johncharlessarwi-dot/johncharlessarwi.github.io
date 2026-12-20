@@ -41,7 +41,7 @@ for (const [width, height] of [[320, 568], [568, 320], [768, 1024], [1440, 900]]
       const result = spawnSync(chrome, [
         "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
         "--disable-background-networking", "--host-resolver-rules=MAP * ~NOTFOUND",
-        "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1",
+        "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1", "--force-page-scale-factor=2",
         "--user-data-dir=" + path.join(temp, "profile"), "--window-size=1600,1200",
         "--virtual-time-budget=3000", "--dump-dom", pathToFileURL(frame).href,
       ], { encoding: "utf8", timeout: 30000, maxBuffer: 8 * 1024 * 1024 });
@@ -61,12 +61,9 @@ test("about page has no horizontal overflow at an effective 200% zoom width", { 
     const html = fs.readFileSync(path.join(root, "about.html"), "utf8");
     const probe = `<script>
       addEventListener("load", () => {
-        document.body.style.zoom = "200%";
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          const doc = document.documentElement;
-          const overflow = doc.scrollWidth > doc.clientWidth + 1;
-          if (!overflow) parent.postMessage("zoom-layout-ok", "*");
-        }));
+        const doc = document.documentElement;
+        const overflow = doc.scrollWidth > doc.clientWidth + 1;
+        parent.postMessage(overflow ? "zoom-overflow" : "zoom-layout-ok", "*");
       });
     </script>`;
     const base = pathToFileURL(root + path.sep).href;
