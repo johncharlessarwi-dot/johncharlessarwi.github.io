@@ -479,3 +479,12 @@ body{background-image:radial-gradient(ellipse at 12% 8%,#55e6e00d,transparent 35
 .national-you-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:18px;padding:16px 13px;border:1px solid #ff3cac77;border-radius:12px;background:linear-gradient(100deg,#ff3cac19,#8b5cf61a,#00e5ff13);box-shadow:0 0 28px #ff3cac15}.national-you-row>span{font:900 22px var(--mono);color:#ff75bd}.national-you-row>a{font:800 9px var(--mono);color:#55e6e0}.national-data-note{margin:18px 0 0;color:#8292a9;font-size:9px;line-height:1.8}
 @media(max-width:800px){.national-rank-layout{grid-template-columns:1fr}.national-rank-value strong{font-size:clamp(120px,30vw,190px)}}
 @media(max-width:480px){.national-rank-card,.national-top-list{padding:20px}.national-rank-stats{gap:5px}.national-rank-stats small{font-size:7px}.national-person{grid-template-columns:30px minmax(0,1fr) auto;gap:8px}.national-person>b{font-size:11px}}
+
+/* Accessible placeholders for data-backed sections. */
+.skeleton{position:relative;min-height:150px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(100deg,#101b2c 25%,#1a2b42 42%,#101b2c 62%);background-size:200% 100%;animation:portfolio-skeleton 1.6s ease-in-out infinite}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff0a,transparent);transform:translateX(-100%);animation:portfolio-shimmer 1.6s ease-in-out infinite}
+.noscript-fallback{margin:24px auto;padding:16px;width:min(1160px,calc(100% - 36px));border:1px solid var(--line);color:var(--muted);font-size:12px}
+.noscript-fallback a{color:var(--cyan);text-decoration:underline}
+@keyframes portfolio-skeleton{to{background-position:-200% 0}}
+@keyframes portfolio-shimmer{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.skeleton,.skeleton::after{animation:none}}
