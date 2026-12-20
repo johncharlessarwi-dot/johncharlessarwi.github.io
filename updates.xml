@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>John Charles Sarwi — Public Build Updates</title>
+    <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
+    <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
+    <language>en-TZ</language>
+    <lastBuildDate>Sun, 20 Dec 2026 07:30:00 GMT</lastBuildDate>
+    <item>
+      <title>feat(portfolio): launch Moshi-based SaaS developer profile</title>
+      <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/4e4083f649d17c9cbc53d635cb21276f808ef48d</link>
+      <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/4e4083f649d17c9cbc53d635cb21276f808ef48d</guid>
+      <pubDate>Sun, 20 Dec 2026 07:34:30 GMT</pubDate>
+      <description>Published the Moshi, Kilimanjaro profile correction, SaaS-style portfolio improvements, responsive product showcase and progressive page animations.</description>
+    </item>
+  </channel>
+</rss>

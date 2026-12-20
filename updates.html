@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="John Charles Sarwi">
+<meta name="description" content="Follow verified public software releases, portfolio improvements and engineering updates from John Charles Sarwi, a software developer based in Moshi, Kilimanjaro, Tanzania.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="John Charles Sarwi">
+<meta property="og:title" content="Build Updates | John Charles Sarwi">
+<meta property="og:description" content="Follow the latest public software engineering updates, releases and projects from Moshi, Tanzania to the world.">
+<meta property="og:url" content="https://john-charles-sarwi-portfolio.vercel.app/updates.html">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/263143496?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://john-charles-sarwi-portfolio.vercel.app/updates.html">
+<link rel="alternate" type="application/rss+xml" title="John Charles Sarwi — Public Build Updates" href="/updates.xml">
+<link rel="stylesheet" href="./styles.css">
+<title>Build Updates | John Charles Sarwi — Software Developer in Tanzania</title>
+<style>
+.updates-hero{padding:90px 0 55px}.updates-hero h1{max-width:850px}.updates-hero .lead{max-width:720px}.updates-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.updates-actions a,.share-link{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;border:1px solid var(--line);font-size:11px;font-weight:700;transition:transform .2s,border-color .2s}.updates-actions a:hover,.share-link:hover{transform:translateY(-2px);border-color:var(--cyan)}.updates-feed{padding:30px 0 100px}.updates-feed-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.updates-feed-head h2{font-size:clamp(28px,4vw,42px);margin:10px 0}.updates-feed-head p{font-size:11px;color:var(--muted)}.update-list{display:grid;gap:12px}.update-item{padding:22px;background:linear-gradient(145deg,#111e30,#0b1320);border:1px solid var(--line)}.update-meta{display:flex;flex-wrap:wrap;gap:12px;color:#8c9bb1;font:9px var(--mono);letter-spacing:.08em}.update-item h3{font-size:16px;margin:14px 0 8px;overflow-wrap:anywhere}.update-item p{font-size:11px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}.update-item a{color:var(--cyan);font-size:10px}.feed-status{font-size:10px;color:var(--muted);margin:18px 0}.share-panel{padding:26px;border:1px solid var(--line);background:#0d1726;margin-top:28px}.share-panel h3{margin:0 0 8px}.share-panel p{font-size:11px;color:var(--muted);line-height:1.8}.share-links{display:flex;gap:9px;flex-wrap:wrap}.empty-updates{padding:30px;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+@media(max-width:700px){.updates-hero{padding-top:55px}.updates-feed-head{display:block}.update-item{padding:17px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header><a class="brand" href="./index.html"><b>JS</b> JOHN<span>.DEV</span></a><button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation menu">☰</button><nav id="nav"><a href="./index.html">Home</a><a href="./about.html">About</a><a href="./projects.html">Projects</a><a href="./updates.html" aria-current="page">Updates</a><a href="./services.html">Services</a><a href="./contact.html" class="navbtn">Let's talk ↗</a></nav></header>
+<main class="wrap">
+<section class="updates-hero">
+<label>PUBLIC BUILD LOG / GLOBAL DISTRIBUTION</label>
+<h1>Building from Moshi.<br><em>Sharing progress with the world.</em></h1>
+<p class="lead">A public, automatically refreshed record of verified changes to my software projects and developer portfolio. Follow the work, explore the source code, or share an update with your network.</p>
+<div class="updates-actions"><a class="primary" href="https://github.com/johncharlessarwi-dot" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a><a href="./updates.xml">Subscribe to RSS ↗</a><a href="./updates.json">Open updates data ↗</a></div>
+</section>
+<section class="updates-feed" aria-labelledby="updates-heading">
+<div class="updates-feed-head"><div><label>LIVE FROM PUBLIC GITHUB ACTIVITY</label><h2 id="updates-heading">Latest build updates</h2></div><p id="updated-at">Loading latest verified updates…</p></div>
+<div id="update-list" class="update-list" aria-live="polite"><div class="empty-updates">Loading public engineering activity…</div></div>
+<p class="feed-status" id="feed-status">Updates are sourced from public GitHub commits. This feed does not expose private repositories.</p>
+<div class="share-panel"><h3>Share this developer profile</h3><p>Help recruiters, founders and potential collaborators discover my work and current projects.</p><div class="share-links"><a class="share-link" id="share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjohn-charles-sarwi-portfolio.vercel.app%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn ↗</a><a class="share-link" id="share-x" href="https://twitter.com/intent/tweet?text=Meet%20John%20Charles%20Sarwi%2C%20software%20developer%20based%20in%20Moshi%2C%20Tanzania.&url=https%3A%2F%2Fjohn-charles-sarwi-portfolio.vercel.app%2F" target="_blank" rel="noopener noreferrer">Share on X ↗</a><a class="share-link" href="https://www.youtube.com/@JOHNONLINESERVICES" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a class="share-link" href="https://www.tiktok.com/@john_onlineservices" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a class="share-link" href="https://wa.me/?text=Discover%20John%20Charles%20Sarwi%20%E2%80%94%20software%20developer%20in%20Moshi%2C%20Tanzania%3A%20https%3A%2F%2Fjohn-charles-sarwi-portfolio.vercel.app%2F" target="_blank" rel="noopener noreferrer">Share on WhatsApp ↗</a><button class="share-link" id="native-share" type="button">Share profile ↗</button></div></div>
+</section>
+</main>
+<footer class="site-footer"><span>© 2026 JOHN CHARLES SARWI · MOSHI, TANZANIA</span><div><a href="./index.html">Home</a><a href="./projects.html">Projects</a><a href="./contact.html">Contact</a><a href="https://github.com/johncharlessarwi-dot" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
+<script src="./navigation.js" defer></script>
+<script src="./analytics.js" defer></script>
+<script>
+(function () {
+  "use strict";
+  const feed = document.getElementById("update-list");
+  const status = document.getElementById("updated-at");
+  const profileUrl = "https://john-charles-sarwi-portfolio.vercel.app/";
+  const repoUrl = "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io";
+  const escapeText = value => String(value == null ? "" : value);
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function safeCommitUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.origin === "https://github.com" && url.pathname.startsWith("/johncharlessarwi-dot/") ? url.href : repoUrl;
+    } catch { return repoUrl; }
+  }
+  fetch("./updates.json", { cache: "no-store" }).then(response => {
+    if (!response.ok) throw new Error("Updates feed is temporarily unavailable.");
+    return response.json();
+  }).then(data => {
+    if (!Array.isArray(data.updates)) throw new Error("The updates feed format is invalid.");
+    status.textContent = "Last refreshed: " + new Date(data.generatedAt).toLocaleString();
+    feed.replaceChildren();
+    if (!data.updates.length) {
+      feed.append(make("div", "empty-updates", "No public updates have been published yet."));
+      return;
+    }
+    data.updates.forEach(item => {
+      const article = make("article", "update-item");
+      const meta = make("div", "update-meta");
+      meta.append(make("span", "", new Date(item.date).toLocaleDateString()));
+      meta.append(make("span", "", "COMMIT " + escapeText(item.shortSha)));
+      article.append(meta);
+      article.append(make("h3", "", escapeText(item.title)));
+      article.append(make("p", "", escapeText(item.summary)));
+      const link = make("a", "", "Inspect verified source change ↗");
+      link.href = safeCommitUrl(item.url);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      article.append(link);
+      feed.append(article);
+    });
+  }).catch(error => {
+    feed.replaceChildren(make("div", "empty-updates", error.message + " You can still inspect the public repository."));
+    const link = make("a", "", "Open public GitHub repository ↗");
+    link.href = repoUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    feed.append(link);
+    status.textContent = "Feed unavailable";
+  });
+  const shareButton = document.getElementById("native-share");
+  shareButton.addEventListener("click", async () => {
+    const payload = { title: "John Charles Sarwi — Software Developer", text: "Software developer based in Moshi, Kilimanjaro, Tanzania. Explore my work and projects.", url: profileUrl };
+    if (navigator.share) {
+      try { await navigator.share(payload); } catch (error) { if (error.name !== "AbortError") status.textContent = "Sharing is unavailable in this browser."; }
+    } else {
+      try { await navigator.clipboard.writeText(profileUrl); shareButton.textContent = "Profile link copied ✓"; }
+      catch { status.textContent = "Copy the profile URL from your browser address bar."; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
