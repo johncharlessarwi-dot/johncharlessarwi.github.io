@@ -31,7 +31,7 @@ async function api(path){
  if(path==="/users/"+USER)return data.profile||{public_repos:0,followers:0};
  if(path.startsWith("/users/"+USER+"/repos"))return Array.isArray(data.repos)?data.repos:[];
  if(path.startsWith("/users/"+USER+"/events/public"))return Array.isArray(data.events)?data.events:[];
- const match=path.match(/^\\/repos\\/[^/]+\\/([^/]+)\\/commits/);
+ const match=path.match(/^\/repos\/[^/]+\/([^/]+)\/commits/);
  if(match){const name=decodeURIComponent(match[1]);const commit=data.commits?.[name];return commit?[commit]:[]}
  throw Error("Unsupported GitHub data request.");
 }
@@ -173,19 +173,30 @@ if(projectForm){
 }
 $("year").textContent=new Date().getFullYear();
 if ($("form-started-at")) $("form-started-at").value=String(Date.now());
-// Load the project catalogue first; defer secondary feeds until the browser is idle.
-function scheduleSecondaryLoads(){
- const run=()=>{loadEvents();loadDeployments();loadProjectUpdates()};
- if("requestIdleCallback" in window) window.requestIdleCallback(run,{timeout:2500});
- else window.setTimeout(run,1200);
+// Load secondary GitHub feeds only as their sections approach the viewport.
+const loadedFeeds=new Set();
+let projectsReady=null;
+function ensureProjects(){if(!projectsReady)projectsReady=loadProjects();return projectsReady;}
+function observeFeed(id,callback){
+ const node=$(id);
+ if(!node){callback();return}
+ if(!("IntersectionObserver" in window)){callback();return}
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  observer.disconnect();
+  callback();
+ },{rootMargin:"0px",threshold:0.01});
+ observer.observe(node);
 }
-loadProjects();
-scheduleSecondaryLoads();
+observeFeed("projects",()=>{loadedFeeds.add("projects");ensureProjects()});
+observeFeed("events",()=>{loadedFeeds.add("events");loadEvents()});
+observeFeed("deployments-list",()=>{loadedFeeds.add("deployments");loadDeployments()});
+observeFeed("project-updates",()=>{loadedFeeds.add("project-updates");ensureProjects().then(loadProjectUpdates)});
 const FEED_REFRESH_INTERVAL=300000;
 function refreshSecondaryFeeds(){
  if(document.visibilityState!=="visible")return;
- loadEvents();
- loadDeployments();
+ if(loadedFeeds.has("events"))loadEvents();
+ if(loadedFeeds.has("deployments"))loadDeployments();
 }
 setInterval(refreshSecondaryFeeds,FEED_REFRESH_INTERVAL);
 document.addEventListener("visibilitychange",()=>{

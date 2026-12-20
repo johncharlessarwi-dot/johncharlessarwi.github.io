@@ -1,0 +1,63 @@
+name: Portfolio Lighthouse (mobile 4G)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Start static preview server
+        run: |
+          node scripts/lighthouse-server.js > /tmp/portfolio-http.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/portfolio-http.log
+          exit 1
+      - name: Run Lighthouse on mobile throttled 4G
+        run: |
+          mkdir -p lighthouse-reports
+          for page in index.html projects.html contact.html resume.html; do
+            npx --yes lighthouse@12.6.1 "http://127.0.0.1:4173/$page" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --form-factor=mobile \
+              --screenEmulation.mobile=true \
+              --screenEmulation.width=360 \
+              --screenEmulation.height=800 \
+              --screenEmulation.deviceScaleFactor=2.625 \
+              --throttling-method=simulate \
+              --throttling.cpuSlowdownMultiplier=4 \
+              --throttling.rttMs=150 \
+              --throttling.throughputKbps=1600 \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=json \
+              --output-path="lighthouse-reports/${page%.html}.json" \
+              --quiet
+          done
+          node scripts/lighthouse-summary.js lighthouse-reports
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-lighthouse-mobile-reports
+          path: lighthouse-reports/*.json
+          if-no-files-found: warn
+          retention-days: 14
