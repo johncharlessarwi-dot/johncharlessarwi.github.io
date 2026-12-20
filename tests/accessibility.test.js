@@ -50,6 +50,8 @@ test("technology marquee can be paused and reduced motion disables animation", (
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(html, /id="marquee-toggle"[^>]*aria-pressed="false"/);
+  assert.match(html, /<button id="marquee-toggle"[^>]*>Pause marquee<\\/button>/);
+  assert.doesNotMatch(html, /id="marquee-toggle"[^>]*aria-label=/);
   assert.match(app, /setMarqueePaused/);
   assert.match(css, /\.kinetic-marquee\.is-paused \.kinetic-track/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
