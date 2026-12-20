@@ -183,9 +183,8 @@ if(techMarquee&&marqueeToggle){
   techMarquee.classList.toggle("is-paused",paused);
   marqueeToggle.setAttribute("aria-pressed",String(paused));
   marqueeToggle.textContent=paused?"Resume marquee":"Pause marquee";
-  marqueeToggle.setAttribute("aria-label",paused?"Resume technology marquee":"Pause technology marquee");
  };
- if(reduceMotion){setMarqueePaused(true);marqueeToggle.disabled=true;marqueeToggle.textContent="Motion reduced";marqueeToggle.setAttribute("aria-label","Technology marquee disabled by reduced-motion preference")}
+ if(reduceMotion){setMarqueePaused(true);marqueeToggle.disabled=true;marqueeToggle.textContent="Motion reduced"}
  else marqueeToggle.addEventListener("click",()=>setMarqueePaused(!techMarquee.classList.contains("is-paused")));
 }
 const projectForm=$("project-form");
