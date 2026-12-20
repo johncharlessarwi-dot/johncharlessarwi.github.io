@@ -68,6 +68,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-lighthouse-mobile-reports
-          path: |\n            lighthouse-reports/*.json\n            axe-reports/*.json
+          path: |
+            lighthouse-reports/*.json
+            axe-reports/*.json
           if-no-files-found: warn
           retention-days: 14
