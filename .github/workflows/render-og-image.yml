@@ -1,20 +1,22 @@
-name: Render Open Graph image
+name: Generate portfolio assets
 
 on:
   pull_request:
     paths:
       - "assets/og-image.svg"
+      - "styles.css"
       - "scripts/render-og-image.js"
+      - "scripts/download-fonts.js"
       - ".github/workflows/render-og-image.yml"
 
 permissions:
   contents: write
 
 jobs:
-  render:
+  generate:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Check out pull request branch
         uses: actions/checkout@v4
@@ -27,18 +29,20 @@ jobs:
           node-version: 22
       - name: Install image renderer
         run: npm install --no-save --no-audit --no-fund sharp
-      - name: Render 1200x630 JPEG
+      - name: Render Open Graph JPEG
         run: node scripts/render-og-image.js
-      - name: Commit generated social image to pull request branch
+      - name: Download and self-host current site fonts
+        run: node scripts/download-fonts.js
+      - name: Commit generated assets to pull request branch
         env:
           BRANCH_NAME: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/og-image.jpg
+          git add assets/og-image.jpg assets/fonts
           if git diff --cached --quiet; then
-            echo "Social image is already current."
+            echo "Generated assets are already current."
             exit 0
           fi
-          git commit -m "build(seo): render 1200x630 social image"
+          git commit -m "build(assets): render social image and self-host fonts"
           git push origin "HEAD:${BRANCH_NAME}"
