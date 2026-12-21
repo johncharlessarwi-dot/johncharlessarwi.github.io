@@ -139,7 +139,7 @@ test("homepage includes canonical, Open Graph image and Twitter sharing metadata
 });
 
 test("every indexable portfolio page has a unique canonical and social preview metadata", () => {
-  const pages = ["index.html", "about.html", "projects.html", "services.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html"];
+  const pages = ["index.html", "about.html", "projects.html", "updates.html", "services.html", "pricing.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html", "privacy.html", "terms.html"];
   const canonicals = [];
   for (const page of pages) {
     const html = read(page);
@@ -249,7 +249,7 @@ test("custom software landing page shows selected project evidence with descript
   assert.ok(html.includes('href="https://bizflow-ai-xi.vercel.app/"'));
   assert.ok(html.includes('href="https://wpms-ten.vercel.app/"'));
   assert.ok(html.includes('rel="noopener noreferrer"'));
-  assert.ok(html.includes("./projects.html"));
+  assert.ok(html.includes('href="/projects"'));
 });
 
 
