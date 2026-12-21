@@ -37,6 +37,7 @@ test("successful project enquiries emit a conversion event and redirect to a noi
   assert.match(app, /jos:project-form-success/);
   assert.match(app, /\/thank-you\?ref=/);
   assert.match(analytics, /jos_project_form_success/);
+  assert.match(analytics, /jos_thank_you_view/);
   assert.match(thankYou, /name="robots" content="noindex,nofollow"/);
   assert.match(thankYou, /JOS-\\d\{8\}-\[A-F0-9\]\{8\}/);
 });
