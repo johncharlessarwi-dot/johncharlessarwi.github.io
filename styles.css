@@ -564,3 +564,9 @@ main#main-content>section:not(#home),.kinetic-showcase{content-visibility:auto;c
 .turnstile-container{margin:14px 0;min-height:0}
 .turnstile-container:not([hidden]){min-height:65px}
 #turnstile-container[hidden]{display:none!important}
+
+.job-opportunity-form{margin-top:28px;max-width:100%}
+.job-opportunity-form .heading{margin-bottom:20px}
+#job-form-status{font-size:10px;color:#9aabc1;line-height:1.6}
+.job-opportunity-form .form-grid{margin-top:18px}
+.job-opportunity-form .form-actions button{min-height:44px}
