@@ -545,3 +545,18 @@ nav a,#menu,button,.primary,.secondary,.case-study-links a{min-height:44px}
 .field-error{color:#ff9c9c}
 .project-form [aria-invalid="true"]{border-color:#ff8585!important;outline-color:#ff8585}
 .field-error[hidden]{display:none}
+
+/* Offscreen rendering and motion controls: preserve layout while deferring work below the fold. */
+main#main-content>section:not(#home),.kinetic-showcase{content-visibility:auto;contain-intrinsic-size:auto 720px}
+.kinetic-showcase{contain-intrinsic-size:auto 300px}
+.motion-reveal{will-change:auto}
+@media(min-width:801px){main#main-content>section:not(#home){contain-intrinsic-size:auto 760px}}
+@media(max-width:800px){main#main-content>section:not(#home){contain-intrinsic-size:auto 620px}}
+@media(prefers-reduced-motion:no-preference){
+  main#main-content>section:not(.is-in-view) *,
+  .kinetic-showcase:not(.is-in-view) *{animation-play-state:paused!important}
+}
+.kinetic-marquee.is-paused .kinetic-track{animation-play-state:paused!important}
+.marquee-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid var(--line);background:#0d192a;color:var(--text);font:10px var(--mono);letter-spacing:.08em;cursor:pointer}
+.marquee-toggle:hover,.marquee-toggle:focus-visible{border-color:var(--cyan);color:var(--cyan);outline:2px solid #55e6e066;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.marquee-toggle{display:none}}
