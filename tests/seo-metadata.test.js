@@ -60,6 +60,11 @@ test("portfolio pages load self-hosted WOFF2 fonts without Google Fonts preconne
   assert.match(downloader, /font-display:swap/);
   assert.match(downloader, /Manrope/);
   assert.match(downloader, /DM Mono/);
+  assert.ok(fs.existsSync(path.join(root, "assets", "fonts", "fonts.css")));
+  for (const font of ["manrope-400-latin.woff2", "manrope-700-latin.woff2", "manrope-800-latin.woff2", "dm-mono-400-latin.woff2"]) {
+    assert.ok(fs.existsSync(path.join(root, "assets", "fonts", font)), "missing self-hosted font " + font);
+  }
+  assert.ok(fs.existsSync(path.join(root, "assets", "og-image.jpg")), "rendered Open Graph JPEG must be committed");
 });
 
 test("clean URL routing, sitemap and robots configuration agree", () => {
