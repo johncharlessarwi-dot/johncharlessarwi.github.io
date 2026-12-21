@@ -39,7 +39,7 @@ test("about page exposes AboutPage and ProfilePage structured data", () => {
   );
   assert.equal(
     profile.url,
-    "https://john-charles-sarwi-portfolio.vercel.app/about.html"
+    "https://john-charles-sarwi-portfolio.vercel.app/about"
   );
 });
 
