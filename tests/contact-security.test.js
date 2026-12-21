@@ -216,7 +216,7 @@ test("contact SQL keeps submissions private and limits the RPC to service_role",
   assert.match(sql, /revoke all on function public\.submit_contact_submission\(jsonb, text\) from public, anon, authenticated/i);
   assert.match(sql, /grant execute on function public\.submit_contact_submission\(jsonb, text\) to service_role/i);
   assert.match(sql, /interval '10 minutes'/);
-  assert.match(sql, /request_count > 5/);
+  assert.match(sql, /v_count > 5/);
   assert.doesNotMatch(sql, /security definer/i);
 });
 
