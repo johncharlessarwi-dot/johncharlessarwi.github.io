@@ -52,6 +52,7 @@ test("all local HTML links point to existing portfolio pages and anchors", () =>
       }
 
       if (pathname.endsWith("/")) pathname += "index.html";
+      else if (!/\.[a-z0-9]+$/i.test(pathname)) pathname += ".html";
       if (!pathname.endsWith(".html")) continue;
 
       const target = pathname.replace(/^\/+/, "");
