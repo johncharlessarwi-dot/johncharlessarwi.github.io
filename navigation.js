@@ -1,4 +1,33 @@
 (() => {
+  const updateFooterDate = async () => {
+    const nodes = document.querySelectorAll("[data-last-updated]");
+    if (!nodes.length) return;
+    try {
+      const response = await fetch("/api/site-meta", {
+        headers: { Accept: "application/json" },
+        credentials: "same-origin"
+      });
+      if (!response.ok) return;
+      const metadata = await response.json();
+      const timestamp = Date.parse(metadata.lastUpdated || "");
+      if (!Number.isFinite(timestamp)) return;
+      const date = new Date(timestamp);
+      const formatted = new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(date);
+      nodes.forEach(node => {
+        node.textContent = "Last updated: " + formatted;
+        node.setAttribute("datetime", date.toISOString());
+      });
+    } catch {
+      // Keep the server-rendered fallback date when commit metadata is unavailable.
+    }
+  };
+  updateFooterDate();
+
   const menu = document.getElementById("menu");
   const nav = document.getElementById("nav");
 
