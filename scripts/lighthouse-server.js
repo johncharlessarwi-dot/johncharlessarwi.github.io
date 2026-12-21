@@ -59,6 +59,11 @@ const server = http.createServer((req, res) => {
       JSON.stringify({ lastUpdated: "2026-12-21T00:00:00Z", source: "preview-fixture" }),
       "public, s-maxage=1800, stale-while-revalidate=86400");
   }
+  if (pathname === "/api/contact-config") {
+    return send(req, res, 200, "application/json; charset=utf-8",
+      JSON.stringify({ turnstileSiteKey: null }),
+      "private, max-age=300");
+  }
   if (pathname === "/_vercel/insights/script.js") {
     return send(req, res, 200, "text/javascript; charset=utf-8",
       "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};");
