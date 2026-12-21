@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 15:50:26 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 15:52:30 GMT</lastBuildDate>
+    <item>
+  <title>perf(mobile): reduce paint-heavy animation work</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9</guid>
+  <pubDate>Mon, 21 Dec 2026 15:52:16 GMT</pubDate>
+  <description>perf(mobile): reduce paint-heavy animation work</description>
+</item>
     <item>
   <title>test(a11y): strengthen mobile navigation and zoom coverage</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e</link>
@@ -116,19 +123,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a7710a8001de7a7551661307884e90b2fe69ae92</guid>
   <pubDate>Sat, 12 Dec 2026 13:08:51 GMT</pubDate>
   <description>docs: add proprietary license badge</description>
-</item>
-    <item>
-  <title>docs: add proprietary software license</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab7428a4189276b832d1b328705f752c70dbad7f</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab7428a4189276b832d1b328705f752c70dbad7f</guid>
-  <pubDate>Sat, 12 Dec 2026 13:07:27 GMT</pubDate>
-  <description>docs: add proprietary software license</description>
-</item>
-    <item>
-  <title>UI/UX: mobile and accessibility polish (#13)</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/47bfc69fcfbb31a2fcb70fde6907fb64ecf24710</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/47bfc69fcfbb31a2fcb70fde6907fb64ecf24710</guid>
-  <pubDate>Sun, 06 Dec 2026 19:35:41 GMT</pubDate>
-  <description>UI/UX: mobile and accessibility polish (#13)</description>
 </item>
 </channel></rss>
