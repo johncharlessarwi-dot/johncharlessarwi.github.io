@@ -346,3 +346,54 @@ test("rejects proxy-backed request records when reflection throws", async () => 
   const res = await callHandler({ method: "POST", headers: { "content-type": "application/json" }, body });
   assert.equal(res.statusCode, 400);
 });
+
+test("rejects invalid Tanzanian mobile numbers before contacting the email webhook", async () => {
+  const oldUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const oldSecret = process.env.ORDER_WEBHOOK_SECRET;
+  const originalFetch = global.fetch;
+  let forwarded = false;
+  process.env.GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/test-deployment/exec";
+  process.env.ORDER_WEBHOOK_SECRET = "test-secret";
+  global.fetch = async () => { forwarded = true; throw new Error("must not forward invalid phone"); };
+  try {
+    const res = await callHandler(validRequest({ phone: "0712 ABC 678" }));
+    assert.equal(res.statusCode, 400);
+    assert.equal(res.body.field, "phone");
+    assert.equal(forwarded, false);
+  } finally {
+    global.fetch = originalFetch;
+    if (oldUrl === undefined) delete process.env.GOOGLE_APPS_SCRIPT_URL;
+    else process.env.GOOGLE_APPS_SCRIPT_URL = oldUrl;
+    if (oldSecret === undefined) delete process.env.ORDER_WEBHOOK_SECRET;
+    else process.env.ORDER_WEBHOOK_SECRET = oldSecret;
+  }
+});
+
+test("accepts local and international Tanzanian mobile numbers and normalizes them to E.164", async () => {
+  const oldUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const oldSecret = process.env.ORDER_WEBHOOK_SECRET;
+  const originalFetch = global.fetch;
+  process.env.GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/test-deployment/exec";
+  process.env.ORDER_WEBHOOK_SECRET = "test-secret";
+  const forwardedPhones = [];
+  global.fetch = async (_url, options) => {
+    const payload = JSON.parse(options.body);
+    forwardedPhones.push(payload.phone);
+    return new Response(JSON.stringify({ ok: true, orderId: payload.orderId }), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  };
+  try {
+    for (const phone of ["0712 345 678", "+255 712 345 678", "0622-123-456"]) {
+      const res = await callHandler(validRequest({ phone }));
+      assert.equal(res.statusCode, 200, phone);
+    }
+    assert.deepEqual(forwardedPhones, ["+255712345678", "+255712345678", "+255622123456"]);
+  } finally {
+    global.fetch = originalFetch;
+    if (oldUrl === undefined) delete process.env.GOOGLE_APPS_SCRIPT_URL;
+    else process.env.GOOGLE_APPS_SCRIPT_URL = oldUrl;
+    if (oldSecret === undefined) delete process.env.ORDER_WEBHOOK_SECRET;
+    else process.env.ORDER_WEBHOOK_SECRET = oldSecret;
+  }
+});
