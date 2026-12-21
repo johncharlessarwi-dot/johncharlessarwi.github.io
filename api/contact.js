@@ -239,8 +239,12 @@ module.exports = async function handler(req, res) {
     if (!Number.isFinite(startedAt) || startedAt <= 0) {
       return res.status(400).json({ error: "Please refresh the form and try again." });
     }
-    if (Date.now() - startedAt < 900) {
+    const elapsed = Date.now() - startedAt;
+    if (elapsed >= 0 && elapsed < 900) {
       return res.status(400).json({ error: "Please take a moment to review your enquiry before sending." });
+    }
+    if (elapsed < -5 * 60 * 1000) {
+      return res.status(400).json({ error: "Please refresh the form and try again." });
     }
   }
 
