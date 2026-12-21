@@ -2,6 +2,8 @@
 -- This script creates a server-only contact store and an atomic per-IP-hash rate limiter.
 
 create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+grant usage on schema public to service_role;
 
 create table if not exists public.contact_submissions (
   id uuid primary key default gen_random_uuid(),
