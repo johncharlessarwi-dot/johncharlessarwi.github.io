@@ -132,6 +132,7 @@ test("Turnstile is verified server-side before the email webhook is called", asy
   const restore = saveEnv(envNames);
   const originalFetch = global.fetch;
   process.env.TURNSTILE_SECRET_KEY = "turnstile-server-secret";
+  process.env.TURNSTILE_SITE_KEY = "turnstile-site-key";
   process.env.GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/test-deployment/exec";
   process.env.ORDER_WEBHOOK_SECRET = "test-webhook-secret";
   delete process.env.SUPABASE_URL;
@@ -164,6 +165,7 @@ test("configured Turnstile rejects a missing token before any outbound request",
   const restore = saveEnv(envNames);
   const originalFetch = global.fetch;
   process.env.TURNSTILE_SECRET_KEY = "turnstile-server-secret";
+  process.env.TURNSTILE_SITE_KEY = "turnstile-site-key";
   let called = false;
   global.fetch = async () => { called = true; throw new Error("should not call"); };
   try {
