@@ -219,3 +219,22 @@ test("contact SQL keeps submissions private and limits the RPC to service_role",
   assert.match(sql, /request_count > 5/);
   assert.doesNotMatch(sql, /security definer/i);
 });
+
+test("incomplete Turnstile configuration fails closed and does not expose a half-configured widget", async () => {
+  const restore = saveEnv(envNames);
+  const originalFetch = global.fetch;
+  process.env.TURNSTILE_SECRET_KEY = "turnstile-server-secret";
+  delete process.env.TURNSTILE_SITE_KEY;
+  let called = false;
+  global.fetch = async () => { called = true; throw new Error("should not call"); };
+  try {
+    const config = await call(configHandler, { method: "GET" });
+    assert.deepEqual(config.body, { turnstileSiteKey: null });
+    const res = await call(contactHandler, request({}, "203.0.113.58"));
+    assert.equal(res.statusCode, 503);
+    assert.equal(called, false);
+  } finally {
+    global.fetch = originalFetch;
+    restore();
+  }
+});
