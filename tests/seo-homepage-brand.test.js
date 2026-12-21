@@ -6,7 +6,7 @@ const path = require("node:path");
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
 test("homepage clearly identifies John Charles Sarwi as a Tanzania-based software developer", () => {
-  assert.match(html, /<title>John Charles Sarwi \| Full-Stack Software Developer in Tanzania<\/title>/);
+  assert.match(html, /<title>John Charles Sarwi \| Software Developer in Tanzania<\/title>/);
   assert.match(html, /<meta name="author" content="John Charles Sarwi">/);
   assert.match(html, /<meta property="profile:first_name" content="John">/);
   assert.match(html, /<meta property="profile:last_name" content="Sarwi">/);
