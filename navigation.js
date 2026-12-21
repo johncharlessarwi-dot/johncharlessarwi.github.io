@@ -47,6 +47,28 @@
     window.addEventListener("resize", () => { if (window.innerWidth > 680) setOpen(false); });
   }
 
+  // Let visitors pause the moving technology marquee; reduced-motion preferences always win.
+  const marquee = document.getElementById("tech-marquee");
+  const marqueeToggle = document.getElementById("marquee-toggle");
+  if (marquee && marqueeToggle) {
+    let userPaused = false;
+    const setMarqueePaused = paused => {
+      userPaused = paused;
+      marquee.classList.toggle("is-paused", paused);
+      marqueeToggle.setAttribute("aria-pressed", String(paused));
+      marqueeToggle.textContent = paused ? "Resume marquee" : "Pause marquee";
+    };
+    marqueeToggle.addEventListener("click", () => setMarqueePaused(!userPaused));
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+      setMarqueePaused(true);
+      marqueeToggle.hidden = true;
+    }
+  }
+
+  // Pause offscreen keyframe animations and let the browser skip rendering
+  // distant sections until they approach the viewport.
+  const motionBlocks = [...document.querySelectorAll("main#main-content > section, .kinetic-showcase")];
+
   // Progressive enhancement: reveal content as it enters the viewport.
   // Content remains visible when JavaScript, IntersectionObserver or motion support is unavailable.
   // Keep the homepage hero visible for the first paint and LCP. Revealing every
@@ -64,8 +86,16 @@
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealItems.forEach(item => item.classList.add("motion-reveal", "is-visible"));
+    motionBlocks.forEach(item => item.classList.add("is-in-view"));
     return;
   }
+
+  const visibilityObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle("is-in-view", entry.isIntersecting);
+    });
+  }, { rootMargin: "140px 0px", threshold: 0 });
+  motionBlocks.forEach(item => visibilityObserver.observe(item));
 
   revealItems.forEach((item, index) => {
     item.classList.add("motion-reveal");
