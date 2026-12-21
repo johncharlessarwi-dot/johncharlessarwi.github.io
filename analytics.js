@@ -85,11 +85,16 @@
   document.addEventListener("submit", function (event) {
     if (event.target && event.target.id === "project-form") {
       track("jos_project_form_start", null);
+    } else if (event.target && event.target.id === "job-form") {
+      track("jos_job_form_start", null);
     }
   }, true);
 
   document.addEventListener("jos:project-form-success", function () {
     track("jos_project_form_success", null);
+  });
+  document.addEventListener("jos:job-form-success", function () {
+    track("jos_job_form_success", null);
   });
 
   if (window.location.pathname === "/thank-you") {
