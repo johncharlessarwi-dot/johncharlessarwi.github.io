@@ -83,3 +83,26 @@ test("social artwork source has an exact 1200x630 viewBox and renderer enforces 
   assert.match(renderer, /info\.width !== 1200/);
   assert.match(renderer, /info\.height !== 630/);
 });
+
+test("homepage and BizFlow AI publish truthful service and software application schema", () => {
+  const parseGraph = page => {
+    const html = read(page);
+    const marker = '<script type="application/ld+json">';
+    const start = html.indexOf(marker);
+    const end = html.indexOf("</script>", start);
+    return JSON.parse(html.slice(start + marker.length, end))["@graph"];
+  };
+  const homeGraph = parseGraph("index.html");
+  const service = homeGraph.find(item => item["@type"] === "ProfessionalService");
+  assert.ok(service, "homepage should describe the local professional service");
+  assert.equal(service.name, "JOHN ONLINE SERVICES AND APPLICATIONS");
+  assert.equal(service.address.addressLocality, "Moshi");
+  assert.equal(service.address.addressCountry, "TZ");
+
+  const bizFlowGraph = parseGraph("bizflow-ai.html");
+  const application = bizFlowGraph.find(item => item["@type"] === "SoftwareApplication");
+  assert.ok(application, "BizFlow AI page should describe the web application");
+  assert.equal(application.name, "BizFlow AI");
+  assert.equal(application.operatingSystem, "Web");
+  assert.equal(application.url, "https://bizflow-ai-xi.vercel.app/");
+});
