@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-21T15:52:30.590Z",
+  "generatedAt": "2026-12-21T16:01:23.165Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "bef04ee53dcf8d1356515053e9ee39c8e9f61805",
+      "shortSha": "bef04ee",
+      "date": "2026-12-21T16:01:08Z",
+      "title": "feat(contact): improve project enquiries and conversion tracking",
+      "summary": "feat(contact): improve project enquiries and conversion tracking",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805"
+    },
     {
       "sha": "b2930aa88d99d192c98926c598ee8dfd1da211d9",
       "shortSha": "b2930aa",
@@ -121,22 +129,6 @@
       "title": "docs: add evidence-based enterprise acceptance checklist",
       "summary": "docs: add evidence-based enterprise acceptance checklist",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b41c03d5e9574702d8e102846895633ec5faba97"
-    },
-    {
-      "sha": "fb2fefa948e5034def24c58a8e7c807440f8006f",
-      "shortSha": "fb2fefa",
-      "date": "2026-12-16T14:08:12Z",
-      "title": "docs: adopt JOSA enterprise engineering standard",
-      "summary": "docs: adopt JOSA enterprise engineering standard",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fb2fefa948e5034def24c58a8e7c807440f8006f"
-    },
-    {
-      "sha": "a7710a8001de7a7551661307884e90b2fe69ae92",
-      "shortSha": "a7710a8",
-      "date": "2026-12-12T13:08:51Z",
-      "title": "docs: add proprietary license badge",
-      "summary": "docs: add proprietary license badge",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a7710a8001de7a7551661307884e90b2fe69ae92"
     }
   ]
 }

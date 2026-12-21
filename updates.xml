@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 15:52:30 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 16:01:23 GMT</lastBuildDate>
+    <item>
+  <title>feat(contact): improve project enquiries and conversion tracking</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805</guid>
+  <pubDate>Mon, 21 Dec 2026 16:01:08 GMT</pubDate>
+  <description>feat(contact): improve project enquiries and conversion tracking</description>
+</item>
     <item>
   <title>perf(mobile): reduce paint-heavy animation work</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9</link>
@@ -109,19 +116,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b41c03d5e9574702d8e102846895633ec5faba97</guid>
   <pubDate>Wed, 16 Dec 2026 14:08:14 GMT</pubDate>
   <description>docs: add evidence-based enterprise acceptance checklist</description>
-</item>
-    <item>
-  <title>docs: adopt JOSA enterprise engineering standard</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fb2fefa948e5034def24c58a8e7c807440f8006f</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fb2fefa948e5034def24c58a8e7c807440f8006f</guid>
-  <pubDate>Wed, 16 Dec 2026 14:08:12 GMT</pubDate>
-  <description>docs: adopt JOSA enterprise engineering standard</description>
-</item>
-    <item>
-  <title>docs: add proprietary license badge</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a7710a8001de7a7551661307884e90b2fe69ae92</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a7710a8001de7a7551661307884e90b2fe69ae92</guid>
-  <pubDate>Sat, 12 Dec 2026 13:08:51 GMT</pubDate>
-  <description>docs: add proprietary license badge</description>
 </item>
 </channel></rss>
