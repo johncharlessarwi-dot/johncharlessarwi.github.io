@@ -560,3 +560,7 @@ main#main-content>section:not(#home),.kinetic-showcase{content-visibility:auto;c
 .marquee-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid var(--line);background:#0d192a;color:var(--text);font:10px var(--mono);letter-spacing:.08em;cursor:pointer}
 .marquee-toggle:hover,.marquee-toggle:focus-visible{border-color:var(--cyan);color:var(--cyan);outline:2px solid #55e6e066;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.marquee-toggle{display:none}}
+
+.turnstile-container{margin:14px 0;min-height:0}
+.turnstile-container:not([hidden]){min-height:65px}
+#turnstile-container[hidden]{display:none!important}
