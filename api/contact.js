@@ -89,7 +89,13 @@ module.exports = async function handler(req, res) {
     return res.status(413).json({ error: "An optional enquiry field is too long." });
   }
   const name = clean(body.name, 100), email = clean(body.email, 160);
-  const phone = clean(body.phone, 40), company = clean(body.company, 120);
+  const phoneInput = clean(body.phone, 40);
+  const compactPhone = phoneInput.replace(/[\\s().-]/g, "");
+  if (phoneInput && !/^(?:\\+255|0)[67]\\d{8}$/.test(compactPhone)) {
+    return res.status(400).json({ error: "Enter a Tanzanian mobile number in +255, 06x or 07x format.", field: "phone" });
+  }
+  const phone = compactPhone ? (compactPhone.startsWith("0") ? "+255" + compactPhone.slice(1) : compactPhone) : "";
+  const company = clean(body.company, 120);
   const service = clean(body.service, 100), budget = clean(body.budget, 100);
   const message = cleanMessage(body.message, 4000), timeline = clean(body.timeline, 100);
   const contactPreference = clean(body.contactPreference, 40);
