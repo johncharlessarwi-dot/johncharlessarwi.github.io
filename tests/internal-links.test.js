@@ -74,12 +74,12 @@ test("all local HTML links point to existing portfolio pages and anchors", () =>
 
 test("main navigation destinations are consistently linked", () => {
   const requiredDestinations = [
-    "./index.html",
-    "./about.html",
-    "./projects.html",
-    "./services.html",
-    "./resume.html",
-    "./contact.html"
+    "/",
+    "/about",
+    "/projects",
+    "/services",
+    "/resume",
+    "/contact"
   ];
 
   for (const page of [
@@ -100,7 +100,7 @@ test("main navigation destinations are consistently linked", () => {
   }
 
   assert.ok(
-    pages.get("resume.html").includes('href="./index.html#resume"'),
+    pages.get("resume.html").includes('href="/#resume"'),
     "resume page should link back to the portfolio"
   );
 });
