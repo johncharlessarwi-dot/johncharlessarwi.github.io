@@ -29,7 +29,7 @@ test("primary navigation exposes a label and current page state", () => {
     assert.match(html, /<nav[^>]*aria-label="Primary navigation"/i, page + " navigation needs a label");
     const nav = (html.match(/<nav\b[\s\S]*?<\/nav>/i) || [])[0] || "";
     const current = nav.match(/<a[^>]*aria-current="page"[^>]*>/i);
-    const route = page === "index.html" ? "/" : "/" + page.replace(/\\.html$/, "");
+    const route = page === "index.html" ? "/" : "/" + page.replace(/\.html$/, "");
     if (nav.includes('href="' + route + '"')) {
       assert.ok(current, page + " current nav link needs aria-current");
       assert.ok(current[0].includes('href="' + route + '"'), page + " aria-current must be on its own link");
@@ -92,4 +92,14 @@ test("mobile workflow runs axe WCAG 2.2 AA and retains violation reports", () =>
   assert.ok(workflow.includes("node scripts/axe-summary.js"));
   assert.ok(workflow.includes("axe-reports/*.json"));
   assert.ok(fs.existsSync(path.join(root, "scripts/axe-summary.js")));
+});
+
+test("icon-only controls have accessible names and asynchronous feeds announce updates", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /<button id="menu"[^>]*aria-label="Open navigation menu"/);
+  assert.match(html, /<button id="case-study-close"[^>]*aria-label="Close project overview"/);
+  for (const id of ["sync", "projects", "project-updates", "events", "deployments-list", "home-updates-list"]) {
+    const node = html.match(new RegExp('<[^>]+id="' + id + '"[^>]*>'))?.[0] || "";
+    assert.match(node, /aria-live="polite"/, id + " should announce asynchronous changes");
+  }
 });
