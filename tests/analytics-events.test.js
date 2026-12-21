@@ -25,11 +25,12 @@ test("analytics is privacy-conscious and does not hardcode vendor IDs", () => {
 });
 
 test("analytics avoids capturing prefilled message query strings", () => {
-  assert.match(analytics, /link\.origin \+ link\.pathname/);
+  assert.match(analytics, /url\.origin \+ url\.pathname/);
   assert.doesNotMatch(analytics, /link_url:\s*link\s*\?\s*link\.href\s*:/);
 });
 
 test("analytics omits contact recipient values for email and phone clicks", () => {
-  assert.match(analytics, /\^https\?:/);
+  assert.match(analytics, /url\.protocol === "https:" \|\| url\.protocol === "http:"/);
+  assert.match(analytics, /link_url: safeLink\(link\)/);
   assert.doesNotMatch(analytics, /link_url:\s*link\.href/);
 });
