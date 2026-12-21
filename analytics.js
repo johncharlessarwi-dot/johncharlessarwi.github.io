@@ -91,4 +91,8 @@
   document.addEventListener("jos:project-form-success", function () {
     track("jos_project_form_success", null);
   });
+
+  if (window.location.pathname === "/thank-you") {
+    track("jos_thank_you_view", null);
+  }
 })();
