@@ -16,7 +16,7 @@ for (const [width, height] of [[320, 568], [568, 320], [768, 1024], [1440, 900]]
     assert.ok(chrome, "Install Chrome or provide CHROME_BIN");
     const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nav-layout-"));
     try {
-      const html = fs.readFileSync(path.join(root, "about.html"), "utf8");
+      const html = fs.readFileSync(path.join(root, "about.html"), "utf8").replace('href="/contact"', 'href="./contact.html"');
       const probe = `<script>
         addEventListener("load", () => {
           const toggle = document.querySelector("#menu");
