@@ -6,6 +6,6 @@ module.exports = function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
   return res.status(200).json({
-    turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || null
+    turnstileSiteKey: process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY ? process.env.TURNSTILE_SITE_KEY : null
   });
 };
