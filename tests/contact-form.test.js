@@ -9,7 +9,7 @@ test("project enquiry form asks only for essential details", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const form = html.match(/<form id="project-form"[\s\S]*?<\/form>/)?.[0] || "";
   assert.ok(form, "homepage project form should exist");
-  for (const field of ["name", "email", "phone", "service", "message", "website"]) {
+  for (const field of ["name", "email", "phone", "service", "message", "website", "inquiryType", "turnstileToken"]) {
     assert.match(form, new RegExp('name="' + field + '"'));
   }
   for (const removed of ["company", "budget", "timeline", "contactPreference"]) {
@@ -44,12 +44,12 @@ test("successful project enquiries emit a conversion event and redirect to a noi
 test("WhatsApp CTAs receive page-specific prefilled messages and analytics avoid query strings", () => {
   const analytics = fs.readFileSync(path.join(root, "analytics.js"), "utf8");
   assert.match(analytics, /whatsappMessages/);
-  for (const page of ["/services.html", "/projects.html", "/pricing.html", "/contact.html"]) {
+  for (const page of ["/services", "/projects", "/pricing", "/contact"]) {
     assert.ok(analytics.includes('"' + page + '"'), "missing WhatsApp context for " + page);
   }
   assert.match(analytics, /url\.origin \+ url\.pathname/);
   assert.match(analytics, /window\.va\("event"/);
-  assert.match(analytics, /jos_whatsapp_click/);
+  assert.match(analytics, /jos_whatsapp_click/);\n  assert.match(analytics, /jos_business_enquiry_click/);\n  assert.match(analytics, /jos_job_opportunity_click/);
 });
 
 test("business contact routes keep WhatsApp distinct from career email enquiries", () => {
