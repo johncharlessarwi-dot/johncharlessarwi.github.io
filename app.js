@@ -139,8 +139,8 @@ function setProjectFieldError(field,message){
 function validateTanzanianPhone(field){
  if(!field)return true;
  const value=field.value.trim();
- const compact=value.replace(/[\\s().-]/g,"");
- const valid=!value||/^(?:\\+255|0)[67]\\d{8}$/.test(compact);
+ const compact=value.replace(/[\s().-]/g,"");
+ const valid=!value||/^(?:\+255|0)[67]\d{8}$/.test(compact);
  const message=valid?"":"Enter a Tanzanian mobile number in +255, 06x or 07x format.";
  field.setCustomValidity(message);
  setProjectFieldError(field,message);
