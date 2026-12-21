@@ -46,7 +46,7 @@ test("mobile navigation keeps a primary contact CTA and closes on outside intera
     const html = fs.readFileSync(path.join(root, page), "utf8");
     const nav = (html.match(/<nav\b[\s\S]*?<\/nav>/i) || [])[0];
     if (!nav) continue;
-    assert.match(nav, /href="\.\/contact\.html"[^>]*class="navbtn"|class="navbtn"[^>]*href="\.\/contact\.html"/, page + " mobile nav needs its primary contact CTA");
+    assert.match(nav, /href="\/contact"[^>]*class="navbtn"|class="navbtn"[^>]*href="\/contact"/, page + " mobile nav needs its primary contact CTA");
   }
 });
 
