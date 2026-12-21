@@ -12,9 +12,10 @@ test("analytics queues WhatsApp, email and phone contact events", () => {
   assert.match(analytics, /jos_phone_click/);
 });
 
-test("analytics records project enquiry form submission intent", () => {
-  assert.match(analytics, /jos_project_form_submit/);
-  assert.match(analytics, /project-form/);
+test("analytics records project enquiry start and successful conversion events", () => {
+  assert.match(analytics, /jos_project_form_start/);
+  assert.match(analytics, /jos_project_form_success/);
+  assert.match(analytics, /jos:project-form-success/);
 });
 
 test("analytics is privacy-conscious and does not hardcode vendor IDs", () => {
