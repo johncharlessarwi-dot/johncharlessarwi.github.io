@@ -129,17 +129,41 @@ async function loadDeployments(){
   setBusy("deployments-list",false);
  }catch(e){status.textContent="DELIVERY ACTIVITY UNAVAILABLE";list.innerHTML='<div class="empty">The public workflow feed could not be loaded. Check GitHub Actions and refresh shortly.</div>';setBusy("deployments-list",false)}
 }
+function setProjectFieldError(field,message){
+ if(!field?.name)return;
+ const error=field.form?.querySelector('[data-error-for="'+field.name+'"]');
+ if(error){error.textContent=message||"";error.hidden=!message}
+ if(message)field.setAttribute("aria-invalid","true");
+ else field.removeAttribute("aria-invalid");
+}
+function validateTanzanianPhone(field){
+ if(!field)return true;
+ const value=field.value.trim();
+ const compact=value.replace(/[\s().-]/g,"");
+ const valid=!value||/^(?:\+255|0)[67]\d{8}$/.test(compact);
+ const message=valid?"":"Enter a Tanzanian mobile number in +255, 06x or 07x format.";
+ field.setCustomValidity(message);
+ setProjectFieldError(field,message);
+ return valid;
+}
 async function submitProject(e){
  e.preventDefault();
  const form=e.currentTarget,status=$("form-status"),button=$("submit-project");
+ const phoneField=form.elements.namedItem("phone");
+ validateTanzanianPhone(phoneField);
+ if(!form.reportValidity())return;
  const data=Object.fromEntries(new FormData(form).entries());
  if(data.website){status.textContent="Unable to submit this request.";return}
- button.disabled=true;button.textContent="Sending request…";status.textContent="Sending securely…";
+ button.disabled=true;button.textContent="Sending request…";status.textContent="Sending your project request…";
  try{
   const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw Error(result.error||"Unable to send your request right now.");
-  form.reset();status.textContent="Request received successfully. Your reference number is "+(result.orderId||"pending confirmation")+". A confirmation email will be sent to you.";
+  if(!response.ok){
+   if(result.field==="phone"){setProjectFieldError(phoneField,result.error);phoneField.focus();return}
+   throw Error(result.error||"Unable to send your request right now.");
+  }
+  document.dispatchEvent(new CustomEvent("jos:project-form-success"));
+  window.location.assign("./thank-you.html?ref="+encodeURIComponent(result.orderId||""));
  }catch(err){status.textContent=err.message+" You can also email johncharlessarwi@gmail.com directly."}
  finally{button.disabled=false;button.textContent="Send project request ↗"}
 }
@@ -189,10 +213,21 @@ if(techMarquee&&marqueeToggle){
 }
 const projectForm=$("project-form");
 if(projectForm){
- const budgetField=projectForm.querySelector('[name="budget"]')?.closest("label");
- if(budgetField){
-  budgetField.insertAdjacentHTML("afterend",'<label>EXPECTED TIMELINE<select name="timeline"><option value="">Choose expected timeline</option><option>As soon as possible</option><option>Within 1–2 weeks</option><option>Within 1 month</option><option>Within 1–3 months</option><option>Flexible / to be discussed</option></select></label><label>PREFERRED CONTACT<select name="contactPreference"><option value="">Email or phone</option><option>Email</option><option>WhatsApp</option><option>Phone call</option></select></label>');
- }
+ const phoneField=projectForm.elements.namedItem("phone");
+ projectForm.addEventListener("invalid",event=>{
+  if(event.target?.name)setProjectFieldError(event.target,event.target.validationMessage);
+ },true);
+ projectForm.addEventListener("input",event=>{
+  const field=event.target;
+  if(field?.name==="phone")validateTanzanianPhone(field);
+  else if(field?.validity?.valid)setProjectFieldError(field,"");
+ });
+ projectForm.addEventListener("change",event=>{
+  const field=event.target;
+  if(field?.name==="phone")validateTanzanianPhone(field);
+  else if(field?.validity?.valid)setProjectFieldError(field,"");
+ });
+ if(phoneField)validateTanzanianPhone(phoneField);
  projectForm.addEventListener("submit",submitProject);
 }
 $("year").textContent=new Date().getFullYear();

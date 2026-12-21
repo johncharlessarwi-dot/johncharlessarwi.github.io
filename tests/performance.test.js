@@ -9,7 +9,7 @@ const pages = [
   "index.html", "about.html", "projects.html", "updates.html", "services.html",
   "pricing.html", "resume.html", "contact.html", "bizflow-ai.html",
   "software-developer-tanzania.html", "custom-software-development-tanzania.html",
-  "privacy.html", "terms.html"
+  "privacy.html", "terms.html", "thank-you.html"
 ];
 
 test("all public pages include privacy-friendly Vercel Web Analytics", () => {
