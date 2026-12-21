@@ -10,25 +10,25 @@ async function main() {
   const cssResponse = await fetch(cssUrl, { headers: { "User-Agent": userAgent } });
   if (!cssResponse.ok) throw new Error("Google Fonts CSS request failed: " + cssResponse.status);
   const sourceCss = await cssResponse.text();
-  const blocks = sourceCss.match(/@font-face\\s*\\{[^}]+\\}/g) || [];
+  const blocks = sourceCss.match(/@font-face\s*\{[^}]+\}/g) || [];
   const wanted = new Map([["Manrope", new Set(["400", "700", "800"])], ["DM Mono", new Set(["400"])]]);
   const downloaded = new Set();
   const outputRules = [];
 
   for (const block of blocks) {
-    const family = block.match(/font-family:\\s*["']?([^;"']+)["']?/i)?.[1]?.trim();
-    const weight = block.match(/font-weight:\\s*(\\d+)/i)?.[1];
-    const range = block.match(/unicode-range:\\s*([^;]+);/i)?.[1];
-    const source = block.match(/src:\\s*url\\((https:[^)]+)\\)\\s*format\\(["']woff2["']\\)/i)?.[1];
+    const family = block.match(/font-family:\s*["']?([^;"']+)["']?/i)?.[1]?.trim();
+    const weight = block.match(/font-weight:\s*(\d+)/i)?.[1];
+    const range = block.match(/unicode-range:\s*([^;]+);/i)?.[1];
+    const source = block.match(/src:\s*url\((https:[^)]+)\)\s*format\(["']woff2["']\)/i)?.[1];
     if (!family || !weight || !range || !source) continue;
     if (!wanted.has(family) || !wanted.get(family).has(weight)) continue;
-    if (!/U\\+0000-00FF/i.test(range)) continue;
+    if (!/U\+0000-00FF/i.test(range)) continue;
 
     const key = family + ":" + weight;
     if (downloaded.has(key)) continue;
     const fontResponse = await fetch(source);
     if (!fontResponse.ok) throw new Error("Font download failed: " + key);
-    const filename = family.toLowerCase().replace(/\\s+/g, "-") + "-" + weight + "-latin.woff2";
+    const filename = family.toLowerCase().replace(/\s+/g, "-") + "-" + weight + "-latin.woff2";
     await fs.writeFile(path.join(outputDir, filename), Buffer.from(await fontResponse.arrayBuffer()));
     outputRules.push(
       '@font-face{font-family:"' + family + '";font-style:normal;font-weight:' + weight +
@@ -43,11 +43,11 @@ async function main() {
     }
   }
 
-  await fs.writeFile(path.join(outputDir, "fonts.css"), outputRules.join("\\n") + "\\n");
-  process.stdout.write("Self-hosted " + downloaded.size + " WOFF2 font files.\\n");
+  await fs.writeFile(path.join(outputDir, "fonts.css"), outputRules.join("\n") + "\n");
+  process.stdout.write("Self-hosted " + downloaded.size + " WOFF2 font files.\n");
 }
 
 main().catch(error => {
-  process.stderr.write(error.message + "\\n");
+  process.stderr.write(error.message + "\n");
   process.exitCode = 1;
 });
