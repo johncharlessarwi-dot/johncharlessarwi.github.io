@@ -31,7 +31,7 @@ create index if not exists contact_submissions_inquiry_type_created_at_idx
 
 alter table public.contact_submissions enable row level security;
 revoke all on table public.contact_submissions from public, anon, authenticated;
-grant insert on table public.contact_submissions to service_role;
+grant insert, select on table public.contact_submissions to service_role;
 
 create table if not exists private.contact_rate_limits (
   ip_hash text primary key,
