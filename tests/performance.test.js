@@ -89,3 +89,16 @@ test("secondary GitHub feeds load only when their sections approach the viewport
   assert.match(css, /content-visibility:auto/);
   assert.match(css, /contain-intrinsic-size:auto 850px/);
 });
+
+test("mobile text and skeleton animations avoid paint-heavy properties", () => {
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /@media\(max-width:800px\)/);
+  assert.match(css, /\.kinetic-word-window span\{\s*animation:kineticSwapMobile/);
+  const mobileAnimation = css.match(/@keyframes kineticSwapMobile\{([\s\S]*?)\n\}/)?.[1] || "";
+  assert.ok(mobileAnimation, "mobile kinetic animation should exist");
+  assert.doesNotMatch(mobileAnimation, /filter\s*:/, "mobile motion should avoid animated blur filters");
+  assert.match(mobileAnimation, /opacity:/);
+  assert.match(mobileAnimation, /transform:/);
+  assert.match(css, /\.skeleton\{\s*animation:none!important/);
+  assert.match(css, /\.national-rank-value strong\{[\s\S]*?animation:none!important/);
+});

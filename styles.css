@@ -514,3 +514,28 @@ nav a,#menu,button,.primary,.secondary,.case-study-links a{min-height:44px}
   .kinetic-track{animation:none!important}
   .skip-link{transition:none!important}
 }
+
+/* Keep the mobile visual identity while avoiding paint-heavy animated properties. */
+@media(max-width:800px){
+  .hero h1 em,
+  .heading h2 em,
+  .github-stage h2 em,
+  .live-deployments-head h2 em,
+  .national-rank-value strong{
+    animation:none!important;
+    background-position:50% center;
+  }
+  .kinetic-word-window span{
+    animation:kineticSwapMobile 12s cubic-bezier(.2,.7,.2,1) infinite;
+    filter:none!important;
+  }
+  .skeleton{
+    animation:none!important;
+    background-position:50% 0;
+  }
+}
+@keyframes kineticSwapMobile{
+  0%{opacity:0;transform:translate3d(0,45px,0) rotateX(-35deg) scale(.88)}
+  5%,20%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1)}
+  25%,100%{opacity:0;transform:translate3d(0,-42px,0) rotateX(28deg) scale(1.04)}
+}
