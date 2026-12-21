@@ -29,7 +29,7 @@ test("primary navigation exposes a label and current page state", () => {
     assert.match(html, /<nav[^>]*aria-label="Primary navigation"/i, page + " navigation needs a label");
     const nav = (html.match(/<nav\b[\s\S]*?<\/nav>/i) || [])[0] || "";
     const current = nav.match(/<a[^>]*aria-current="page"[^>]*>/i);
-    const route = page === "index.html" ? "/" : "/" + page.replace(/\\.html$/, "");
+    const route = page === "index.html" ? "/" : "/" + page.replace(/\.html$/, "");
     if (nav.includes('href="' + route + '"')) {
       assert.ok(current, page + " current nav link needs aria-current");
       assert.ok(current[0].includes('href="' + route + '"'), page + " aria-current must be on its own link");
