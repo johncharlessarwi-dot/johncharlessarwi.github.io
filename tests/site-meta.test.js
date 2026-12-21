@@ -66,3 +66,11 @@ test("shared navigation updates marked footer dates from cached site metadata", 
   assert.match(navigation, /Intl\.DateTimeFormat\("en-GB"/);
   assert.match(navigation, /Last updated: /);
 });
+
+test("Lighthouse preview server stubs the commit metadata endpoint", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const server = fs.readFileSync(path.join(__dirname, "..", "scripts", "lighthouse-server.js"), "utf8");
+  assert.match(server, /pathname === "\/api\/site-meta"/);
+  assert.match(server, /source: "preview-fixture"/);
+});
