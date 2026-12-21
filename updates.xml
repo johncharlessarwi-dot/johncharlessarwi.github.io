@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 16:40:54 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 16:45:32 GMT</lastBuildDate>
+    <item>
+  <title>perf(home): reduce offscreen rendering and curate projects</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757</guid>
+  <pubDate>Mon, 21 Dec 2026 16:45:19 GMT</pubDate>
+  <description>perf(home): reduce offscreen rendering and curate projects</description>
+</item>
     <item>
   <title>seo(portfolio): clean URLs and self-hosted social assets</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a</link>
@@ -102,12 +109,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee</guid>
   <pubDate>Sun, 20 Dec 2026 07:38:04 GMT</pubDate>
   <description>security: harden contact request records and disclosure</description>
-</item>
-    <item>
-  <title>feat(marketing): publish automated public updates hub</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/08117e116dbf4601263b6f7d89b938ceea5653f3</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/08117e116dbf4601263b6f7d89b938ceea5653f3</guid>
-  <pubDate>Sun, 20 Dec 2026 07:36:50 GMT</pubDate>
-  <description>feat(marketing): publish automated public updates hub</description>
 </item>
 </channel></rss>
