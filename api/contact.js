@@ -75,7 +75,9 @@ function allowLocalRateLimit(ipHash) {
 
 async function verifyTurnstile(token, ip) {
   const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return { ok: true, configured: false };
+  const siteKey = process.env.TURNSTILE_SITE_KEY;
+  if (!secret && !siteKey) return { ok: true, configured: false };
+  if (!secret || !siteKey) return { ok: false, configured: true, unavailable: true };
   if (!token) return { ok: false, configured: true };
 
   const params = new URLSearchParams({ secret, response: token });
