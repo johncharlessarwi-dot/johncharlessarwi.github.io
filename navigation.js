@@ -20,11 +20,16 @@
 
   // Progressive enhancement: reveal content as it enters the viewport.
   // Content remains visible when JavaScript, IntersectionObserver or motion support is unavailable.
-  const revealSelector = [
-    ".hero", ".page-hero", ".section", ".band", ".page-panel", ".path-card",
-    ".card", ".featured-case", ".resume-preview", ".faq-item", ".page-cta",
-    ".pricing-intro", ".pricing-table-wrap", ".profile-tile", ".product-tile"
-  ].join(",");
+  // Keep the homepage hero visible for the first paint and LCP. Revealing every
+  // nested card on this long page creates unnecessary style/layout work on mobile.
+  const isHomePage = Boolean(document.querySelector("main#main-content > section#home"));
+  const revealSelector = isHomePage
+    ? "main#main-content > section:not(#home)"
+    : [
+        ".hero", ".page-hero", ".section", ".band", ".page-panel", ".path-card",
+        ".card", ".featured-case", ".resume-preview", ".faq-item", ".page-cta",
+        ".pricing-intro", ".pricing-table-wrap", ".profile-tile", ".product-tile"
+      ].join(",");
   const revealItems = [...document.querySelectorAll(revealSelector)];
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
