@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 20 Dec 2026 18:23:18 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 06:40:37 GMT</lastBuildDate>
+    <item>
+  <title>fix(portfolio): harden cached GitHub snapshot fallbacks</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad</guid>
+  <pubDate>Mon, 21 Dec 2026 06:40:05 GMT</pubDate>
+  <description>fix(portfolio): harden cached GitHub snapshot fallbacks</description>
+</item>
     <item>
   <title>a11y(portfolio): improve keyboard and motion accessibility</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71</link>
@@ -137,12 +144,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/c8e90c7a851fed6d6ec358cf347027562ca9a1f2</guid>
   <pubDate>Tue, 24 Nov 2026 04:22:41 GMT</pubDate>
   <description>fix(nav): let short-screen visitors scroll through the site menu</description>
-</item>
-    <item>
-  <title>Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/042c03170fbf0c2e587955d7b6797b81f432fd51</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/042c03170fbf0c2e587955d7b6797b81f432fd51</guid>
-  <pubDate>Sat, 21 Nov 2026 17:12:25 GMT</pubDate>
-  <description>Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening</description>
 </item>
 </channel></rss>

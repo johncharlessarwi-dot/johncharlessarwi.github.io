@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-20T18:23:18.015Z",
+  "generatedAt": "2026-12-21T06:40:37.831Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "cb4754329daed0f31776382bfcee393a61f929ad",
+      "shortSha": "cb47543",
+      "date": "2026-12-21T06:40:05Z",
+      "title": "fix(portfolio): harden cached GitHub snapshot fallbacks",
+      "summary": "fix(portfolio): harden cached GitHub snapshot fallbacks",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad"
+    },
     {
       "sha": "df1c77fade0add4e106d8c27305c6e0530399e71",
       "shortSha": "df1c77f",
@@ -153,14 +161,6 @@
       "title": "fix(nav): let short-screen visitors scroll through the site menu",
       "summary": "fix(nav): let short-screen visitors scroll through the site menu",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/c8e90c7a851fed6d6ec358cf347027562ca9a1f2"
-    },
-    {
-      "sha": "042c03170fbf0c2e587955d7b6797b81f432fd51",
-      "shortSha": "042c031",
-      "date": "2026-11-21T17:12:25Z",
-      "title": "Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening",
-      "summary": "Merge pull request #7 from johncharlessarwi-dot/improvements/portfolio-ci-token-hardening",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/042c03170fbf0c2e587955d7b6797b81f432fd51"
     }
   ]
 }
