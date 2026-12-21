@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-21T15:46:44.647Z",
+  "generatedAt": "2026-12-21T15:50:26.265Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "a614707ad14aeeba219ae76283170a8fc7f3901e",
+      "shortSha": "a614707",
+      "date": "2026-12-21T15:50:03Z",
+      "title": "test(a11y): strengthen mobile navigation and zoom coverage",
+      "summary": "test(a11y): strengthen mobile navigation and zoom coverage",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e"
+    },
     {
       "sha": "ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5",
       "shortSha": "ab39c4d",
@@ -137,22 +145,6 @@
       "title": "UI/UX: mobile and accessibility polish (#13)",
       "summary": "UI/UX: mobile and accessibility polish (#13)",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/47bfc69fcfbb31a2fcb70fde6907fb64ecf24710"
-    },
-    {
-      "sha": "977ba9a892e22a8a2a27ea58cbef4adebef3c868",
-      "shortSha": "977ba9a",
-      "date": "2026-11-24T04:32:44Z",
-      "title": "Merge pull request #11 from johncharlessarwi-dot/improvements/responsive-navigation-nov24",
-      "summary": "Merge pull request #11 from johncharlessarwi-dot/improvements/responsive-navigation-nov24",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/977ba9a892e22a8a2a27ea58cbef4adebef3c868"
-    },
-    {
-      "sha": "8bf8c16c1e70693712a88e066f8680cae8c6d5d3",
-      "shortSha": "8bf8c16",
-      "date": "2026-11-24T04:29:41Z",
-      "title": "test(nav): measure the exact viewport independently of browser chrome",
-      "summary": "test(nav): measure the exact viewport independently of browser chrome",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8bf8c16c1e70693712a88e066f8680cae8c6d5d3"
     }
   ]
 }

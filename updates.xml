@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 15:46:44 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 15:50:26 GMT</lastBuildDate>
+    <item>
+  <title>test(a11y): strengthen mobile navigation and zoom coverage</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e</guid>
+  <pubDate>Mon, 21 Dec 2026 15:50:03 GMT</pubDate>
+  <description>test(a11y): strengthen mobile navigation and zoom coverage</description>
+</item>
     <item>
   <title>perf(home): reduce initial render work on mobile</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5</link>
@@ -123,19 +130,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/47bfc69fcfbb31a2fcb70fde6907fb64ecf24710</guid>
   <pubDate>Sun, 06 Dec 2026 19:35:41 GMT</pubDate>
   <description>UI/UX: mobile and accessibility polish (#13)</description>
-</item>
-    <item>
-  <title>Merge pull request #11 from johncharlessarwi-dot/improvements/responsive-navigation-nov24</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/977ba9a892e22a8a2a27ea58cbef4adebef3c868</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/977ba9a892e22a8a2a27ea58cbef4adebef3c868</guid>
-  <pubDate>Tue, 24 Nov 2026 04:32:44 GMT</pubDate>
-  <description>Merge pull request #11 from johncharlessarwi-dot/improvements/responsive-navigation-nov24</description>
-</item>
-    <item>
-  <title>test(nav): measure the exact viewport independently of browser chrome</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8bf8c16c1e70693712a88e066f8680cae8c6d5d3</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8bf8c16c1e70693712a88e066f8680cae8c6d5d3</guid>
-  <pubDate>Tue, 24 Nov 2026 04:29:41 GMT</pubDate>
-  <description>test(nav): measure the exact viewport independently of browser chrome</description>
 </item>
 </channel></rss>
