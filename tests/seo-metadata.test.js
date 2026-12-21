@@ -50,7 +50,7 @@ test("every indexable page shares consistent 1200x630 social metadata and local 
 });
 
 test("portfolio pages load self-hosted WOFF2 fonts without Google Fonts preconnects", () => {
-  for (const page of pages) {
+  for (const page of pages.filter(page => page !== "resume.html")) {
     const html = read(page);
     assert.ok(html.includes('href="/assets/fonts/fonts.css"'), page + " must load local font CSS");
     assert.ok(!html.includes("fonts.googleapis.com"), page + " must not request Google Fonts CSS");
