@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 16:45:32 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 16:50:54 GMT</lastBuildDate>
+    <item>
+  <title>test(a11y): strengthen navigation and zoom coverage</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</guid>
+  <pubDate>Mon, 21 Dec 2026 16:50:33 GMT</pubDate>
+  <description>test(a11y): strengthen navigation and zoom coverage</description>
+</item>
     <item>
   <title>perf(home): reduce offscreen rendering and curate projects</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757</link>
@@ -102,12 +109,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1</guid>
   <pubDate>Sun, 20 Dec 2026 07:54:01 GMT</pubDate>
   <description>feat(portfolio): aurora animations and GitHub contributor ranking</description>
-</item>
-    <item>
-  <title>security: harden contact request records and disclosure</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee</guid>
-  <pubDate>Sun, 20 Dec 2026 07:38:04 GMT</pubDate>
-  <description>security: harden contact request records and disclosure</description>
 </item>
 </channel></rss>

@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-21T16:45:32.222Z",
+  "generatedAt": "2026-12-21T16:50:54.177Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "253e419b948698c57f7f79f9804bf2481379d95d",
+      "shortSha": "253e419",
+      "date": "2026-12-21T16:50:33Z",
+      "title": "test(a11y): strengthen navigation and zoom coverage",
+      "summary": "test(a11y): strengthen navigation and zoom coverage",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d"
+    },
     {
       "sha": "01590611df8a7f61555ff7e241d74d5cc2761757",
       "shortSha": "0159061",
@@ -113,14 +121,6 @@
       "title": "feat(portfolio): aurora animations and GitHub contributor ranking",
       "summary": "feat(portfolio): aurora animations and GitHub contributor ranking",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1"
-    },
-    {
-      "sha": "0a7c421f6711ce9e964de2df6fea76f490ad40ee",
-      "shortSha": "0a7c421",
-      "date": "2026-12-20T07:38:04Z",
-      "title": "security: harden contact request records and disclosure",
-      "summary": "security: harden contact request records and disclosure",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0a7c421f6711ce9e964de2df6fea76f490ad40ee"
     }
   ]
 }
