@@ -35,7 +35,7 @@ test("successful project enquiries emit a conversion event and redirect to a noi
   const analytics = fs.readFileSync(path.join(root, "analytics.js"), "utf8");
   const thankYou = fs.readFileSync(path.join(root, "thank-you.html"), "utf8");
   assert.match(app, /jos:project-form-success/);
-  assert.match(app, /thank-you\.html\?ref=/);
+  assert.match(app, /\/thank-you\?ref=/);
   assert.match(analytics, /jos_project_form_success/);
   assert.match(thankYou, /name="robots" content="noindex,nofollow"/);
   assert.match(thankYou, /JOS-\\d\{8\}-\[A-F0-9\]\{8\}/);
@@ -49,7 +49,9 @@ test("WhatsApp CTAs receive page-specific prefilled messages and analytics avoid
   }
   assert.match(analytics, /url\.origin \+ url\.pathname/);
   assert.match(analytics, /window\.va\("event"/);
-  assert.match(analytics, /jos_whatsapp_click/);\n  assert.match(analytics, /jos_business_enquiry_click/);\n  assert.match(analytics, /jos_job_opportunity_click/);
+  assert.match(analytics, /jos_whatsapp_click/);
+  assert.match(analytics, /jos_business_enquiry_click/);
+  assert.match(analytics, /jos_job_opportunity_click/);
 });
 
 test("business contact routes keep WhatsApp distinct from career email enquiries", () => {
@@ -57,4 +59,6 @@ test("business contact routes keep WhatsApp distinct from career email enquiries
   assert.match(html, /CAREER & COLLABORATION[\s\S]*?mailto:johncharlessarwi@gmail\.com\?subject=Software/);
   assert.match(html, /BUSINESS ENQUIRIES[\s\S]*?wa\.me\/255698170989/);
   assert.match(html, /class="primary" href="https:\/\/wa\.me\/255698170989/);
+  assert.match(html, /mailto:johncharlessarwi@gmail\.com\?subject=Software[^"]*" data-cta-type="job"/);
+  assert.match(html, /wa\.me\/255698170989" data-cta-type="business"/);
 });
