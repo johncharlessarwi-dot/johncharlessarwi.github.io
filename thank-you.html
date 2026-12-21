@@ -40,7 +40,7 @@
 <script>
 (() => {
   const reference = new URLSearchParams(window.location.search).get("ref") || "";
-  if (!/^JOS-\\d{8}-[A-F0-9]{8}$/.test(reference)) return;
+  if (!/^JOS-\d{8}-[A-F0-9]{8}$/.test(reference)) return;
   document.getElementById("reference-number").textContent = reference;
   document.getElementById("reference-wrap").hidden = false;
 })();
