@@ -34,7 +34,8 @@ test("service structured data describes the website and software development off
 });
 
 test("service landing page provides direct, descriptive project enquiry routes", () => {
-  assert.match(html, /wa\.me\/255698170989" data-cta-type="business"/);\n  const analytics = fs.readFileSync(path.join(__dirname, "..", "analytics.js"), "utf8");\n  assert.match(analytics, /"\\/custom-software-development-tanzania": "Hello JOHN ONLINE SERVICES AND APPLICATIONS/);
+  assert.match(html, /wa\.me\/255698170989" data-cta-type="business"/);
+  const analytics = fs.readFileSync(path.join(__dirname, "..", "analytics.js"), "utf8");\n  assert.match(analytics, /"\/custom-software-development-tanzania": "Hello JOHN ONLINE SERVICES AND APPLICATIONS/);
   assert.match(html, /Get a project quote on WhatsApp/);
   assert.match(html, /href="\/contact"/);
   assert.match(html, /Start a WhatsApp project enquiry/);
