@@ -5,12 +5,10 @@ const featured=[
 {name:"wpms",title:"WPMS — Pharmacy ERP",category:"systems",description:"A multi-branch pharmaceutical system for stock, sales, purchasing and pharmacy operations.",live:"https://wpms-ten.vercel.app/",tags:["Next.js","Prisma","PostgreSQL"]},
 {name:"BHOKE-AGROVERT-SYSTEM",title:"Bhoke Agrovet System",category:"systems",description:"An agrovet management platform for products, inventory, sales and customer orders.",tags:["Inventory","Business system"]},
 {name:"JOB-CRAFT-AGENTIC-AI",title:"John JobCraft AI",category:"ai",description:"An AI-powered CV and career workflow concept for stronger job applications.",tags:["AI","Career tech","Automation"]},
-{name:"safe-net",title:"SafeNet",category:"systems",description:"Network access and FreeRADIUS management tooling for safer infrastructure.",tags:["Python","Flask","Networking"]},
-{name:"campusconnectapp",title:"Campus Connect",category:"web",description:"A campus-focused platform to help students discover useful university information.",tags:["Web app","Student tech"]},
-{name:"agentic-tourism-platform",title:"Agentic Tourism Platform",category:"ai",description:"AI-enabled tourism experiences and intelligent travel workflows.",tags:["AI","Tourism","Automation"]}
+{name:"safe-net",title:"SafeNet",category:"systems",description:"Network access and FreeRADIUS management tooling for safer infrastructure.",tags:["Python","Flask","Networking"]}
 ];
 let projects=[],filter="all",query="",showAllProjects=false;
-const INITIAL_PROJECT_LIMIT=12;
+const INITIAL_PROJECT_LIMIT=6;
 const $=id=>document.getElementById(id);
 const setBusy=(id,value)=>$(id)?.setAttribute("aria-busy",String(value));
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -55,9 +53,7 @@ async function loadProjects(){
   const safeProfile=profile||{public_repos:repos.length,followers:0};$("repos").textContent=safeProfile.public_repos;$("followers").textContent=safeProfile.followers;$("stars").textContent=repos.reduce((n,r)=>n+r.stargazers_count,0);$("sync").textContent=profile?"CACHED GITHUB DATA · UPDATED "+new Date().toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"}):"PARTIAL GITHUB DATA · PROFILE TEMPORARILY UNAVAILABLE";
   const map=new Map(repos.map(r=>[r.name.toLowerCase(),r]));
   const top=featured.map(p=>{const r=map.get(p.name.toLowerCase());return {...p,url:r?.html_url||null,stars:r?.stargazers_count||0,updated_at:r?.updated_at||null}});
-  const names=new Set(featured.map(p=>p.name.toLowerCase()));
-  const rest=repos.filter(r=>!names.has(r.name.toLowerCase())).map(r=>({name:r.name,title:r.name.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),category:category(r),description:r.description||"A public repository by John Charles Sarwi. Explore the source for details.",url:r.html_url,stars:r.stargazers_count,updated_at:r.updated_at,tags:[r.language||"Software",r.fork?"Fork":"GitHub"]}));
-  projects=[...top,...rest].map(p=>({...p,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();
+  projects=top.map(p=>({...p,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();
  }catch(e){$("sync").textContent="CURATED PROJECT LIST · GITHUB TEMPORARILY UNAVAILABLE";projects=featured.map(p=>({...p,url:null,stars:0,updated_at:null,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();}
 }
 async function loadEvents(){
