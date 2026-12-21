@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
 Sitemap: https://john-charles-sarwi-portfolio.vercel.app/sitemap.xml
