@@ -47,24 +47,6 @@
     window.addEventListener("resize", () => { if (window.innerWidth > 680) setOpen(false); });
   }
 
-  // Let visitors pause the moving technology marquee; reduced-motion preferences always win.
-  const marquee = document.getElementById("tech-marquee");
-  const marqueeToggle = document.getElementById("marquee-toggle");
-  if (marquee && marqueeToggle) {
-    let userPaused = false;
-    const setMarqueePaused = paused => {
-      userPaused = paused;
-      marquee.classList.toggle("is-paused", paused);
-      marqueeToggle.setAttribute("aria-pressed", String(paused));
-      marqueeToggle.textContent = paused ? "Resume marquee" : "Pause marquee";
-    };
-    marqueeToggle.addEventListener("click", () => setMarqueePaused(!userPaused));
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
-      setMarqueePaused(true);
-      marqueeToggle.hidden = true;
-    }
-  }
-
   // Pause offscreen keyframe animations and let the browser skip rendering
   // distant sections until they approach the viewport.
   const motionBlocks = [...document.querySelectorAll("main#main-content > section, .kinetic-showcase")];
