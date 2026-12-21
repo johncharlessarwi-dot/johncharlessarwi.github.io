@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-21T16:01:23.165Z",
+  "generatedAt": "2026-12-21T16:40:54.652Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "84bc0fd9566f316ba4a5a9f214f1d663354e846a",
+      "shortSha": "84bc0fd",
+      "date": "2026-12-21T16:40:31Z",
+      "title": "seo(portfolio): clean URLs and self-hosted social assets",
+      "summary": "seo(portfolio): clean URLs and self-hosted social assets",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a"
+    },
     {
       "sha": "bef04ee53dcf8d1356515053e9ee39c8e9f61805",
       "shortSha": "bef04ee",
@@ -113,22 +121,6 @@
       "title": "feat(marketing): publish automated public updates hub",
       "summary": "feat(marketing): publish automated public updates hub",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/08117e116dbf4601263b6f7d89b938ceea5653f3"
-    },
-    {
-      "sha": "4e4083f649d17c9cbc53d635cb21276f808ef48d",
-      "shortSha": "4e4083f",
-      "date": "2026-12-20T07:34:36Z",
-      "title": "feat(portfolio): launch Moshi-based SaaS developer profile",
-      "summary": "feat(portfolio): launch Moshi-based SaaS developer profile",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/4e4083f649d17c9cbc53d635cb21276f808ef48d"
-    },
-    {
-      "sha": "b41c03d5e9574702d8e102846895633ec5faba97",
-      "shortSha": "b41c03d",
-      "date": "2026-12-16T14:08:14Z",
-      "title": "docs: add evidence-based enterprise acceptance checklist",
-      "summary": "docs: add evidence-based enterprise acceptance checklist",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b41c03d5e9574702d8e102846895633ec5faba97"
     }
   ]
 }

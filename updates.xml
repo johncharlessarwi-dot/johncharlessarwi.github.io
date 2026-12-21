@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 16:01:23 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 16:40:54 GMT</lastBuildDate>
+    <item>
+  <title>seo(portfolio): clean URLs and self-hosted social assets</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a</guid>
+  <pubDate>Mon, 21 Dec 2026 16:40:31 GMT</pubDate>
+  <description>seo(portfolio): clean URLs and self-hosted social assets</description>
+</item>
     <item>
   <title>feat(contact): improve project enquiries and conversion tracking</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805</link>
@@ -102,19 +109,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/08117e116dbf4601263b6f7d89b938ceea5653f3</guid>
   <pubDate>Sun, 20 Dec 2026 07:36:50 GMT</pubDate>
   <description>feat(marketing): publish automated public updates hub</description>
-</item>
-    <item>
-  <title>feat(portfolio): launch Moshi-based SaaS developer profile</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/4e4083f649d17c9cbc53d635cb21276f808ef48d</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/4e4083f649d17c9cbc53d635cb21276f808ef48d</guid>
-  <pubDate>Sun, 20 Dec 2026 07:34:36 GMT</pubDate>
-  <description>feat(portfolio): launch Moshi-based SaaS developer profile</description>
-</item>
-    <item>
-  <title>docs: add evidence-based enterprise acceptance checklist</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b41c03d5e9574702d8e102846895633ec5faba97</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b41c03d5e9574702d8e102846895633ec5faba97</guid>
-  <pubDate>Wed, 16 Dec 2026 14:08:14 GMT</pubDate>
-  <description>docs: add evidence-based enterprise acceptance checklist</description>
 </item>
 </channel></rss>
