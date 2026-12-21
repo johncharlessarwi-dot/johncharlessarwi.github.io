@@ -539,3 +539,9 @@ nav a,#menu,button,.primary,.secondary,.case-study-links a{min-height:44px}
   5%,20%{opacity:1;transform:translate3d(0,0,0) rotateX(0) scale(1)}
   25%,100%{opacity:0;transform:translate3d(0,-42px,0) rotateX(28deg) scale(1.04)}
 }
+
+/* Inline project-form feedback remains visible and readable on narrow screens. */
+.field-hint,.field-error{display:block;margin-top:7px;font:10px/1.6 var(--mono);letter-spacing:0;color:var(--muted)}
+.field-error{color:#ff9c9c}
+.project-form [aria-invalid="true"]{border-color:#ff8585!important;outline-color:#ff8585}
+.field-error[hidden]{display:none}
