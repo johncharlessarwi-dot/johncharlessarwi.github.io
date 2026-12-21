@@ -93,3 +93,13 @@ test("mobile workflow runs axe WCAG 2.2 AA and retains violation reports", () =>
   assert.ok(workflow.includes("axe-reports/*.json"));
   assert.ok(fs.existsSync(path.join(root, "scripts/axe-summary.js")));
 });
+
+test("icon-only controls have accessible names and asynchronous feeds announce updates", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(html, /<button id="menu"[^>]*aria-label="Open navigation menu"/);
+  assert.match(html, /<button id="case-study-close"[^>]*aria-label="Close project overview"/);
+  for (const id of ["sync", "projects", "project-updates", "events", "deployments-list", "home-updates-list"]) {
+    const node = html.match(new RegExp('<[^>]+id="' + id + '"[^>]*>'))?.[0] || "";
+    assert.match(node, /aria-live="polite"/, id + " should announce asynchronous changes");
+  }
+});
