@@ -77,6 +77,7 @@ test("about page has no horizontal overflow at an effective 200% zoom width", { 
       "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
       "--disable-background-networking", "--host-resolver-rules=MAP * ~NOTFOUND",
       "--allow-file-access-from-files", "--hide-scrollbars", "--force-device-scale-factor=1",
+      "--force-page-scale-factor=2",
       "--user-data-dir=" + path.join(temp, "profile"), "--window-size=1000,1200",
       "--virtual-time-budget=3000", "--dump-dom", pathToFileURL(frame).href,
     ], { encoding: "utf8", timeout: 30000, maxBuffer: 8 * 1024 * 1024 });

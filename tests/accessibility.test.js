@@ -36,6 +36,20 @@ test("primary navigation exposes a label and current page state", () => {
   }
 });
 
+test("mobile navigation keeps a primary contact CTA and closes on outside interaction", () => {
+  const navigation = fs.readFileSync(path.join(root, "navigation.js"), "utf8");
+  assert.match(navigation, /menu\.setAttribute\("aria-expanded"/);
+  assert.match(navigation, /document\.addEventListener\("click"/);
+  assert.match(navigation, /!nav\.contains\(event\.target\) && !menu\.contains\(event\.target\)/);
+
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    const nav = (html.match(/<nav\b[\s\S]*?<\/nav>/i) || [])[0];
+    if (!nav) continue;
+    assert.match(nav, /href="\.\/contact\.html"[^>]*class="navbtn"|class="navbtn"[^>]*href="\.\/contact\.html"/, page + " mobile nav needs its primary contact CTA");
+  }
+});
+
 test("project overview dialog traps focus and restores focus to its opener", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
