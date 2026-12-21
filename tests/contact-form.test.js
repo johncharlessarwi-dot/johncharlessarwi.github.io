@@ -25,8 +25,8 @@ test("client and server validate Tanzania mobile prefixes and normalize local nu
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const api = fs.readFileSync(path.join(root, "api/contact.js"), "utf8");
   assert.match(app, /validateTanzanianPhone/);
-  assert.match(app, /\+255\|0\)\[67\]/);
-  assert.match(api, /\+255\|0\)\[67\]/);
+  assert.match(app, /\(\?:\\\+255\|0\)\[67\]/);
+  assert.match(api, /\(\?:\\\+255\|0\)\[67\]/);
   assert.match(api, /compactPhone\.startsWith\("0"\)\s*\?\s*"\+255"/);
 });
 
