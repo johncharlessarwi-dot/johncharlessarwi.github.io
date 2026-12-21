@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-21T15:42:51.409Z",
+  "generatedAt": "2026-12-21T15:46:44.647Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5",
+      "shortSha": "ab39c4d",
+      "date": "2026-12-21T15:46:26Z",
+      "title": "perf(home): reduce initial render work on mobile",
+      "summary": "perf(home): reduce initial render work on mobile",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5"
+    },
     {
       "sha": "3d1ed7e9d6966545e7f8c78088ba3a5ff051409d",
       "shortSha": "3d1ed7e",
@@ -145,22 +153,6 @@
       "title": "test(nav): measure the exact viewport independently of browser chrome",
       "summary": "test(nav): measure the exact viewport independently of browser chrome",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8bf8c16c1e70693712a88e066f8680cae8c6d5d3"
-    },
-    {
-      "sha": "b9e5fb3430ab126c3e8a1d0e71a6ef8ae53a4ed2",
-      "shortSha": "b9e5fb3",
-      "date": "2026-11-24T04:29:01Z",
-      "title": "test(nav): check the contact link in Chrome at four window sizes",
-      "summary": "test(nav): check the contact link in Chrome at four window sizes",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b9e5fb3430ab126c3e8a1d0e71a6ef8ae53a4ed2"
-    },
-    {
-      "sha": "b696096b7922d5e521080a920e29cf5595390bb6",
-      "shortSha": "b696096",
-      "date": "2026-11-24T04:25:22Z",
-      "title": "test(nav): check mobile menu visibility and scrolling",
-      "summary": "test(nav): check mobile menu visibility and scrolling",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b696096b7922d5e521080a920e29cf5595390bb6"
     }
   ]
 }

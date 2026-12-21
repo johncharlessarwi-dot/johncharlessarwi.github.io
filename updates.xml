@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 15:42:51 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 15:46:44 GMT</lastBuildDate>
+    <item>
+  <title>perf(home): reduce initial render work on mobile</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5</guid>
+  <pubDate>Mon, 21 Dec 2026 15:46:26 GMT</pubDate>
+  <description>perf(home): reduce initial render work on mobile</description>
+</item>
     <item>
   <title>perf(portfolio): right-size the profile image for mobile</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3d1ed7e9d6966545e7f8c78088ba3a5ff051409d</link>
@@ -130,19 +137,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8bf8c16c1e70693712a88e066f8680cae8c6d5d3</guid>
   <pubDate>Tue, 24 Nov 2026 04:29:41 GMT</pubDate>
   <description>test(nav): measure the exact viewport independently of browser chrome</description>
-</item>
-    <item>
-  <title>test(nav): check the contact link in Chrome at four window sizes</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b9e5fb3430ab126c3e8a1d0e71a6ef8ae53a4ed2</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b9e5fb3430ab126c3e8a1d0e71a6ef8ae53a4ed2</guid>
-  <pubDate>Tue, 24 Nov 2026 04:29:01 GMT</pubDate>
-  <description>test(nav): check the contact link in Chrome at four window sizes</description>
-</item>
-    <item>
-  <title>test(nav): check mobile menu visibility and scrolling</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b696096b7922d5e521080a920e29cf5595390bb6</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b696096b7922d5e521080a920e29cf5595390bb6</guid>
-  <pubDate>Tue, 24 Nov 2026 04:25:22 GMT</pubDate>
-  <description>test(nav): check mobile menu visibility and scrolling</description>
 </item>
 </channel></rss>
