@@ -25,7 +25,7 @@ test("projects page exposes an ordered list of eight portfolio projects", () => 
   assert.ok(list, "projects page must include an ItemList entity");
   assert.equal(
     page.mainEntity?.["@id"],
-    "https://john-charles-sarwi-portfolio.vercel.app/projects.html#project-list"
+    "https://john-charles-sarwi-portfolio.vercel.app/projects#project-list"
   );
   assert.equal(list.numberOfItems, 8);
   assert.equal(list.itemListElement.length, 8);

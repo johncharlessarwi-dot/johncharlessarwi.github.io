@@ -29,9 +29,10 @@ test("primary navigation exposes a label and current page state", () => {
     assert.match(html, /<nav[^>]*aria-label="Primary navigation"/i, page + " navigation needs a label");
     const nav = (html.match(/<nav\b[\s\S]*?<\/nav>/i) || [])[0] || "";
     const current = nav.match(/<a[^>]*aria-current="page"[^>]*>/i);
-    if (nav.includes('href="./' + page + '"')) {
+    const route = page === "index.html" ? "/" : "/" + page.replace(/\\.html$/, "");
+    if (nav.includes('href="' + route + '"')) {
       assert.ok(current, page + " current nav link needs aria-current");
-      assert.ok(current[0].includes('href="./' + page + '"'), page + " aria-current must be on its own link");
+      assert.ok(current[0].includes('href="' + route + '"'), page + " aria-current must be on its own link");
     }
   }
 });
@@ -46,7 +47,7 @@ test("mobile navigation keeps a primary contact CTA and closes on outside intera
     const html = fs.readFileSync(path.join(root, page), "utf8");
     const nav = (html.match(/<nav\b[\s\S]*?<\/nav>/i) || [])[0];
     if (!nav) continue;
-    assert.match(nav, /href="\.\/contact\.html"[^>]*class="navbtn"|class="navbtn"[^>]*href="\.\/contact\.html"/, page + " mobile nav needs its primary contact CTA");
+    assert.match(nav, /href="\/contact"[^>]*class="navbtn"|class="navbtn"[^>]*href="\/contact"/, page + " mobile nav needs its primary contact CTA");
   }
 });
 

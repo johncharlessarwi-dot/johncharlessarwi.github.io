@@ -15,7 +15,7 @@ function readJsonLd() {
 }
 
 test("service landing page targets website and custom software searches in Tanzania", () => {
-  assert.match(html, /<title>Website &amp; Custom Software Development in Tanzania \| JOHN ONLINE SERVICES<\/title>|<title>Website & Custom Software Development in Tanzania \| JOHN ONLINE SERVICES<\/title>/);
+  assert.match(html, /<title>Custom Software in Tanzania \| JOHN ONLINE SERVICES<\/title>/);
   assert.match(html, /<h1>Website & custom software development <em>in Tanzania\.<\/em><\/h1>/);
   assert.match(html, /Website development and custom software development in Tanzania/);
   assert.match(html, /business websites, web applications and custom management systems/);
@@ -36,7 +36,7 @@ test("service structured data describes the website and software development off
 test("service landing page provides direct, descriptive project enquiry routes", () => {
   assert.match(html, /wa\.me\/255698170989\?text=/);
   assert.match(html, /Get a project quote on WhatsApp/);
-  assert.match(html, /href="\.\/contact\.html"/);
+  assert.match(html, /href="\/contact"/);
   assert.match(html, /Start a WhatsApp project enquiry/);
-  assert.match(html, /href="\.\/projects\.html"/);
+  assert.match(html, /href="\/projects"/);
 });

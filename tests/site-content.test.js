@@ -15,17 +15,17 @@ const readJsonLd = (html, page) => {
 
 test("homepage navigation points to existing portfolio pages", () => {
   const html = read("index.html");
-  for (const page of ["about.html", "projects.html", "services.html", "resume.html", "contact.html"]) {
+  for (const [route, page] of [["/about", "about.html"], ["/projects", "projects.html"], ["/services", "services.html"], ["/resume", "resume.html"], ["/contact", "contact.html"]]) {
     assert.ok(fs.existsSync(path.join(root, page)), page + " must exist");
-    assert.ok(html.includes('./' + page), "homepage navigation must link to " + page);
+    assert.ok(html.includes('href="' + route + '"'), "homepage navigation must link to " + route);
   }
 });
 
 test("homepage links visitors to both career and custom software landing pages", () => {
   const html = read("index.html");
-  assert.ok(html.includes('./software-developer-tanzania.html'));
-  assert.ok(html.includes('./custom-software-development-tanzania.html'));
-  assert.ok(read("services.html").includes('./custom-software-development-tanzania.html'));
+  assert.ok(html.includes('href="/software-developer-tanzania"'));
+  assert.ok(html.includes('href="/custom-software-development-tanzania"'));
+  assert.ok(read("services.html").includes('href="/custom-software-development-tanzania"'));
 });
 
 test("homepage has no literal escaped newline before activity content", () => {
@@ -76,7 +76,7 @@ test("delivery panel accurately identifies GitHub Actions workflow activity", ()
 
 test("sitemap includes all public portfolio pages", () => {
   const sitemap = read("sitemap.xml");
-  for (const page of ["/", "/about.html", "/projects.html", "/services.html", "/resume.html", "/contact.html", "/bizflow-ai.html", "/software-developer-tanzania.html", "/custom-software-development-tanzania.html"]) {
+  for (const page of ["/", "/about", "/projects", "/services", "/resume", "/contact", "/bizflow-ai", "/software-developer-tanzania", "/custom-software-development-tanzania"]) {
     assert.ok(sitemap.includes("https://john-charles-sarwi-portfolio.vercel.app" + page), page + " must be discoverable");
     const urlBlock = sitemap.split("<url>").find(block => block.includes("<loc>https://john-charles-sarwi-portfolio.vercel.app" + page + "</loc>"));
     assert.ok(urlBlock, page + " must have a sitemap URL block");
@@ -139,7 +139,7 @@ test("homepage includes canonical, Open Graph image and Twitter sharing metadata
 });
 
 test("every indexable portfolio page has a unique canonical and social preview metadata", () => {
-  const pages = ["index.html", "about.html", "projects.html", "services.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html"];
+  const pages = ["index.html", "about.html", "projects.html", "updates.html", "services.html", "pricing.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html", "privacy.html", "terms.html"];
   const canonicals = [];
   for (const page of pages) {
     const html = read(page);
@@ -161,9 +161,12 @@ test("robots.txt allows public crawling and points to the portfolio sitemap", ()
   assert.ok(robots.includes("Sitemap: https://john-charles-sarwi-portfolio.vercel.app/sitemap.xml"));
 });
 
-test("homepage prioritizes its profile image and preconnects the font asset origin", () => {
+test("homepage prioritizes its profile image and self-hosts the active font families", () => {
   const html = read("index.html");
-  assert.ok(html.includes('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'));
+  assert.ok(html.includes('<link rel="stylesheet" href="/assets/fonts/fonts.css">'));
+  assert.ok(html.includes('href="/assets/fonts/manrope-400-latin.woff2"'));
+  assert.ok(!html.includes("fonts.googleapis.com"));
+  assert.ok(!html.includes("fonts.gstatic.com"));
   assert.ok(html.includes('alt="John Charles Sarwi" width="76" height="76" fetchpriority="high" decoding="async"'));
 });
 
@@ -226,8 +229,8 @@ test("career landing page targets John Sarwi, the business brand and all four ca
 test("custom software page connects the business service to its founder profile and project evidence", () => {
   const html = read("custom-software-development-tanzania.html");
   assert.ok(html.includes("Built by a software developer in Tanzania"));
-  assert.ok(html.includes("./software-developer-tanzania.html"));
-  assert.ok(html.includes("./projects.html"));
+  assert.ok(html.includes('href="/software-developer-tanzania"'));
+  assert.ok(html.includes('href="/projects"'));
   assert.ok(html.includes("John Charles Sarwi"));
   assert.ok(html.includes("Mwenge Catholic University (MWECAU)"));
 });
@@ -246,7 +249,7 @@ test("custom software landing page shows selected project evidence with descript
   assert.ok(html.includes('href="https://bizflow-ai-xi.vercel.app/"'));
   assert.ok(html.includes('href="https://wpms-ten.vercel.app/"'));
   assert.ok(html.includes('rel="noopener noreferrer"'));
-  assert.ok(html.includes("./projects.html"));
+  assert.ok(html.includes('href="/projects"'));
 });
 
 
@@ -284,13 +287,13 @@ test("homepage repeats the intended Tanzanian business buyer audience and concre
 });
 
 
-test("all canonical content pages publish concise 110-160 character descriptions", () => {
-  const pages = ["index.html", "about.html", "projects.html", "services.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html"];
+test("all canonical content pages publish concise 140-160 character descriptions", () => {
+  const pages = ["index.html", "about.html", "projects.html", "updates.html", "services.html", "pricing.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html", "privacy.html", "terms.html"];
   for (const page of pages) {
     const html = read(page);
     const match = html.match(/<meta name="description" content="([^"]+)">/i);
     assert.ok(match, page + " must have a description meta tag");
-    assert.ok(match[1].length >= 110 && match[1].length <= 160, page + " description must be 110-160 characters; got " + match[1].length);
+    assert.ok(match[1].length >= 140 && match[1].length <= 160, page + " description must be 140-160 characters; got " + match[1].length);
   }
 });
 
@@ -315,7 +318,7 @@ test("long-lived site pages show a current copyright year and last-updated date"
   for (const page of pages) {
     const html = read(page);
     assert.match(html, /2026/, page + " must show the current year 2026");
-    assert.ok(html.includes("Last updated: 29 October 2026"), page + " must show a last-updated stamp");
+    assert.ok(html.includes('data-last-updated'), page + " must expose a commit-derived last-updated stamp");
   }
 });
 
@@ -325,15 +328,15 @@ test("legal pages exist with metadata and both policies are linked from site foo
     const html = read(page);
     assert.match(html, /<title>[^<]+<\/title>/);
     assert.match(html, /<meta name="description" content="[^"]{110,160}">/);
-    assert.ok(html.includes("Last updated: 29 October 2026"));
+    assert.ok(html.includes('data-last-updated'));
     assert.ok(html.includes("© 2026 JOHN ONLINE SERVICES AND APPLICATIONS"));
     assert.ok(html.includes("application/ld+json"));
   }
   const pages = ["index.html", "about.html", "projects.html", "services.html", "resume.html", "contact.html", "bizflow-ai.html", "software-developer-tanzania.html", "custom-software-development-tanzania.html", "terms.html", "privacy.html"];
   for (const page of pages) {
     const html = read(page);
-    assert.ok(html.includes('href="./terms.html"'), page + " must link to Terms of Service");
-    assert.ok(html.includes('href="./privacy.html"'), page + " must link to Privacy Policy");
+    assert.ok(html.includes('href="/terms"'), page + " must link to Terms of Service");
+    assert.ok(html.includes('href="/privacy"'), page + " must link to Privacy Policy");
   }
 });
 
@@ -341,13 +344,13 @@ test("legal pages exist with metadata and both policies are linked from site foo
 test("pricing page publishes a budget comparison table and is discoverable", () => {
   const html = read("pricing.html");
   assert.match(html, /<meta name="description" content="[^"]{110,160}">/);
-  assert.ok(html.includes("Last updated: 29 October 2026"));
+  assert.ok(html.includes('data-last-updated'));
   assert.ok(html.includes("© 2026 JOHN ONLINE SERVICES AND APPLICATIONS"));
   assert.ok(html.includes("<table class=\"pricing-table\">"));
   for (const band of ["Below TSh 300,000", "TSh 300,000 – 700,000", "TSh 700,000 – 1,500,000", "TSh 1,500,000 – 3,000,000", "Above TSh 3,000,000"]) {
     assert.ok(html.includes(band), "pricing guide must publish budget band: " + band);
   }
   assert.ok(html.includes("not fixed package prices or a binding quote"));
-  assert.ok(read("sitemap.xml").includes("https://john-charles-sarwi-portfolio.vercel.app/pricing.html"));
-  assert.ok(read("index.html").includes('href="./pricing.html"'));
+  assert.ok(read("sitemap.xml").includes("https://john-charles-sarwi-portfolio.vercel.app/pricing"));
+  assert.ok(read("index.html").includes('href="/pricing"'));
 });

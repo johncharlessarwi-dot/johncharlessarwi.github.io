@@ -25,7 +25,7 @@ test("BizFlow AI case study identifies its main project entity", () => {
   assert.ok(project, "case study must include a Project entity");
   assert.equal(
     page.mainEntity?.["@id"],
-    "https://john-charles-sarwi-portfolio.vercel.app/bizflow-ai.html#project"
+    "https://john-charles-sarwi-portfolio.vercel.app/bizflow-ai#project"
   );
   assert.equal(project.name, "BizFlow AI");
   assert.equal(project.url, "https://bizflow-ai-xi.vercel.app/");
@@ -35,7 +35,7 @@ test("BizFlow AI case study identifies its main project entity", () => {
   );
   assert.equal(
     project.mainEntityOfPage?.["@id"],
-    "https://john-charles-sarwi-portfolio.vercel.app/bizflow-ai.html#webpage"
+    "https://john-charles-sarwi-portfolio.vercel.app/bizflow-ai#webpage"
   );
 });
 
