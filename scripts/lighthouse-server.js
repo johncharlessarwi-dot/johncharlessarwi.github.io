@@ -54,6 +54,11 @@ const server = http.createServer((req, res) => {
     return send(req, res, 200, "application/json; charset=utf-8",
       JSON.stringify({ unavailable: true, deployments: [] }));
   }
+  if (pathname === "/api/site-meta") {
+    return send(req, res, 200, "application/json; charset=utf-8",
+      JSON.stringify({ lastUpdated: "2026-12-21T00:00:00Z", source: "preview-fixture" }),
+      "public, s-maxage=1800, stale-while-revalidate=86400");
+  }
   if (pathname === "/_vercel/insights/script.js") {
     return send(req, res, 200, "text/javascript; charset=utf-8",
       "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};");
