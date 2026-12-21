@@ -66,14 +66,14 @@ test("business contact routes keep WhatsApp distinct from career email enquiries
 
 test("contact page has a separate minimal job-opportunity form", () => {
   const html = fs.readFileSync(path.join(root, "contact.html"), "utf8");
-  const form = html.match(/<form id="job-form"[\\s\\S]*?<\\/form>/)?.[0] || "";
+  const form = html.match(/<form id="job-form"[\s\S]*?<\/form>/)?.[0] || "";
   assert.ok(form, "job opportunity form should exist on contact page");
   assert.match(form, /name="inquiryType" value="job"/);
   assert.match(form, /name="role" required/);
   assert.match(form, /name="name"[^>]*required/);
   assert.match(form, /name="email" type="email"[^>]*required/);
   assert.match(form, /name="message" required minlength="10"/);
-  assert.match(html, /src="\\.\\/contact\\.js" defer/);
+  assert.match(html, /src="\.\/contact\.js" defer/);
   assert.match(html, /id="job-form-status" role="status" aria-live="polite"/);
   const analytics = fs.readFileSync(path.join(root, "analytics.js"), "utf8");
   assert.match(analytics, /jos_job_form_start/);
