@@ -162,7 +162,7 @@ async function submitProject(e){
    if(result.field==="phone"){setProjectFieldError(phoneField,result.error);phoneField.focus();return}
    throw Error(result.error||"Unable to send your request right now.");
   }
-  if(typeof window.va==="function")window.va("event",{name:"Project Enquiry Success"});
+  document.dispatchEvent(new CustomEvent("jos:project-form-success"));
   window.location.assign("./thank-you.html?ref="+encodeURIComponent(result.orderId||""));
  }catch(err){status.textContent=err.message+" You can also email johncharlessarwi@gmail.com directly."}
  finally{button.disabled=false;button.textContent="Send project request ↗"}
