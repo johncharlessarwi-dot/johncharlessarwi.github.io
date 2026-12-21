@@ -78,4 +78,7 @@ test("contact page has a separate minimal job-opportunity form", () => {
   const analytics = fs.readFileSync(path.join(root, "analytics.js"), "utf8");
   assert.match(analytics, /jos_job_form_start/);
   assert.match(analytics, /jos_job_form_success/);
+  const thankYou = fs.readFileSync(path.join(root, "thank-you.html"), "utf8");
+  assert.match(thankYou, /Your enquiry has been received/);
+  assert.doesNotMatch(thankYou, /Your project enquiry has been received/);
 });
