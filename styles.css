@@ -570,3 +570,5 @@ main#main-content>section:not(#home),.kinetic-showcase{content-visibility:auto;c
 #job-form-status{font-size:10px;color:#9aabc1;line-height:1.6}
 .job-opportunity-form .form-grid{margin-top:18px}
 .job-opportunity-form .form-actions button{min-height:44px}
+
+#form-status.is-success,#job-form-status.is-success{color:var(--cyan)}
