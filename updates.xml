@@ -4,7 +4,7 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 21 Dec 2026 16:50:54 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 14:00:24 GMT</lastBuildDate>
     <item>
   <title>test(a11y): strengthen navigation and zoom coverage</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</link>
@@ -102,12 +102,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456</guid>
   <pubDate>Sun, 20 Dec 2026 09:23:49 GMT</pubDate>
   <description>feat: animated portfolio contributor and updates UI</description>
-</item>
-    <item>
-  <title>feat(portfolio): aurora animations and GitHub contributor ranking</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/92fb9816534c1d34b8eed470689974d3a7b156c1</guid>
-  <pubDate>Sun, 20 Dec 2026 07:54:01 GMT</pubDate>
-  <description>feat(portfolio): aurora animations and GitHub contributor ranking</description>
 </item>
 </channel></rss>
