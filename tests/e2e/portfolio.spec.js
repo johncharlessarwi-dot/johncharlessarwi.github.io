@@ -21,7 +21,7 @@ test("mobile navigation opens, exposes the primary CTA and closes on outside tap
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(nav.locator(".navbtn")).toBeVisible();
-  await page.locator("main").click({ position: { x: 12, y: 12 } });
+  await page.locator("header .brand").click();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
 });
 
