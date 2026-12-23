@@ -103,3 +103,13 @@ test("icon-only controls have accessible names and asynchronous feeds announce u
     assert.match(node, /aria-live="polite"/, id + " should announce asynchronous changes");
   }
 });
+
+test("mobile navigation moves focus into the menu and restores it after Escape", () => {
+  const navigation = fs.readFileSync(path.join(root, "navigation.js"), "utf8");
+  assert.match(navigation, /requestAnimationFrame\(\(\) => navLinks\[0\]\?\.focus\(\)\)/);
+  assert.match(navigation, /if \(restoreFocus\) menu\.focus\(\)/);
+  assert.match(navigation, /if \(event\.key === "Escape"\) closeMenu\(\{ restoreFocus: true \}\)/);
+  assert.match(navigation, /event\.key === "Tab" && isOpen\(\)/);
+  assert.match(navigation, /event\.shiftKey && document\.activeElement === first/);
+  assert.match(navigation, /!event\.shiftKey && document\.activeElement === last/);
+});
