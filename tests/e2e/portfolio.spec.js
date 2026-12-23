@@ -40,7 +40,7 @@ test("business enquiry form validates and reaches the thank-you route", async ({
   await form.locator('[name="service"]').selectOption({ label: "Custom website" });
   await form.locator('[name="message"]').fill("A Playwright smoke test for the business enquiry flow.");
   await form.locator('button[type="submit"]').click();
-  await expect(page).toHaveURL(/thank-you\.html\?ref=JOS-TEST-BUSINESS$/);
+  await expect(page).toHaveURL(/thank-you\?ref=JOS-TEST-BUSINESS$/);
 });
 
 test("job opportunity form validates and reaches the thank-you route", async ({ page }) => {
