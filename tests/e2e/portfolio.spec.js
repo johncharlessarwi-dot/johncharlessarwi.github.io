@@ -65,5 +65,5 @@ test("WPMS case study presents its real product preview and architecture diagram
   await page.goto("/wpms");
   await expect(page.getByRole("heading", { name: /Pharmacy operations/i })).toBeVisible();
   await expect(page.locator('img[alt^="PHARMAFLOW / WPMS high-level architecture"]')).toBeVisible();
-  await expect(page.getByRole("link", { name: /View source repository/i })).toHaveAttribute("href", "https://github.com/johncharlessarwi-dot/wpms");
+  await expect(page.getByRole("link", { name: /View source repository/i }).first()).toHaveAttribute("href", "https://github.com/johncharlessarwi-dot/wpms");
 });
