@@ -8,12 +8,12 @@ module.exports = defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4173",
     browserName: "chromium",
-    headless: true
+    headless: true,
   },
   webServer: {
     command: "node scripts/lighthouse-server.js",
     url: "http://127.0.0.1:4173/",
     reuseExistingServer: !process.env.CI,
-    timeout: 30000
-  }
+    timeout: 30000,
+  },
 });
