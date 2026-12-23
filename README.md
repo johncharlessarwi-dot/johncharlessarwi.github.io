@@ -108,7 +108,7 @@ The browser requests one same-origin `/api/github` snapshot rather than fanning 
 
 - `node --test tests/*.test.js` — API, security, metadata, sitemap and internal-link checks.
 - ESLint 10.17.0 — undefined-variable and unreachable-code checks for browser, API, script and test JavaScript.
-- Prettier 3.10.3 — formatting checks for workflow/configuration files, documentation and the Playwright suite.
+- Prettier 3.10.3 — formatting checks for workflow/configuration files and the Playwright suite.
 - Playwright/Chromium — public page rendering, mobile navigation, business enquiries and job-opportunity submissions.
 - Lighthouse — mobile throttled-4G checks for Performance, Accessibility, Best Practices and SEO.
 - axe-core — WCAG 2.2 AA automated accessibility checks.
