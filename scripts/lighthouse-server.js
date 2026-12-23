@@ -70,7 +70,14 @@ const server = http.createServer((req, res) => {
   }
 
   let target = path.resolve(root, "." + decodeURIComponent(pathname));
-  if (pathname.endsWith("/")) target = path.join(target, "index.html");
+  if (pathname.endsWith("/")) {
+    target = path.join(target, "index.html");
+  } else if (!path.extname(target) && fs.existsSync(target + ".html")) {
+    // Mirror Vercel cleanUrls locally so browser tests exercise production routes.
+    target += ".html";
+  } else if (!path.extname(target) && fs.existsSync(path.join(target, "index.html"))) {
+    target = path.join(target, "index.html");
+  }
   if (!target.startsWith(root + path.sep) && target !== path.join(root, "index.html")) {
     return send(req, res, 403, "text/plain; charset=utf-8", "Forbidden");
   }
