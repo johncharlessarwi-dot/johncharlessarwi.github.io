@@ -14,6 +14,7 @@ module.exports = [
       "navigation.js",
       "analytics.js",
       "app.js",
+      "home-updates.js",
       "github-leaderboard.js",
     ],
     languageOptions: {
