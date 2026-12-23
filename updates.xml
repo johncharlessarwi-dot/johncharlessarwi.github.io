@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 23 Dec 2026 06:51:49 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 06:56:03 GMT</lastBuildDate>
+    <item>
+  <title>security(portfolio): strengthen CSP and privacy controls</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d</guid>
+  <pubDate>Wed, 23 Dec 2026 06:55:47 GMT</pubDate>
+  <description>security(portfolio): strengthen CSP and privacy controls</description>
+</item>
     <item>
   <title>a11y(portfolio): improve mobile navigation keyboard focus</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659</link>
@@ -95,12 +102,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c</guid>
   <pubDate>Sun, 20 Dec 2026 17:43:18 GMT</pubDate>
   <description>fix(portfolio): cache GitHub data behind Vercel</description>
-</item>
-    <item>
-  <title>feat(portfolio): add Tanzania-wide GitHub ranking</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e3d80f23cf010984877cd8da9efd63eb1ca1e00d</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e3d80f23cf010984877cd8da9efd63eb1ca1e00d</guid>
-  <pubDate>Sun, 20 Dec 2026 17:39:22 GMT</pubDate>
-  <description>feat(portfolio): add Tanzania-wide GitHub ranking</description>
 </item>
 </channel></rss>

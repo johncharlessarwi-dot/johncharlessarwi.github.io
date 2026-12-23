@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-23T06:51:49.078Z",
+  "generatedAt": "2026-12-23T06:56:03.049Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "8c7a4009743271ca2c43825f1ae83a0193ee695d",
+      "shortSha": "8c7a400",
+      "date": "2026-12-23T06:55:47Z",
+      "title": "security(portfolio): strengthen CSP and privacy controls",
+      "summary": "security(portfolio): strengthen CSP and privacy controls",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d"
+    },
     {
       "sha": "3003380754da525645a6468f97388d1a7f45c659",
       "shortSha": "3003380",
@@ -105,14 +113,6 @@
       "title": "fix(portfolio): cache GitHub data behind Vercel",
       "summary": "fix(portfolio): cache GitHub data behind Vercel",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c"
-    },
-    {
-      "sha": "e3d80f23cf010984877cd8da9efd63eb1ca1e00d",
-      "shortSha": "e3d80f2",
-      "date": "2026-12-20T17:39:22Z",
-      "title": "feat(portfolio): add Tanzania-wide GitHub ranking",
-      "summary": "feat(portfolio): add Tanzania-wide GitHub ranking",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e3d80f23cf010984877cd8da9efd63eb1ca1e00d"
     }
   ]
 }
