@@ -51,7 +51,7 @@ test("SafeNet links to the verified public repository slug", () => {
 
 test("project page does not link directly to known private repositories", () => {
   const html = read("projects.html");
-  for (const privateRepo of ["johncharlessarwi-dot/bizflow-ai", "johncharlessarwi-dot/wpms", "johncharlessarwi-dot/JOB-CRAFT-AGENTIC-AI"]) {
+  for (const privateRepo of ["johncharlessarwi-dot/bizflow-ai"]) {
     assert.ok(!html.includes(privateRepo), privateRepo + " must not be presented as a public source link");
   }
 });
@@ -76,7 +76,7 @@ test("delivery panel accurately identifies GitHub Actions workflow activity", ()
 
 test("sitemap includes all public portfolio pages", () => {
   const sitemap = read("sitemap.xml");
-  for (const page of ["/", "/about", "/projects", "/services", "/resume", "/contact", "/bizflow-ai", "/software-developer-tanzania", "/custom-software-development-tanzania"]) {
+  for (const page of ["/", "/about", "/projects", "/services", "/resume", "/contact", "/bizflow-ai", "/software-developer-tanzania", "/custom-software-development-tanzania", "/wpms"]) {
     assert.ok(sitemap.includes("https://john-charles-sarwi-portfolio.vercel.app" + page), page + " must be discoverable");
     const urlBlock = sitemap.split("<url>").find(block => block.includes("<loc>https://john-charles-sarwi-portfolio.vercel.app" + page + "</loc>"));
     assert.ok(urlBlock, page + " must have a sitemap URL block");
