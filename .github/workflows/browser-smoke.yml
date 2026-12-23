@@ -26,7 +26,7 @@ jobs:
           npm init -y
           npm install --no-save --no-package-lock @playwright/test@1.66.1 eslint@10.17.0 prettier@3.10.3
       - name: Lint JavaScript with ESLint
-        run: npx eslint app.js analytics.js navigation.js updates.js api scripts tests playwright.config.js eslint.config.js
+        run: npx eslint app.js analytics.js navigation.js contact.js github-leaderboard.js api scripts tests playwright.config.js eslint.config.js
       - name: Check formatting with Prettier
         run: npx prettier --check .github/workflows/browser-smoke.yml .github/workflows/secret-scan.yml .github/dependabot.yml vercel.json README.md playwright.config.js eslint.config.js tests/e2e/portfolio.spec.js
       - name: Install Chromium
