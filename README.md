@@ -47,6 +47,7 @@ These repositories provide publicly accessible source-code examples from my soft
 - [Campus Connect — university information platform](https://github.com/johncharlessarwi-dot/campusconnectapp)
 - [SmartVote Platform — digital election workflows](https://github.com/johncharlessarwi-dot/smartvote-platform)
 - [PHARMAFLOW — pharmacy management system](https://github.com/johncharlessarwi-dot/PHARMACEUTICAL-MANAGEMENT-SYSYTEM)
+- [WPMS — pharmacy ERP](https://github.com/johncharlessarwi-dot/wpms) — Next.js, Prisma, PostgreSQL and FEFO workflows.
 - [MWECAU DigiVote — Laravel-based voting platform](https://github.com/johncharlessarwi-dot/mwecau_digivote_laravel)
 
 For current live products, selected case studies and project enquiries, visit the [official portfolio](https://john-charles-sarwi-portfolio.vercel.app/).
