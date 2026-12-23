@@ -2,6 +2,12 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const handler = require("../api/contact");
 
+// These legacy webhook tests exercise the compatibility path, never a live database or Turnstile account.
+delete process.env.SUPABASE_URL;
+delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+delete process.env.TURNSTILE_SITE_KEY;
+delete process.env.TURNSTILE_SECRET_KEY;
+
 function responseRecorder() {
   return {
     headers: {},

@@ -142,6 +142,38 @@ function validateTanzanianPhone(field){
  setProjectFieldError(field,message);
  return valid;
 }
+let turnstileWidgetId=null;
+async function initContactTurnstile(){
+ const container=$("turnstile-container"),tokenInput=$("turnstile-token");
+ if(!container||!tokenInput)return;
+ try{
+  const response=await fetch("/api/contact-config",{headers:{Accept:"application/json"},credentials:"same-origin"});
+  if(!response.ok)return;
+  const config=await response.json();
+  if(!config.turnstileSiteKey)return;
+  container.hidden=false;
+  if(!window.turnstile){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async=true;script.defer=true;
+    script.onload=resolve;script.onerror=reject;
+    document.head.appendChild(script);
+   });
+  }
+  if(!window.turnstile)return;
+  turnstileWidgetId=window.turnstile.render("#turnstile-widget",{
+   sitekey:config.turnstileSiteKey,
+   callback:token=>{tokenInput.value=token},
+   "expired-callback":()=>{tokenInput.value=""},
+   "error-callback":()=>{tokenInput.value=""}
+  });
+ }catch{
+  container.hidden=false;
+  const status=$("form-status");
+  if(status)status.textContent="Spam protection could not load. Refresh the page before sending.";
+ }
+}
 async function submitProject(e){
  e.preventDefault();
  const form=e.currentTarget,status=$("form-status"),button=$("submit-project");
@@ -150,6 +182,11 @@ async function submitProject(e){
  if(!form.reportValidity())return;
  const data=Object.fromEntries(new FormData(form).entries());
  if(data.website){status.textContent="Unable to submit this request.";return}
+ const turnstileContainer=$("turnstile-container");
+ if(turnstileContainer&&!turnstileContainer.hidden&&!data.turnstileToken){
+  status.textContent="Please complete the spam protection check.";
+  return;
+ }
  button.disabled=true;button.textContent="Sending request…";status.textContent="Sending your project request…";
  try{
   const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
@@ -158,8 +195,10 @@ async function submitProject(e){
    if(result.field==="phone"){setProjectFieldError(phoneField,result.error);phoneField.focus();return}
    throw Error(result.error||"Unable to send your request right now.");
   }
+  status.textContent="Your enquiry was received. Preparing your confirmation…";
+  status.classList.add("is-success");
   document.dispatchEvent(new CustomEvent("jos:project-form-success"));
-  window.location.assign("./thank-you.html?ref="+encodeURIComponent(result.orderId||""));
+  window.setTimeout(()=>window.location.assign("/thank-you?ref="+encodeURIComponent(result.orderId||"")),450);
  }catch(err){status.textContent=err.message+" You can also email johncharlessarwi@gmail.com directly."}
  finally{button.disabled=false;button.textContent="Send project request ↗"}
 }
@@ -224,6 +263,7 @@ if(projectForm){
   else if(field?.validity?.valid)setProjectFieldError(field,"");
  });
  if(phoneField)validateTanzanianPhone(phoneField);
+ initContactTurnstile();
  projectForm.addEventListener("submit",submitProject);
 }
 $("year").textContent=new Date().getFullYear();

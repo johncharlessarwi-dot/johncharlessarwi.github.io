@@ -6,13 +6,16 @@
   var whatsappMessages = {
     "/": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I found your portfolio and would like to discuss a digital project.",
     "/index.html": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I found your portfolio and would like to discuss a digital project.",
-    "/about.html": "Hello John, I read your developer profile and would like to discuss a technical collaboration.",
-    "/projects.html": "Hello John, I viewed your projects and would like to discuss a similar software solution.",
-    "/services.html": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I am interested in your website and custom software services.",
-    "/pricing.html": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I reviewed your pricing and would like a project quotation.",
-    "/contact.html": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I would like to discuss a business project.",
-    "/software-developer-tanzania.html": "Hello John, I am contacting you about a software engineering opportunity or technical collaboration.",
-    "/custom-software-development-tanzania.html": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I need a website or custom software solution."
+    "/about": "Hello John, I read your developer profile and would like to discuss a technical collaboration.",
+    "/projects": "Hello John, I viewed your projects and would like to discuss a similar software solution.",
+    "/updates": "Hello John, I viewed your latest build updates and would like to discuss a software project.",
+    "/services": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I am interested in your website and custom software services.",
+    "/pricing": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I reviewed your pricing and would like a project quotation.",
+    "/contact": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I would like to discuss a business project.",
+    "/resume": "Hello John, I reviewed your Software Developer resume and would like to discuss an opportunity.",
+    "/bizflow-ai": "Hello John, I viewed the BizFlow AI case study and would like to discuss an AI-enabled business system.",
+    "/software-developer-tanzania": "Hello John, I am contacting you about a software engineering opportunity or technical collaboration.",
+    "/custom-software-development-tanzania": "Hello JOHN ONLINE SERVICES AND APPLICATIONS, I need a website or custom software solution."
   };
 
   function safeLink(link) {
@@ -71,9 +74,9 @@
       (destination.protocol === "https:" || destination.protocol === "http:") &&
       (destination.hostname === "wa.me" || destination.hostname === "www.wa.me" || destination.hostname === "api.whatsapp.com")
     ) {
-      track("jos_whatsapp_click", link);
+      track(link.dataset.ctaType === "business" ? "jos_business_enquiry_click" : "jos_whatsapp_click", link);
     } else if (href.toLowerCase().startsWith("mailto:")) {
-      track("jos_email_click", link);
+      track(link.dataset.ctaType === "job" ? "jos_job_opportunity_click" : "jos_email_click", link);
     } else if (href.toLowerCase().startsWith("tel:")) {
       track("jos_phone_click", link);
     }
@@ -82,10 +85,19 @@
   document.addEventListener("submit", function (event) {
     if (event.target && event.target.id === "project-form") {
       track("jos_project_form_start", null);
+    } else if (event.target && event.target.id === "job-form") {
+      track("jos_job_form_start", null);
     }
   }, true);
 
   document.addEventListener("jos:project-form-success", function () {
     track("jos_project_form_success", null);
   });
+  document.addEventListener("jos:job-form-success", function () {
+    track("jos_job_form_success", null);
+  });
+
+  if (window.location.pathname === "/thank-you") {
+    track("jos_thank_you_view", null);
+  }
 })();
