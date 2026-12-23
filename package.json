@@ -6,7 +6,8 @@
     "test": "node --test tests/*.test.js",
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier --check eslint.config.cjs playwright.config.cjs playwright/**/*.spec.cjs package.json .prettierrc.json .github/dependabot.yml",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:links": "node --test tests/internal-links.test.js tests/external-links-security.test.js"
   },
   "devDependencies": {
     "@playwright/test": "1.57.0",
