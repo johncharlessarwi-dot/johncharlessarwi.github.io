@@ -23,23 +23,22 @@ for (const route of publicPages) {
   });
 }
 
-test(
-  "mobile navigation opens, focuses its first link and restores focus after Escape",
-  async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto("/about");
-    const toggle = page.locator("#menu");
-    const firstLink = page.locator("#nav a").first();
+test("mobile navigation opens, focuses its first link and restores focus after Escape", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/about");
+  const toggle = page.locator("#menu");
+  const firstLink = page.locator("#nav a").first();
 
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(firstLink).toBeFocused();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(firstLink).toBeFocused();
 
-    await page.keyboard.press("Escape");
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect(toggle).toBeFocused();
-  }
-);
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeFocused();
+});
 
 test("mobile navigation closes when the user taps outside it", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
@@ -52,29 +51,28 @@ test("mobile navigation closes when the user taps outside it", async ({ page }) 
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
-test(
-  "contact form validates required fields and Tanzanian mobile numbers without submitting",
-  async ({ page }) => {
-    await page.goto("/");
-    const form = page.locator("#project-form");
-    const phone = form.locator('[name="phone"]');
+test("contact form validates required fields and Tanzanian mobile numbers without submitting", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const form = page.locator("#project-form");
+  const phone = form.locator('[name="phone"]');
 
-    await expect(form).toBeVisible();
-    await expect(form).toHaveAttribute("id", "project-form");
-    await expect(form.locator('[name="name"]')).toHaveAttribute("required", "");
-    await expect(form.locator('[name="email"]')).toHaveAttribute("required", "");
+  await expect(form).toBeVisible();
+  await expect(form).toHaveAttribute("id", "project-form");
+  await expect(form.locator('[name="name"]')).toHaveAttribute("required", "");
+  await expect(form.locator('[name="email"]')).toHaveAttribute("required", "");
 
-    await form.locator('[name="name"]').fill("Test Visitor");
-    await form.locator('[name="email"]').fill("visitor@example.com");
-    await phone.fill("12345678");
-    await expect.poll(() => phone.evaluate((input) => input.validity.valid)).toBe(false);
+  await form.locator('[name="name"]').fill("Test Visitor");
+  await form.locator('[name="email"]').fill("visitor@example.com");
+  await phone.fill("12345678");
+  await expect.poll(() => phone.evaluate((input) => input.validity.valid)).toBe(false);
 
-    await phone.fill("0712345678");
-    await form.locator('[name="service"]').selectOption({ label: "Custom website" });
-    await form.locator('[name="message"]').fill("I need a business website with an enquiry form.");
-    await expect.poll(() => form.evaluate((element) => element.checkValidity())).toBe(true);
-  }
-);
+  await phone.fill("0712345678");
+  await form.locator('[name="service"]').selectOption({ label: "Custom website" });
+  await form.locator('[name="message"]').fill("I need a business website with an enquiry form.");
+  await expect.poll(() => form.evaluate((element) => element.checkValidity())).toBe(true);
+});
 
 test("resume exposes a valid downloadable PDF", async ({ page, request }) => {
   await page.goto("/resume");
