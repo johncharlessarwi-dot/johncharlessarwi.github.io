@@ -560,3 +560,11 @@ main#main-content>section:not(#home),.kinetic-showcase{content-visibility:auto;c
 .marquee-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid var(--line);background:#0d192a;color:var(--text);font:10px var(--mono);letter-spacing:.08em;cursor:pointer}
 .marquee-toggle:hover,.marquee-toggle:focus-visible{border-color:var(--cyan);color:var(--cyan);outline:2px solid #55e6e066;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.marquee-toggle{display:none}}
+
+/* Consistent project delivery-status badges. */
+.project-status{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:12px 0 2px;padding:6px 9px;border:1px solid var(--line);font:9px var(--mono);letter-spacing:.08em}
+.project-status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.project-status.status-live{color:#71e6ad;border-color:#71e6ad66}
+.project-status.status-demo{color:var(--cyan);border-color:#55e6e066}
+.project-status.status-development{color:#f0c36b;border-color:#f0c36b66}
+.project-status.status-concept{color:#a8b4c6;border-color:#a8b4c666}
