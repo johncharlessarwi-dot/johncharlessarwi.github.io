@@ -12,7 +12,7 @@ test("package scripts pin ESLint, Prettier and Playwright tooling", () => {
   assert.equal(pkg.scripts["format:check"].includes("prettier --check"), true);
   assert.equal(pkg.scripts["test:e2e"], "playwright test");
   assert.equal(pkg.devDependencies["@playwright/test"], "1.57.0");
-  assert.equal(pkg.devDependencies.eslint, "9.39.1");
+  assert.equal(pkg.devDependencies.eslint, "10.17.0");
   assert.equal(pkg.devDependencies.prettier, "3.7.4");
 });
 
