@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="phTitle phDescription">
+  <title id="phTitle">Animated PharmaFlow public preview</title>
+  <desc id="phDescription">A fictional animated pharmacy dashboard with inventory, expiry and sales cards. No live data is included.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#061526"/><stop offset=".55" stop-color="#103245"/><stop offset="1" stop-color="#0a4e4c"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13374a"/><stop offset="1" stop-color="#0d2738"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#83f2d9"/><stop offset="1" stop-color="#188c9a"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#63e4c4" stop-opacity=".23"/><stop offset="1" stop-color="#63e4c4" stop-opacity="0"/></radialGradient>
+    <clipPath id="chartClip"><rect x="416" y="269" width="555" height="160" rx="8"/></clipPath>
+  </defs>
+  <rect width="1200" height="530" rx="23" fill="url(#background)"/>
+  <circle cx="1130" cy="65" r="280" fill="url(#halo)">
+    <animate attributeName="opacity" values=".55;1;.55" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <g stroke="#7de4da" stroke-opacity=".1" fill="none">
+    <path d="M0 92H1200M0 172H1200M0 252H1200M0 332H1200M0 412H1200M0 492H1200"/>
+    <path d="M80 0V530M160 0V530M240 0V530M320 0V530M400 0V530M480 0V530M560 0V530M640 0V530M720 0V530M800 0V530M880 0V530M960 0V530M1040 0V530M1120 0V530"/>
+  </g>
+  <text x="72" y="85" fill="#7aedd0" font-family="Arial,sans-serif" font-weight="700" font-size="13" letter-spacing="3">MEET YOUR NEW PHARMACY WORKSPACE</text>
+  <text x="72" y="151" fill="#f0fbff" font-family="Arial,sans-serif" font-size="42" font-weight="800">A clearer view of</text>
+  <text x="72" y="207" fill="#85e9cd" font-family="Arial,sans-serif" font-size="42" font-weight="800">every operation.</text>
+  <text x="72" y="246" fill="#bbd3dd" font-family="Arial,sans-serif" font-size="16">Inventory · FEFO · Sales · Insights</text>
+  <g>
+    <rect x="72" y="284" width="215" height="52" rx="12" fill="#69e8c8"/>
+    <text x="179" y="317" text-anchor="middle" fill="#062f36" font-family="Arial,sans-serif" font-weight="800" font-size="15">OPEN PUBLIC PREVIEW</text>
+    <rect x="72" y="354" width="239" height="41" rx="9" stroke="#73d9cc" stroke-opacity=".35" fill="#ffffff0a"/>
+    <circle cx="94" cy="374" r="6" fill="#75edcf">
+      <animate attributeName="opacity" values=".35;1;.35" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="111" y="379" fill="#bce9e4" font-family="Arial,sans-serif" font-size="12">Illustrative preview only</text>
+    <text x="72" y="454" fill="#8faebd" font-family="Arial,sans-serif" font-size="13">Protected data appears only after sign-in.</text>
+  </g>
+  <g>
+    <rect x="361" y="62" width="762" height="417" rx="24" fill="#071d2c" stroke="#72d3ca" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M423 62V479" stroke="#416476" stroke-opacity=".5"/>
+    <rect x="376" y="80" width="32" height="33" rx="8" fill="#61dabf"/>
+    <path d="M391 86v21M381 96h21" stroke="#0a3540" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#7c9daf" opacity=".7">
+      <rect x="383" y="141" width="16" height="16" rx="4"/>
+      <rect x="383" y="178" width="16" height="16" rx="4"/>
+      <rect x="383" y="215" width="16" height="16" rx="4"/>
+    </g>
+    <rect x="373" y="135" width="4" height="28" rx="2" fill="#7ae8d1"/>
+    <text x="450" y="101" fill="#87a7b4" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">PHARMAFLOW / OVERVIEW</text>
+    <text x="450" y="136" fill="#effeff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Everything in one place.</text>
+    <rect x="962" y="94" width="135" height="26" rx="7" fill="#1a5d5c" stroke="#68e3c5" stroke-opacity=".4"/>
+    <text x="1029" y="111" text-anchor="middle" fill="#8ff1d8" font-family="Arial,sans-serif" font-size="9" font-weight="700">ILLUSTRATIVE DATA</text>
+    <g font-family="Arial,sans-serif">
+      <rect x="449" y="161" width="198" height="95" rx="13" fill="url(#card)" stroke="#7fc7cb" stroke-opacity=".22"/>
+      <rect x="664" y="161" width="198" height="95" rx="13" fill="url(#card)" stroke="#7fc7cb" stroke-opacity=".22"/>
+      <rect x="879" y="161" width="198" height="95" rx="13" fill="url(#card)" stroke="#7fc7cb" stroke-opacity=".22"/>
+      <text x="467" y="187" fill="#a6bec9" font-size="11">Sample stock</text>
+      <text x="467" y="223" fill="#f1ffff" font-size="26" font-weight="800">248</text>
+      <text x="683" y="187" fill="#a6bec9" font-size="11">Sample sales</text>
+      <text x="683" y="223" fill="#f1ffff" font-size="26" font-weight="800">1.28M</text>
+      <text x="897" y="187" fill="#a6bec9" font-size="11">Sample expiring</text>
+      <text x="897" y="223" fill="#f1ffff" font-size="26" font-weight="800">12</text>
+      <g fill="#83e5cb" font-size="10">
+        <text x="467" y="241">Inventory</text>
+        <text x="683" y="241">TZS</text>
+        <text x="897" y="241">Batches</text>
+      </g>
+    </g>
+    <rect x="448" y="273" width="629" height="166" rx="13" fill="#102a3c" stroke="#7fc7cb" stroke-opacity=".22"/>
+    <text x="471" y="299" fill="#e8fbfa" font-family="Arial,sans-serif" font-size="13" font-weight="700">Business pulse</text>
+    <text x="471" y="316" fill="#82a6b6" font-family="Arial,sans-serif" font-size="10">Illustrative activity trend</text>
+    <g clip-path="url(#chartClip)" fill="url(#accent)">
+      <rect x="476" y="374" width="27" height="57" rx="4"><animate attributeName="height" values="9;57;57" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="422;374;374" dur="2.4s" repeatCount="indefinite"/></rect>
+      <rect x="516" y="354" width="27" height="77" rx="4"><animate attributeName="height" values="8;77;77" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="423;354;354" dur="3s" repeatCount="indefinite"/></rect>
+      <rect x="556" y="367" width="27" height="64" rx="4"><animate attributeName="height" values="6;64;64" dur="2.7s" repeatCount="indefinite"/><animate attributeName="y" values="425;367;367" dur="2.7s" repeatCount="indefinite"/></rect>
+      <rect x="596" y="336" width="27" height="95" rx="4"><animate attributeName="height" values="10;95;95" dur="3.4s" repeatCount="indefinite"/><animate attributeName="y" values="421;336;336" dur="3.4s" repeatCount="indefinite"/></rect>
+      <rect x="636" y="352" width="27" height="79" rx="4"><animate attributeName="height" values="10;79;79" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="421;352;352" dur="3s" repeatCount="indefinite"/></rect>
+      <rect x="676" y="324" width="27" height="107" rx="4"><animate attributeName="height" values="12;107;107" dur="3.2s" repeatCount="indefinite"/><animate attributeName="y" values="419;324;324" dur="3.2s" repeatCount="indefinite"/></rect>
+      <rect x="716" y="344" width="27" height="87" rx="4"><animate attributeName="height" values="9;87;87" dur="2.9s" repeatCount="indefinite"/><animate attributeName="y" values="422;344;344" dur="2.9s" repeatCount="indefinite"/></rect>
+      <rect x="756" y="310" width="27" height="121" rx="4"><animate attributeName="height" values="11;121;121" dur="3.7s" repeatCount="indefinite"/><animate attributeName="y" values="420;310;310" dur="3.7s" repeatCount="indefinite"/></rect>
+      <rect x="796" y="332" width="27" height="99" rx="4"><animate attributeName="height" values="9;99;99" dur="3.1s" repeatCount="indefinite"/><animate attributeName="y" values="422;332;332" dur="3.1s" repeatCount="indefinite"/></rect>
+      <rect x="836" y="301" width="27" height="130" rx="4"><animate attributeName="height" values="10;130;130" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="421;301;301" dur="3.8s" repeatCount="indefinite"/></rect>
+      <rect x="876" y="326" width="27" height="105" rx="4"><animate attributeName="height" values="9;105;105" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="422;326;326" dur="3s" repeatCount="indefinite"/></rect>
+    </g>
+    <path d="M463 431H1066" stroke="#6ba4ae" stroke-opacity=".35"/>
+    <circle cx="1090" cy="292" r="4" fill="#7af2d5"><animate attributeName="opacity" values=".2;1;.2" dur="3s" repeatCount="indefinite"/></circle>
+    <text x="450" y="460" fill="#8fa7b1" font-family="Arial,sans-serif" font-size="10">SAMPLE DASHBOARD · NO PRIVATE DATA</text>
+  </g>
+  <circle cx="1134" cy="419" r="9" fill="#67f4d1" opacity=".75">
+    <animate attributeName="opacity" values=".2;.75;.2" dur="3.3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
