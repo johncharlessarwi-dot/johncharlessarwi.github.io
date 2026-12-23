@@ -16,5 +16,7 @@ test("homepage updates feed is deferred and loads only near the viewport", () =>
   assert.match(script, /cache: "default"/);
   assert.match(script, /observer\.disconnect\(\)/);
   assert.match(script, /if \("IntersectionObserver" in window\)/);
+  assert.match(script, /View GitHub activity/);
+  assert.match(script, /https:\/\/github\.com\/johncharlessarwi-dot/);
   assert.match(script, /finally \{[\s\S]*root\.setAttribute\("aria-busy", "false"\)/);
 });
