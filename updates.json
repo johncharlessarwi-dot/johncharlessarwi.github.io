@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-23T07:00:41.817Z",
+  "generatedAt": "2026-12-23T07:05:24.227Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "e5576af4d3535c099739205893ccadb02eae6162",
+      "shortSha": "e5576af",
+      "date": "2026-12-23T07:05:09Z",
+      "title": "feat(projects): add PHARMAFLOW WPMS case study",
+      "summary": "feat(projects): add PHARMAFLOW WPMS case study",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162"
+    },
     {
       "sha": "316f13cf7b9d53adf5c9861de062af258be0f392",
       "shortSha": "316f13c",
@@ -105,14 +113,6 @@
       "title": "a11y(portfolio): improve keyboard and motion accessibility",
       "summary": "a11y(portfolio): improve keyboard and motion accessibility",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71"
-    },
-    {
-      "sha": "685bb55ea5e67b0fb99ade0d83e4130e23c26a78",
-      "shortSha": "685bb55",
-      "date": "2026-12-20T18:03:48Z",
-      "title": "perf(portfolio): improve mobile loading and Lighthouse coverage",
-      "summary": "perf(portfolio): improve mobile loading and Lighthouse coverage",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78"
     }
   ]
 }

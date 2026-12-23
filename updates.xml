@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 23 Dec 2026 07:00:41 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 07:05:24 GMT</lastBuildDate>
+    <item>
+  <title>feat(projects): add PHARMAFLOW WPMS case study</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162</guid>
+  <pubDate>Wed, 23 Dec 2026 07:05:09 GMT</pubDate>
+  <description>feat(projects): add PHARMAFLOW WPMS case study</description>
+</item>
     <item>
   <title>feat(contact): add private enquiry storage and rate limiting</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392</link>
@@ -95,12 +102,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71</guid>
   <pubDate>Sun, 20 Dec 2026 18:23:06 GMT</pubDate>
   <description>a11y(portfolio): improve keyboard and motion accessibility</description>
-</item>
-    <item>
-  <title>perf(portfolio): improve mobile loading and Lighthouse coverage</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78</guid>
-  <pubDate>Sun, 20 Dec 2026 18:03:48 GMT</pubDate>
-  <description>perf(portfolio): improve mobile loading and Lighthouse coverage</description>
 </item>
 </channel></rss>
