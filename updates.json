@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-23T06:56:03.049Z",
+  "generatedAt": "2026-12-23T07:00:41.817Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "316f13cf7b9d53adf5c9861de062af258be0f392",
+      "shortSha": "316f13c",
+      "date": "2026-12-23T07:00:28Z",
+      "title": "feat(contact): add private enquiry storage and rate limiting",
+      "summary": "feat(contact): add private enquiry storage and rate limiting",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392"
+    },
     {
       "sha": "8c7a4009743271ca2c43825f1ae83a0193ee695d",
       "shortSha": "8c7a400",
@@ -105,14 +113,6 @@
       "title": "perf(portfolio): improve mobile loading and Lighthouse coverage",
       "summary": "perf(portfolio): improve mobile loading and Lighthouse coverage",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/685bb55ea5e67b0fb99ade0d83e4130e23c26a78"
-    },
-    {
-      "sha": "960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c",
-      "shortSha": "960cefa",
-      "date": "2026-12-20T17:43:18Z",
-      "title": "fix(portfolio): cache GitHub data behind Vercel",
-      "summary": "fix(portfolio): cache GitHub data behind Vercel",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/960cefa7e5eeea7e46ff0469ee26e3f49ad25a2c"
     }
   ]
 }
