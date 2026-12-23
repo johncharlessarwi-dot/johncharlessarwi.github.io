@@ -397,3 +397,34 @@ test("accepts local and international Tanzanian mobile numbers and normalizes th
     else process.env.ORDER_WEBHOOK_SECRET = oldSecret;
   }
 });
+
+
+test("records safe diagnostics when Apps Script returns an HTML deployment page", async () => {
+  const oldUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const oldSecret = process.env.ORDER_WEBHOOK_SECRET;
+  const originalFetch = global.fetch;
+  const originalConsoleError = console.error;
+  const logMessages = [];
+  process.env.GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/test-deployment/exec";
+  process.env.ORDER_WEBHOOK_SECRET = "private-test-secret";
+  global.fetch = async () => new Response("<html>private sign-in page</html>", {
+    status: 200, headers: { "content-type": "text/html; charset=utf-8" }
+  });
+  console.error = (...args) => logMessages.push(args.join(" "));
+  try {
+    const res = await callHandler(validRequest());
+    assert.equal(res.statusCode, 502);
+    assert.match(res.body.error, /could not deliver your order email/i);
+    assert.equal(logMessages.length, 1);
+    assert.match(logMessages[0], /non_json_response/);
+    assert.match(logMessages[0], /text\/html/);
+    assert.doesNotMatch(logMessages.join(" "), /private sign-in page|private-test-secret|customer@example\.com/);
+  } finally {
+    console.error = originalConsoleError;
+    global.fetch = originalFetch;
+    if (oldUrl === undefined) delete process.env.GOOGLE_APPS_SCRIPT_URL;
+    else process.env.GOOGLE_APPS_SCRIPT_URL = oldUrl;
+    if (oldSecret === undefined) delete process.env.ORDER_WEBHOOK_SECRET;
+    else process.env.ORDER_WEBHOOK_SECRET = oldSecret;
+  }
+});
