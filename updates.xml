@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 23 Dec 2026 07:05:24 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 07:09:55 GMT</lastBuildDate>
+    <item>
+  <title>fix(resume): align CV stack and add downloadable PDF</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad</guid>
+  <pubDate>Wed, 23 Dec 2026 07:09:44 GMT</pubDate>
+  <description>fix(resume): align CV stack and add downloadable PDF</description>
+</item>
     <item>
   <title>feat(projects): add PHARMAFLOW WPMS case study</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162</link>
@@ -95,12 +102,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad</guid>
   <pubDate>Mon, 21 Dec 2026 06:40:05 GMT</pubDate>
   <description>fix(portfolio): harden cached GitHub snapshot fallbacks</description>
-</item>
-    <item>
-  <title>a11y(portfolio): improve keyboard and motion accessibility</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71</guid>
-  <pubDate>Sun, 20 Dec 2026 18:23:06 GMT</pubDate>
-  <description>a11y(portfolio): improve keyboard and motion accessibility</description>
 </item>
 </channel></rss>

@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-23T07:05:24.227Z",
+  "generatedAt": "2026-12-23T07:09:55.471Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "0142baf6b6a4550dc06606e501bddad1ddc20dad",
+      "shortSha": "0142baf",
+      "date": "2026-12-23T07:09:44Z",
+      "title": "fix(resume): align CV stack and add downloadable PDF",
+      "summary": "fix(resume): align CV stack and add downloadable PDF",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad"
+    },
     {
       "sha": "e5576af4d3535c099739205893ccadb02eae6162",
       "shortSha": "e5576af",
@@ -105,14 +113,6 @@
       "title": "fix(portfolio): harden cached GitHub snapshot fallbacks",
       "summary": "fix(portfolio): harden cached GitHub snapshot fallbacks",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad"
-    },
-    {
-      "sha": "df1c77fade0add4e106d8c27305c6e0530399e71",
-      "shortSha": "df1c77f",
-      "date": "2026-12-20T18:23:06Z",
-      "title": "a11y(portfolio): improve keyboard and motion accessibility",
-      "summary": "a11y(portfolio): improve keyboard and motion accessibility",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/df1c77fade0add4e106d8c27305c6e0530399e71"
     }
   ]
 }
