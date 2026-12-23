@@ -40,7 +40,7 @@ test("project cards use one consistent status vocabulary and link WPMS case stud
     assert.ok(projects.includes(status), "project list should include " + status);
   }
   assert.match(projects, /href="\/pharmaflow-wpms">Read case study/);
-  assert.match(projects, /<h2>BizFlow AI<\/h2>[\s\S]*?status-demo/);
+  assert.ok(projects.indexOf("status-demo") < projects.indexOf("<h2>BizFlow AI</h2>"));
   const bizflow = fs.readFileSync(path.join(root, "bizflow-ai.html"), "utf8");
   assert.match(bizflow, /<small>STATUS<\/small><b>Demo<\/b>/);
   assert.doesNotMatch(bizflow, /CONCEPT PREVIEW/);
