@@ -11,6 +11,7 @@ test("package scripts pin ESLint, Prettier and Playwright tooling", () => {
   assert.equal(pkg.scripts.lint, "eslint . --max-warnings=0");
   assert.equal(pkg.scripts["format:check"].includes("prettier --check"), true);
   assert.equal(pkg.scripts["test:e2e"], "playwright test");
+  assert.equal(pkg.scripts["check:links"], "node --test tests/internal-links.test.js tests/external-links-security.test.js");
   assert.equal(pkg.devDependencies["@playwright/test"], "1.57.0");
   assert.equal(pkg.devDependencies.eslint, "10.17.0");
   assert.equal(pkg.devDependencies.prettier, "3.7.4");
