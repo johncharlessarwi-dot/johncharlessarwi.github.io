@@ -86,7 +86,7 @@ Then open `http://127.0.0.1:4173/`. Vercel serverless endpoints under `/api` sti
 
 ## Quality and delivery checks
 
-GitHub Actions runs the Node regression suite, ESLint, Prettier, Playwright smoke tests, Gitleaks secret scanning, and a separate mobile 4G Lighthouse + axe WCAG 2.2 AA workflow. Pull requests receive Vercel Preview Deployments through the repository's Vercel integration; production deployment is tied to the protected `main` branch.
+GitHub Actions runs the Node regression suite, ESLint, Prettier, internal-link checks, Playwright smoke tests, Gitleaks secret scanning, and a separate mobile 4G Lighthouse + axe WCAG 2.2 AA workflow. Pull requests receive Vercel Preview Deployments through the repository's Vercel integration; production deployment is tied to the protected `main` branch.
 
 ## Architecture decisions
 
