@@ -133,3 +133,10 @@ test("generated project links explicitly use noopener and noreferrer", () => {
   assert.match(app, /rel="noopener noreferrer"/);
   assert.doesNotMatch(app, /rel="noreferrer"/);
 });
+
+test("homepage logo and official website card point to the correct destinations", () => {
+  const html = read("index.html");
+  assert.match(html, /<a class="brand" href="\/">/);
+  assert.match(html, /href="https:\/\/johnonlineservices\.netlify\.app\/" target="_blank" rel="noopener noreferrer">Visit official website/);
+  assert.doesNotMatch(html, /href="https:\/\/john-charles-sarwi-portfolio\.vercel\.app\/"[^>]*>Visit official website/);
+});
