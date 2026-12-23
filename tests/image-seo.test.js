@@ -31,7 +31,7 @@ test("HTML images have alt attributes and local sources exist", () => {
 
       if (!src || /^(?:[a-z][a-z\d+.-]*:|\/\/|data:)/i.test(src)) continue;
 
-      const localPath = path.resolve(root, decodeURIComponent(src.split(/[?#]/)[0]).replace(/^\\/+/, ""));
+      const localPath = path.resolve(root, decodeURIComponent(src.split(/[?#]/)[0]).replace(/^\/+/, ""));
       if (!localPath.startsWith(root + path.sep) && localPath !== root) {
         failures.push(file + ": image source escapes repository root (" + src + ")");
       } else if (!fs.existsSync(localPath)) {
