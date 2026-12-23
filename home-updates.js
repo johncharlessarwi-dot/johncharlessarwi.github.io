@@ -59,9 +59,13 @@
         });
       }
     } catch {
-      root.replaceChildren(
-        make("p", "home-updates-empty", "The latest feed is temporarily unavailable. Visit the complete build log for updates.")
-      );
+      const fallback = make("p", "home-updates-empty");
+      const link = make("a", "", "View GitHub activity ↗");
+      link.href = "https://github.com/johncharlessarwi-dot";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      fallback.append("The latest feed is temporarily unavailable. ", link);
+      root.replaceChildren(fallback);
     } finally {
       root.setAttribute("aria-busy", "false");
     }
