@@ -37,7 +37,7 @@ The portfolio serves two audiences:
 
 ## Stack
 
-HTML, CSS, vanilla JavaScript, GitHub REST API, Vercel Node.js Functions, Google Apps Script, and Gmail.
+HTML, CSS, vanilla JavaScript, Node.js serverless functions, GitHub REST API, Vercel, optional Supabase/PostgreSQL contact storage, Cloudflare Turnstile, Google Apps Script, and Gmail.
 
 ## Featured public repositories
 
@@ -53,43 +53,66 @@ For current live products, selected case studies and project enquiries, visit th
 
 ## Run locally
 
-Open `index.html` to inspect the static interface. Vercel serverless endpoints under `/api` require Vercel environment variables and are not provided by opening the HTML file directly.
+The site is static HTML/CSS/JavaScript with Vercel serverless endpoints. To preview the pages and their local API fixtures:
 
-Run the API tests with Node.js 20 or newer:
+```bash
+node scripts/lighthouse-server.js
+```
+
+Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The preview server provides safe fixtures for GitHub, deployment and site-metadata endpoints; it does not connect to production services or send real enquiries.
+
+Run the unit and integration tests with Node.js 22 or newer:
 
 ```bash
 node --test tests/*.test.js
 ```
 
-## Required Vercel environment variables
+Run the browser smoke tests with the pinned Playwright runner:
 
-Configure these in Vercel Project Settings → Environment Variables. Keep all values server-side and never commit secrets.
+```bash
+npm init -y
+npm install --no-save --no-package-lock @playwright/test@1.66.1
+npx playwright install chromium
+npx playwright test
+```
+
+## Contact submission architecture
+
+The business project form on the homepage and the separate job-opportunity form on the Contact page both submit to `POST /api/contact`. The server validates fields, normalizes Tanzanian mobile numbers, checks the honeypot, applies rate limiting and verifies Cloudflare Turnstile when configured.
+
+A dedicated Supabase project can persist enquiries through the server-only `submit_contact_submission` RPC. Its SQL setup is in [database/contact-submissions.sql](database/contact-submissions.sql); setup instructions are in [docs/contact-storage-setup.md](docs/contact-storage-setup.md). Supabase is optional until the dedicated project and environment variables are configured. Without it, the existing Google Apps Script email path remains as a compatibility fallback with best-effort in-memory rate limiting. Never expose service-role, Turnstile or webhook secrets in frontend files.
+
+## Vercel environment variables
+
+Configure only the values needed for the services you activate in Vercel Project Settings → Environment Variables. Keep all secrets server-side and never commit them.
 
 | Variable | Purpose |
 | --- | --- |
+| `SUPABASE_URL` | Dedicated portfolio contact database URL. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key for the contact-storage RPC. |
+| `RATE_LIMIT_HASH_SECRET` | Random secret used to HMAC IP identifiers for rate limiting. |
+| `TURNSTILE_SITE_KEY` | Public site key returned by `/api/contact-config` when both Turnstile keys are configured. |
+| `TURNSTILE_SECRET_KEY` | Server-only Cloudflare Turnstile verification secret. |
 | `GOOGLE_APPS_SCRIPT_URL` | Deployed Google Apps Script Web App URL ending in `/exec`. |
-| `ORDER_WEBHOOK_SECRET` | Shared secret used to authenticate Vercel-to-Apps-Script requests. |
+| `ORDER_WEBHOOK_SECRET` | Shared server-side secret used by the Apps Script notification path. |
+| `GITHUB_TOKEN` | Optional server-only token for higher GitHub API limits. |
 
-After changing Vercel environment variables, redeploy the project. The Apps Script project must separately store the same `ORDER_WEBHOOK_SECRET` in Script properties. The optional `ORDER_INBOX` property controls the notification destination; the default is `johncharlessarwi@gmail.com`.
-
-## Order email delivery
-
-The browser submits order details to `/api/contact`. The server validates the request, generates a `JOS-YYYYMMDD-XXXXX` reference, and forwards the payload to Google Apps Script. Apps Script validates the shared secret, sends a detailed notification to the business inbox, and sends an acknowledgement to the customer.
-
-The form must not show a successful order state unless the Apps Script response contains `ok: true`. The endpoint uses a server-side secret; it must never be exposed in frontend assets.
-
-### Setup and troubleshooting
-
-- [Order email deployment setup](docs/ORDER_EMAIL_SETUP.md)
-- [Order email troubleshooting and error recovery](docs/ORDER_EMAIL_TROUBLESHOOTING.md)
-- [Delivery activity feed documentation](docs/DELIVERY_ACTIVITY_FEED.md)
-- [API tests](tests/contact-api.test.js)
-
-A successful API response means the server-side handler accepted the mail script's success response. Confirm actual receipt in the relevant Inbox/Spam folders before declaring end-to-end email delivery verified.
+The Apps Script project must separately store the same `ORDER_WEBHOOK_SECRET` in Script properties. The optional `ORDER_INBOX` property controls its notification destination; the default is `johncharlessarwi@gmail.com`.
 
 ## GitHub data
 
-The portfolio uses public GitHub endpoints for profile statistics, public repositories, and public events. Unauthenticated API rate limits apply. Private repositories and private activity are not exposed.
+The browser requests one same-origin `/api/github` snapshot rather than fanning out to GitHub's public API. The server fetches profile, repositories, activity and featured-repository commit data, caches the response for 30 minutes, and serves stale cached data while refreshing. Partial and total upstream failures return safe fallbacks so visitors are not left with permanent loading states. Private repositories and private activity are never exposed.
+
+## Quality gates
+
+- `node --test tests/*.test.js` — API, security, metadata, sitemap and internal-link checks.
+- Playwright/Chromium — public page rendering, mobile navigation, business enquiries and job-opportunity submissions.
+- Lighthouse — mobile throttled-4G checks for Performance, Accessibility, Best Practices and SEO.
+- axe-core — WCAG 2.2 AA automated accessibility checks.
+- Gitleaks — full Git history secret scanning on pull requests and scheduled runs.
+- Dependabot — weekly GitHub Actions dependency updates.
+
+Vercel uses `cleanUrls`, cache headers and the Content Security Policy in `vercel.json`. Pull requests receive preview deployments; production deployment is controlled separately.
 
 ## Delivery activity feed
 
