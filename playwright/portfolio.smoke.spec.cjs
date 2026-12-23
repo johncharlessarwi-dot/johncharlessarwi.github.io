@@ -47,7 +47,11 @@ test("mobile navigation closes when the user taps outside it", async ({ page }) 
 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
-  await page.locator("main").click({ position: { x: 8, y: 8 } });
+  const brand = page.locator(".brand");
+  await brand.evaluate((link) => {
+    link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+  });
+  await brand.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
