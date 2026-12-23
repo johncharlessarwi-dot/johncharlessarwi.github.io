@@ -93,10 +93,10 @@ test("external links opened in new tabs suppress opener access", () => {
     const html = read(page);
     for (const match of html.matchAll(/<a\b([^>]*\btarget=["']_blank["'][^>]*)>/gi)) {
       const rel = match[1].match(/\brel=["']([^"']*)["']/i)?.[1] || "";
-      if (!/\bnoopener\b|\bnoreferrer\b/i.test(rel)) unsafe.push(page);
+      if (!/\bnoopener\b/i.test(rel) || !/\bnoreferrer\b/i.test(rel)) unsafe.push(page);
     }
   }
-  assert.deepEqual(unsafe, [], "new-tab links need noopener or noreferrer");
+  assert.deepEqual(unsafe, [], "new-tab links need both noopener and noreferrer");
 });
 
 test("WPMS case study includes verified stack, project links and architecture visuals", () => {
