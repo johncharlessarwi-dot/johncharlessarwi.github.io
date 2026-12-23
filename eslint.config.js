@@ -13,7 +13,7 @@ const browserGlobals = Object.fromEntries([
 
 const nodeGlobals = Object.fromEntries([
   "require", "module", "exports", "__dirname", "__filename", "process", "Buffer",
-  "global", "console", "fetch", "AbortSignal", "URL", "URLSearchParams",
+  "global", "console", "fetch", "Response", "AbortSignal", "URL", "URLSearchParams",
   "setTimeout", "clearTimeout", "setInterval", "clearInterval", "setImmediate",
   "clearImmediate", "TextEncoder", "TextDecoder", "crypto"
 ].map((name) => [name, readonly]));
