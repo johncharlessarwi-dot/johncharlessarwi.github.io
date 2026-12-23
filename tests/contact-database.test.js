@@ -171,3 +171,15 @@ test("fails safely when the enquiry database cannot persist a submission", async
     restore();
   }
 });
+
+test("database migration keeps enquiry records private and grants access only to service role", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const sql = fs.readFileSync(path.join(__dirname, "..", "supabase/migrations/20261223000000_create_portfolio_enquiries.sql"), "utf8");
+  assert.match(sql, /alter table public\.portfolio_enquiries enable row level security/i);
+  assert.match(sql, /revoke all on table public\.portfolio_enquiries from public, anon, authenticated/i);
+  assert.match(sql, /grant insert, update on table public\.portfolio_enquiries to service_role/i);
+  assert.match(sql, /security definer/i);
+  assert.match(sql, /grant execute on function public\.consume_portfolio_enquiry_rate_limit[\s\S]*to service_role/i);
+  assert.doesNotMatch(sql, /grant .* to anon|grant .* to authenticated/i);
+});
