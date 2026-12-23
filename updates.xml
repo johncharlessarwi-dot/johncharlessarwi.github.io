@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Tue, 22 Dec 2026 14:00:24 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 06:51:49 GMT</lastBuildDate>
+    <item>
+  <title>a11y(portfolio): improve mobile navigation keyboard focus</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659</guid>
+  <pubDate>Wed, 23 Dec 2026 06:51:34 GMT</pubDate>
+  <description>a11y(portfolio): improve mobile navigation keyboard focus</description>
+</item>
     <item>
   <title>test(a11y): strengthen navigation and zoom coverage</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</link>
@@ -95,12 +102,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e3d80f23cf010984877cd8da9efd63eb1ca1e00d</guid>
   <pubDate>Sun, 20 Dec 2026 17:39:22 GMT</pubDate>
   <description>feat(portfolio): add Tanzania-wide GitHub ranking</description>
-</item>
-    <item>
-  <title>feat: animated portfolio contributor and updates UI</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456</guid>
-  <pubDate>Sun, 20 Dec 2026 09:23:49 GMT</pubDate>
-  <description>feat: animated portfolio contributor and updates UI</description>
 </item>
 </channel></rss>

@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-22T14:00:24.106Z",
+  "generatedAt": "2026-12-23T06:51:49.078Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "3003380754da525645a6468f97388d1a7f45c659",
+      "shortSha": "3003380",
+      "date": "2026-12-23T06:51:34Z",
+      "title": "a11y(portfolio): improve mobile navigation keyboard focus",
+      "summary": "a11y(portfolio): improve mobile navigation keyboard focus",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659"
+    },
     {
       "sha": "253e419b948698c57f7f79f9804bf2481379d95d",
       "shortSha": "253e419",
@@ -105,14 +113,6 @@
       "title": "feat(portfolio): add Tanzania-wide GitHub ranking",
       "summary": "feat(portfolio): add Tanzania-wide GitHub ranking",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e3d80f23cf010984877cd8da9efd63eb1ca1e00d"
-    },
-    {
-      "sha": "3b3c2314c08a5faea73c2aa58f6133fd0cf87456",
-      "shortSha": "3b3c231",
-      "date": "2026-12-20T09:23:49Z",
-      "title": "feat: animated portfolio contributor and updates UI",
-      "summary": "feat: animated portfolio contributor and updates UI",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3b3c2314c08a5faea73c2aa58f6133fd0cf87456"
     }
   ]
 }
