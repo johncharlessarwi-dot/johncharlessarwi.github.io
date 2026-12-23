@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 
 const publicRoutes = [
   "/", "/about", "/projects", "/updates", "/services",
-  "/pricing", "/resume", "/contact", "/bizflow-ai"
+  "/pricing", "/resume", "/contact", "/bizflow-ai", "/wpms"
 ];
 
 test("main public routes render with a visible primary heading", async ({ page }) => {
@@ -59,4 +59,11 @@ test("job opportunity form validates and reaches the thank-you route", async ({ 
   await form.locator('[name="message"]').fill("A Playwright smoke test for the professional opportunity flow.");
   await form.locator('button[type="submit"]').click();
   await expect(page).toHaveURL(/thank-you\?ref=JOS-TEST-JOB$/);
+});
+
+test("WPMS case study presents its real product preview and architecture diagram", async ({ page }) => {
+  await page.goto("/wpms");
+  await expect(page.getByRole("heading", { name: /Pharmacy operations/i })).toBeVisible();
+  await expect(page.locator('img[alt^="PHARMAFLOW / WPMS high-level architecture"]')).toBeVisible();
+  await expect(page.getByRole("link", { name: /View source repository/i })).toHaveAttribute("href", "https://github.com/johncharlessarwi-dot/wpms");
 });
