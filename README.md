@@ -12,7 +12,7 @@
 
 [![Proprietary License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
 
-A responsive developer portfolio with GitHub project discovery, public activity, a GitHub Actions delivery activity feed, and a project enquiry form.
+A responsive multi-page developer portfolio with project case studies, server-cached GitHub activity, a GitHub Actions delivery activity feed, and a project enquiry form.
 
 **Website:** https://john-charles-sarwi-portfolio.vercel.app/  
 **GitHub:** https://github.com/johncharlessarwi-dot
@@ -24,8 +24,9 @@ A responsive developer portfolio with GitHub project discovery, public activity,
 - Featured projects, searchable project cards, and category filters.
 - Project changelog linking to public commits.
 - Public GitHub Actions delivery activity, including workflow status and commit links.
-- Project enquiry form with server-side validation, a honeypot, and unique order references.
+- Project enquiry form with server-side validation, a honeypot, HMAC-based rate limiting and optional private Supabase persistence.
 - Google Apps Script + Gmail order notifications and customer acknowledgement.
+- Dedicated WPMS Pharmacy ERP and BizFlow AI case studies with structured metadata.
 - SEO metadata and reduced-motion support.
 
 ## Professional focus
@@ -51,15 +52,49 @@ These repositories provide publicly accessible source-code examples from my soft
 
 For current live products, selected case studies and project enquiries, visit the [official portfolio](https://john-charles-sarwi-portfolio.vercel.app/).
 
+## Repository structure
+
+- `index.html`, `about.html`, `projects.html`, `updates.html`, `services.html`, `pricing.html`, `resume.html`, and `contact.html`: public pages.
+- `bizflow-ai.html` and `pharmaflow-wpms.html`: project case studies.
+- `styles.css`, `navigation.js`, `app.js`, `analytics.js`, and `home-updates.js`: shared presentation and browser behaviour.
+- `api/`: Vercel serverless endpoints for contact delivery, GitHub snapshots and delivery activity.
+- `google-apps-script/`: email notification and acknowledgement handler.
+- `supabase/migrations/`: optional private contact-enquiry storage schema.
+- `tests/` and `playwright/`: Node regression and browser smoke tests.
+- `scripts/`: local preview server and Lighthouse/axe report helpers.
+
 ## Run locally
 
-Open `index.html` to inspect the static interface. Vercel serverless endpoints under `/api` require Vercel environment variables and are not provided by opening the HTML file directly.
-
-Run the API tests with Node.js 20 or newer:
+Install the pinned development tools with Node.js 22 or newer:
 
 ```bash
-node --test tests/*.test.js
+npm install
+npm test
+npm run lint
+npm run format:check
+npx playwright install chromium
+npm run test:e2e
 ```
+
+To preview the static pages and clean routes locally, run:
+
+```bash
+node scripts/lighthouse-server.js
+```
+
+Then open `http://127.0.0.1:4173/`. Vercel serverless endpoints under `/api` still require the configured Vercel environment variables.
+
+## Quality and delivery checks
+
+GitHub Actions runs the Node regression suite, ESLint, Prettier, internal-link checks, Playwright smoke tests, Gitleaks secret scanning, and a separate mobile 4G Lighthouse + axe WCAG 2.2 AA workflow. Pull requests receive Vercel Preview Deployments through the repository's Vercel integration; production deployment is tied to the protected `main` branch.
+
+## Architecture decisions
+
+- Keep the public site as static HTML/CSS/vanilla JavaScript to minimize runtime dependencies and preserve fast initial HTML rendering.
+- Fetch GitHub data through serverless endpoints with shared caching and stale/partial-data fallbacks; never expose a GitHub token in browser code.
+- Keep contact delivery server-side. Google Apps Script sends the notification and acknowledgement emails.
+- When a dedicated Supabase project is configured, the contact API can persist enquiry records and apply a shared database-backed rate limit. The migration and rollout steps are in `docs/CONTACT-DATABASE-SETUP.md`.
+- Keep the Supabase service-role key server-side only; do not use it in browser bundles or public variables.
 
 ## Required Vercel environment variables
 
@@ -68,9 +103,16 @@ Configure these in Vercel Project Settings → Environment Variables. Keep all v
 | Variable | Purpose |
 | --- | --- |
 | `GOOGLE_APPS_SCRIPT_URL` | Deployed Google Apps Script Web App URL ending in `/exec`. |
-| `ORDER_WEBHOOK_SECRET` | Shared secret used to authenticate Vercel-to-Apps-Script requests. |
+| `ORDER_WEBHOOK_SECRET` | Shared secret used to authenticate Vercel-to-Apps-Script requests and HMAC-hash rate-limit fingerprints. |
+| `SUPABASE_URL` | Optional dedicated portfolio database URL; required when database persistence is enabled. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional server-only service-role secret for private enquiry persistence; never expose to the browser. |
+| `PORTFOLIO_ENQUIRY_DATABASE_REQUIRED` | Set to `true` only after applying the migration and configuring both Supabase variables; otherwise the legacy email-only flow remains available. |
 
 After changing Vercel environment variables, redeploy the project. The Apps Script project must separately store the same `ORDER_WEBHOOK_SECRET` in Script properties. The optional `ORDER_INBOX` property controls the notification destination; the default is `johncharlessarwi@gmail.com`.
+
+## Contact enquiry database rollout
+
+The optional Supabase migration creates private enquiry and rate-limit tables with RLS enabled and no anonymous/authenticated access policies. The current production flow remains email-only until a dedicated portfolio database is selected, the migration is applied, and the server-side environment variables above are configured. See [Contact database setup](docs/CONTACT-DATABASE-SETUP.md).
 
 ## Order email delivery
 

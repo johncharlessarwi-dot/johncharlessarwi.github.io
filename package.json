@@ -1,0 +1,21 @@
+{
+  "name": "john-charles-sarwi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint . --max-warnings=0",
+    "format:check": "prettier --check eslint.config.cjs playwright.config.cjs playwright/**/*.spec.cjs package.json .prettierrc.json .github/dependabot.yml",
+    "test:e2e": "playwright test",
+    "check:links": "node --test tests/internal-links.test.js tests/external-links-security.test.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "eslint": "10.17.0",
+    "globals": "16.5.0",
+    "prettier": "3.7.4"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

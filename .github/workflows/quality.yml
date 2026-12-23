@@ -10,9 +10,10 @@ permissions:
   contents: read
 
 jobs:
-  contact-api-tests:
-    name: Portfolio tests
-    runs-on: ubuntu-latest
+  portfolio-quality:
+    name: Regression, lint and browser smoke tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -22,5 +23,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run contact API tests
-        run: node --test tests/*.test.js
+      - name: Install pinned development tools
+        run: npm install --no-audit --no-fund
+      - name: Run ESLint
+        run: npm run lint
+      - name: Check formatting with Prettier
+        run: npm run format:check
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Expose Playwright Chromium to legacy viewport tests
+        run: node -e "const { chromium } = require('playwright'); console.log('CHROME_BIN=' + chromium.executablePath())" >> "$GITHUB_ENV"
+      - name: Run Node.js regression tests
+        run: npm test
+      - name: Check internal links and external-link safety
+        run: npm run check:links
+      - name: Run Playwright browser smoke tests
+        run: npm run test:e2e
