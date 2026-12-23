@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="Explore a pharmacy management system case study covering FEFO stock control, batch expiry, Next.js, Prisma, PostgreSQL and offline-first workflows.">
+<meta property="og:title" content="PHARMAFLOW / WPMS Case Study | John Charles Sarwi, Developer">
+<meta property="og:description" content="Explore a pharmacy management system case study covering FEFO stock control, batch expiry, Next.js, Prisma, PostgreSQL and offline-first workflows.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://john-charles-sarwi-portfolio.vercel.app/wpms">
+<meta property="og:image" content="https://john-charles-sarwi-portfolio.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="John Charles Sarwi — Software Developer in Moshi, Tanzania">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PHARMAFLOW / WPMS Case Study | John Charles Sarwi, Developer">
+<meta name="twitter:description" content="Explore a pharmacy management system case study covering FEFO stock control, batch expiry, Next.js, Prisma, PostgreSQL and offline-first workflows.">
+<meta name="twitter:image" content="https://john-charles-sarwi-portfolio.vercel.app/assets/og-image.jpg">
+<link rel="canonical" href="https://john-charles-sarwi-portfolio.vercel.app/wpms">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="alternate icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<title>PHARMAFLOW / WPMS Case Study | John Charles Sarwi, Developer</title>
+<style>
+:root{--bg:#070b14;--panel:#101b2c;--text:#edf4ff;--muted:#93a2b8;--line:#ffffff1c;--cyan:#55e6e0;--mono:'DM Mono',monospace;--font:'Manrope',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12305266,transparent 40%),var(--bg);color:var(--text);font-family:var(--font)}a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 44px));margin:auto}header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-size:12px;font-weight:800;letter-spacing:.13em}.brand b{color:var(--cyan);border:1px solid #55e6e088;padding:9px;margin-right:9px}.mono,label,.eyebrow{font:10px var(--mono);letter-spacing:.14em;color:var(--cyan)}.back{font-size:11px;color:#b8c8dc}.hero{padding:92px 0 75px;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{display:flex;gap:10px;align-items:center}.eyebrow:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}h1{font-size:clamp(48px,7vw,82px);line-height:1;letter-spacing:-.075em;margin:25px 0}em{font-style:normal;background:linear-gradient(100deg,#fff,#6fe7de,#8aa8ff);background-clip:text;color:transparent}.hero p{font-size:14px;line-height:1.9;color:var(--muted);max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:13px 17px;border:1px solid var(--line);font-size:11px;font-weight:800}.btn.primary{background:var(--cyan);color:#07121b;border-color:var(--cyan)}.visual{border:1px solid var(--line);border-radius:18px;background:#0b1625;padding:10px;box-shadow:0 25px 75px #0008}.visual img{display:block;width:100%;height:auto;border-radius:12px}.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;border-block:1px solid var(--line);padding:22px 0}.meta div{display:grid;gap:8px}.meta small{font:9px var(--mono);letter-spacing:.12em;color:#8093aa}.meta b{font-size:12px}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #f5c45166;border-radius:999px;padding:6px 10px;color:#f5d37b;font:9px var(--mono);letter-spacing:.08em}.section{padding:86px 0;border-bottom:1px solid var(--line)}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:32px}.sectionhead h2{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.06em;margin:12px 0}.sectionhead p{max-width:450px;color:var(--muted);font-size:12px;line-height:1.9;margin:0}.twocol{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.panel{padding:25px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#111e30,#0b1320)}.panel .number{font:9px var(--mono);letter-spacing:.12em;color:var(--cyan)}.panel h3{font-size:19px;margin:15px 0 10px}.panel p,.panel li{font-size:12px;line-height:1.9;color:var(--muted)}.panel ul{padding-left:18px;margin:10px 0}.diagram{border:1px solid var(--line);border-radius:16px;background:#0b1422;padding:10px}.diagram img{display:block;width:100%;height:auto}.visual-note,.caption{font-size:11px;color:#9aabc1;line-height:1.7;margin:12px 2px 2px}.stack{display:flex;flex-wrap:wrap;gap:8px}.stack span{border:1px solid var(--line);padding:9px 12px;font:10px var(--mono);color:#c4d2e4}.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.next-grid article{padding:20px;border:1px solid var(--line);border-radius:12px;background:#0d1828}.next-grid h3{font-size:15px;margin:0 0 8px}.next-grid p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.footer{padding:28px 0 40px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9aabc1;font-size:10px}.footer-legal{display:flex;gap:15px;flex-wrap:wrap}.footer a:hover{color:var(--cyan)}.fineprint{font-size:11px;line-height:1.8;color:#8799b2}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0 50px;gap:30px}.meta{grid-template-columns:repeat(2,1fr)}.section{padding:65px 0}.sectionhead{display:block}.sectionhead p{margin-top:15px}.twocol{grid-template-columns:1fr}.next-grid{grid-template-columns:1fr}.brand{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PHARMAFLOW / WPMS","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://wpms-ten.vercel.app/","description":"A pharmacy management system for batch-level inventory, expiry-aware FEFO stock control, purchasing, sales and operational reporting.","author":{"@type":"Person","name":"John Charles Sarwi","url":"https://john-charles-sarwi-portfolio.vercel.app/"}}
+</script>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/"><b>JS</b> JOHN<span style="color:var(--cyan)">.DEV</span></a><a class="back" href="/projects">← Back to projects</a></header>
+<main>
+<section class="hero wrap">
+<div>
+<div class="eyebrow">FEATURED PROJECT / PHARMACY OPERATIONS</div>
+<h1>Pharmacy operations.<br><em>Under control.</em></h1>
+<p>PHARMAFLOW / WPMS is a pharmacy management system focused on batch-level stock visibility, expiry-aware workflows and accountable day-to-day operations. It brings inventory, purchasing, sales, expiry monitoring and reporting into one connected workspace.</p>
+<div class="actions">
+<a class="btn primary" href="https://wpms-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Open public preview ↗</a>
+<a class="btn" href="https://github.com/johncharlessarwi-dot/wpms" target="_blank" rel="noopener noreferrer">View source repository ↗</a>
+</div>
+<p class="fineprint">Public preview availability and module coverage may differ from the active development branch. Do not enter real patient or pharmacy records into a demonstration environment.</p>
+</div>
+<div class="visual">
+<img src="/assets/projects/pharmaflow-animated-preview.svg" alt="Animated illustrative PHARMAFLOW pharmacy dashboard preview with sample inventory and expiry indicators" width="1200" height="530" fetchpriority="high">
+<p class="visual-note">Animated product preview using illustrative sample data — not a screenshot of live pharmacy records.</p>
+</div>
+</section>
+<div class="meta wrap">
+<div><small>PROJECT</small><b>PHARMAFLOW / WPMS</b></div>
+<div><small>MY ROLE</small><b>Full-stack Developer</b></div>
+<div><small>CORE STACK</small><b>Next.js · Prisma · PostgreSQL</b></div>
+<div><small>STATUS</small><span class="status">IN DEVELOPMENT</span></div>
+</div>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>01 / THE PROBLEM</label><h2>Pharmacy stock is more<br><em>than a quantity.</em></h2></div><p>Pharmacy teams need to know not only how much stock exists, but which batch it belongs to, when it expires, where it is held and whether it is eligible for sale. Fragmented records make expiry exposure and stock decisions harder to control.</p></div>
+<div class="twocol">
+<article class="panel"><span class="number">THE USERS</span><h3>Pharmacy owners and teams</h3><p>The documented product scope supports pharmacy owners, pharmacists, sales/counter staff and people responsible for stock, purchasing and branch operations. Role permissions and auditability help separate daily tasks from sensitive administration.</p></article>
+<article class="panel"><span class="number">THE PRODUCT GOAL</span><h3>One operational view</h3><p>Connect product records, batch quantities, purchases, sales, supplier workflows and expiry monitoring so a team can act on a consistent view of pharmacy operations.</p></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>02 / ARCHITECTURE</label><h2>A typed web stack<br><em>with clear boundaries.</em></h2></div><p>The high-level architecture follows the repository's documented stack: a Next.js application, server-side business logic, Prisma data access and PostgreSQL persistence. The diagram is conceptual, not a claim that every planned module is already production-enabled.</p></div>
+<div class="diagram"><img src="/assets/projects/wpms-architecture.svg" alt="PHARMAFLOW / WPMS high-level architecture: PWA client, Next.js server-side services, Prisma ORM and PostgreSQL database" width="1200" height="680" loading="lazy"></div>
+<p class="caption">The system design keeps inventory rules and access checks on the server, with PostgreSQL as the relational source of truth.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>03 / TECHNOLOGY</label><h2>Built for operational<br><em>consistency.</em></h2></div><p>The stack is taken from the WPMS repository README and project structure.</p></div>
+<div class="stack"><span>Next.js 14</span><span>React 18</span><span>TypeScript</span><span>Tailwind CSS</span><span>Prisma ORM</span><span>PostgreSQL</span><span>Node.js</span><span>PWA / offline-first direction</span></div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>04 / KEY DECISIONS</label><h2>Protect the stock<br><em>before the sale.</em></h2></div><p>These decisions reflect the documented product rules and engineering priorities rather than unverified production metrics.</p></div>
+<div class="twocol">
+<article class="panel"><span class="number">01 / BATCH-LEVEL MODEL</span><h3>Track stock by batch</h3><p>Keep quantities and expiry dates associated with batches rather than treating every medicine as one undifferentiated total. This makes expiry exposure and stock allocation easier to reason about.</p></article>
+<article class="panel"><span class="number">02 / FEFO</span><h3>First Expired, First Out</h3><p>Prioritize the earliest valid expiry date during stock allocation and prevent expired batches from being treated as saleable inventory.</p></article>
+<article class="panel"><span class="number">03 / SERVER-SIDE RULES</span><h3>Keep critical updates controlled</h3><p>Validate sales, stock changes and permissions on the server. Database transactions and audit events are important boundaries for preserving reliable records.</p></article>
+<article class="panel"><span class="number">04 / OPERATIONAL VISIBILITY</span><h3>Make expiry actionable</h3><p>Surface expiry windows and operational reports so teams can review upcoming exposure instead of relying on memory or manual stock checks.</p></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>05 / CHALLENGES &amp; TRADE-OFFS</label><h2>Design for the<br><em>messy real world.</em></h2></div><p>Pharmacy workflows have edge cases that a simple CRUD screen cannot solve. These are the engineering concerns that shape the implementation and next validation steps.</p></div>
+<div class="twocol">
+<article class="panel"><h3>Inventory consistency</h3><p>Sales, returns, adjustments and receiving can affect the same stock. Transaction boundaries and validation need to prevent negative or duplicated quantities under concurrent activity.</p></article>
+<article class="panel"><h3>Expiry and FEFO correctness</h3><p>Expired, damaged, quarantined or otherwise ineligible batches must not be allocated as available stock. Boundary cases need automated tests against real date and quantity rules.</p></article>
+<article class="panel"><h3>Offline and sync behaviour</h3><p>Offline-first workflows improve resilience, but synchronization needs clear conflict handling so a stale device cannot overwrite newer inventory or sales data.</p></article>
+<article class="panel"><h3>Multi-branch permissions</h3><p>Branch-aware data access and auditability must be enforced server-side. UI visibility alone is not an authorization boundary.</p></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>06 / OUTCOME</label><h2>A documented product<br><em>under active development.</em></h2></div><p>The repositories document the product workflows, technology choices and quality priorities, with a public preview link for product exploration. No customer count, revenue impact or production adoption metric is claimed here.</p></div>
+<div class="twocol">
+<article class="panel"><span class="number">WHAT EXISTS</span><h3>Product and engineering foundation</h3><ul><li>Next.js / TypeScript application structure.</li><li>Prisma and PostgreSQL data layer.</li><li>Documented inventory, FEFO, procurement and reporting workflows.</li><li>Public preview for product review.</li></ul></article>
+<article class="panel"><span class="number">WHAT IS NOT CLAIMED</span><h3>Evidence boundaries</h3><ul><li>No unverified production usage figures.</li><li>No fabricated pharmacy or patient data.</li><li>No claim that every planned module is complete.</li><li>No demo login credentials published without confirmation.</li></ul></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>07 / WHAT I WOULD DO NEXT</label><h2>Validate before<br><em>scaling further.</em></h2></div><p>The next phase should turn the documented product direction into a verified pharmacy pilot with measured reliability and user feedback.</p></div>
+<div class="next-grid">
+<article><h3>Automate critical workflows</h3><p>Add concurrency, FEFO, returns, expiry-boundary and branch-permission tests around inventory transactions.</p></article>
+<article><h3>Harden offline synchronization</h3><p>Validate conflict resolution, retry behaviour and safe recovery when connectivity returns.</p></article>
+<article><h3>Run a controlled pilot</h3><p>Test with an authorized pharmacy partner using synthetic data first, then measure task completion, stock accuracy and expiry handling.</p></article>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="sectionhead"><div><label>08 / EXPLORE</label><h2>See the project<br><em>in context.</em></h2></div><p>Explore the public preview and source repository for the latest implementation details.</p></div>
+<div class="actions">
+<a class="btn primary" href="https://wpms-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Open public preview ↗</a>
+<a class="btn" href="https://github.com/johncharlessarwi-dot/wpms" target="_blank" rel="noopener noreferrer">View source repository ↗</a>
+<a class="btn" href="/#contact">Discuss a project ↗</a>
+</div>
+<p class="fineprint">The page currently uses the repository's animated illustrative preview and an authored architecture diagram. Real UI screenshots and a screen recording should be added only from verified application captures.</p>
+</div>
+</section>
+</main>
+<footer class="footer wrap">
+<span>© 2026 JOHN CHARLES SARWI · SOFTWARE DEVELOPER</span>
+<a href="/">Back to portfolio ↑</a>
+<small class="last-updated" data-last-updated>Last updated: 23 December 2026</small>
+<div class="footer-legal"><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/pricing">Pricing</a></div>
+<p>Developed by John Charles Sarwi · <a href="https://wa.me/255698170989" data-cta-type="business">Contact the developer on WhatsApp</a></p>
+</footer>
+<script src="./analytics.js" defer></script>
+<script src="./navigation.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
