@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const corePages = [
   "index.html", "about.html", "projects.html", "updates.html",
-  "services.html", "pricing.html", "resume.html", "contact.html"
+  "services.html", "pricing.html", "resume.html", "contact.html", "bizflow-ai.html", "wpms.html"
 ];
 
 function read(file) {
@@ -97,4 +97,19 @@ test("external links opened in new tabs suppress opener access", () => {
     }
   }
   assert.deepEqual(unsafe, [], "new-tab links need noopener or noreferrer");
+});
+
+test("WPMS case study includes verified stack, project links and architecture visuals", () => {
+  const html = read("wpms.html");
+  assert.match(html, /<title>PHARMAFLOW \/ WPMS Case Study \| John Charles Sarwi, Developer<\/title>/);
+  assert.match(html, /"@type":"SoftwareApplication"/);
+  assert.match(html, /Next\.js 14/);
+  assert.match(html, /Prisma ORM/);
+  assert.match(html, /PostgreSQL/);
+  assert.match(html, /https:\/\/wpms-ten\.vercel\.app\//);
+  assert.match(html, /https:\/\/github\.com\/johncharlessarwi-dot\/wpms/);
+  for (const asset of ["assets/projects/wpms-architecture.svg", "assets/projects/pharmaflow-animated-preview.svg", "assets/projects/pharmaflow-workflow.svg"]) {
+    assert.ok(fs.existsSync(path.join(root, asset)), asset + " should exist");
+  }
+  assert.match(html, /No customer count, revenue impact or production adoption metric is claimed/);
 });
