@@ -38,13 +38,39 @@
       menu.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       menu.textContent = open ? "×" : "☰";
     };
-    menu.addEventListener("click", () => setOpen(menu.getAttribute("aria-expanded") !== "true"));
-    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)));
-    document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
-    document.addEventListener("click", event => {
-      if (!nav.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+    const navLinks = [...nav.querySelectorAll("a")];
+    const isOpen = () => menu.getAttribute("aria-expanded") === "true";
+    const closeMenu = ({ restoreFocus = false } = {}) => {
+      if (!isOpen()) return;
+      setOpen(false);
+      if (restoreFocus) menu.focus();
+    };
+    menu.addEventListener("click", () => {
+      const opening = !isOpen();
+      setOpen(opening);
+      if (opening && window.matchMedia("(max-width: 680px)").matches) {
+        requestAnimationFrame(() => navLinks[0]?.focus());
+      }
     });
-    window.addEventListener("resize", () => { if (window.innerWidth > 680) setOpen(false); });
+    navLinks.forEach(link => link.addEventListener("click", () => closeMenu()));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu({ restoreFocus: true });
+      if (event.key === "Tab" && isOpen() && window.matchMedia("(max-width: 680px)").matches) {
+        const first = navLinks[0];
+        const last = navLinks[navLinks.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          menu.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          menu.focus();
+        }
+      }
+    });
+    document.addEventListener("click", event => {
+      if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+    });
+    window.addEventListener("resize", () => closeMenu());
   }
 
   // Pause offscreen keyframe animations and let the browser skip rendering
