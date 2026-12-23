@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<title id="title">PharmaFlow workflow animation</title><desc id="desc">Animated flow from medicine receiving to batch tracking, FEFO checkout, dashboard reporting and AI insights.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#102b46"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#28d7b0"/><stop offset="1" stop-color="#63a7ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="360" rx="24" fill="url(#bg)"/>
+<text x="40" y="48" fill="#eaf4ff" font-family="Arial,sans-serif" font-size="22" font-weight="700">HOW PHARMAFLOW WORKS</text>
+<text x="40" y="73" fill="#9bb4cb" font-family="Arial,sans-serif" font-size="13">A connected workflow for safer, smarter pharmacy operations</text>
+<g stroke="#34536e" stroke-width="3" fill="none" stroke-linecap="round">
+ <path d="M190 178 H270"/><path d="M390 178 H470"/><path d="M590 178 H670"/><path d="M790 178 H870"/>
+</g>
+<g fill="none" stroke="url(#accent)" stroke-width="3" stroke-dasharray="9 12" stroke-linecap="round">
+ <path d="M190 178 H270"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.2s" repeatCount="indefinite"/></path>
+ <path d="M390 178 H470"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.2s" begin=".3s" repeatCount="indefinite"/></path>
+ <path d="M590 178 H670"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.2s" begin=".6s" repeatCount="indefinite"/></path>
+ <path d="M790 178 H870"><animate attributeName="stroke-dashoffset" values="42;0" dur="1.2s" begin=".9s" repeatCount="indefinite"/></path>
+</g>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+ <g><rect x="40" y="122" width="150" height="112" rx="16" fill="#123451" stroke="#2c7892"/><text x="115" y="157" fill="#5de0c0" font-size="25">＋</text><text x="115" y="190" fill="#fff" font-size="15" font-weight="700">RECEIVE</text><text x="115" y="211" fill="#a9c2d8" font-size="11">Purchases &amp; stock</text></g>
+ <g><rect x="270" y="122" width="120" height="112" rx="16" fill="#123451" stroke="#2c7892"/><text x="330" y="157" fill="#5de0c0" font-size="24">▤</text><text x="330" y="190" fill="#fff" font-size="14" font-weight="700">TRACK</text><text x="330" y="211" fill="#a9c2d8" font-size="11">Batch &amp; expiry</text></g>
+ <g><rect x="470" y="122" width="120" height="112" rx="16" fill="#123451" stroke="#2c7892"/><text x="530" y="157" fill="#5de0c0" font-size="24">↗</text><text x="530" y="190" fill="#fff" font-size="14" font-weight="700">SELL</text><text x="530" y="211" fill="#a9c2d8" font-size="11">FEFO checkout</text></g>
+ <g><rect x="670" y="122" width="120" height="112" rx="16" fill="#123451" stroke="#2c7892"/><text x="730" y="157" fill="#5de0c0" font-size="24">▥</text><text x="730" y="190" fill="#fff" font-size="14" font-weight="700">ANALYZE</text><text x="730" y="211" fill="#a9c2d8" font-size="11">Reports &amp; alerts</text></g>
+ <g><rect x="870" y="122" width="100" height="112" rx="16" fill="#173b4b" stroke="#28d7b0"/><text x="920" y="157" fill="#5de0c0" font-size="24">✦</text><text x="920" y="190" fill="#fff" font-size="14" font-weight="700">AI</text><text x="920" y="211" fill="#a9c2d8" font-size="11">Insights</text></g>
+</g>
+<circle r="6" fill="#74f3d4" filter="url(#glow)"><animateMotion dur="4.8s" repeatCount="indefinite" path="M190 178 H270 H390 H470 H590 H670 H790 H870"/></circle>
+<text x="500" y="300" fill="#d9e9f7" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">Receive accurately • Rotate stock intelligently • Make decisions with visibility</text>
+<text x="500" y="329" fill="#6f91aa" font-family="Arial,sans-serif" font-size="11" text-anchor="middle">PHARMAFLOW · PHARMACEUTICAL MANAGEMENT SYSTEM</text>
+</svg>
