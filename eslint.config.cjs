@@ -2,7 +2,7 @@ const globals = require("globals");
 
 module.exports = [
   {
-    ignores: ["node_modules/**", "playwright-report/**", "test-results/**"]
+    ignores: ["node_modules/**", "playwright-report/**", "test-results/**"],
   },
   {
     files: [
@@ -14,22 +14,22 @@ module.exports = [
       "navigation.js",
       "analytics.js",
       "app.js",
-      "github-leaderboard.js"
+      "github-leaderboard.js",
     ],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "commonjs",
       globals: {
         ...globals.node,
-        ...globals.browser
-      }
+        ...globals.browser,
+      },
     },
     rules: {
-      "eqeqeq": ["error", "always"],
+      eqeqeq: ["error", "always"],
       "no-constant-condition": "error",
       "no-duplicate-imports": "error",
       "no-unreachable": "error",
-      "no-undef": "error"
-    }
-  }
+      "no-undef": "error",
+    },
+  },
 ];
