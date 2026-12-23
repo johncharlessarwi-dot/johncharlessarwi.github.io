@@ -2,7 +2,6 @@ name: Portfolio Lighthouse (mobile 4G)
 
 on:
   pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -16,13 +15,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 24
       - name: Start static preview server
         run: |
           node scripts/lighthouse-server.js > /tmp/portfolio-http.log 2>&1 &
@@ -35,7 +34,7 @@ jobs:
       - name: Run Lighthouse on mobile throttled 4G
         run: |
           mkdir -p lighthouse-reports
-          for page in index.html projects.html contact.html resume.html; do
+          for page in index.html projects.html contact.html resume.html bizflow-ai.html wpms.html; do
             npx --yes lighthouse@12.6.1 "http://127.0.0.1:4173/$page" \
               --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
               --form-factor=mobile \
@@ -60,7 +59,8 @@ jobs:
           mkdir -p axe-reports
           npx --yes @axe-core/cli@4.14.1 --chrome-options="no-sandbox,disable-dev-shm-usage" --tags=wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa --load-delay=1000 --timeout=120 --exit --save axe.json --dir ./axe-reports/ \
             http://127.0.0.1:4173/index.html http://127.0.0.1:4173/projects.html \
-            http://127.0.0.1:4173/contact.html http://127.0.0.1:4173/resume.html
+            http://127.0.0.1:4173/contact.html http://127.0.0.1:4173/resume.html \
+            http://127.0.0.1:4173/bizflow-ai.html http://127.0.0.1:4173/wpms.html
           node scripts/axe-summary.js axe-reports/axe.json
       - name: Upload Lighthouse reports
         if: always()
