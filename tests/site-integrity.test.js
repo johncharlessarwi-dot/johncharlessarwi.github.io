@@ -113,3 +113,17 @@ test("WPMS case study includes verified stack, project links and architecture vi
   }
   assert.match(html, /No customer count, revenue impact or production adoption metric is claimed/);
 });
+
+test("portfolio project cards use one consistent status vocabulary", () => {
+  const html = read("projects.html");
+  const app = read("app.js");
+  const badges = [...html.matchAll(/<span class="project-status [^"]+">([^<]+)<\/span>/g)];
+  assert.equal(badges.length, 8, "all eight listed projects should have a status badge");
+  const allowed = new Set(["LIVE", "DEMO", "IN DEVELOPMENT", "CONCEPT"]);
+  for (const badge of badges) assert.ok(allowed.has(badge[1].trim()), "unexpected project status: " + badge[1]);
+  assert.match(html, /WPMS Pharmacy ERP[\s\S]*?Read case study ↗/);
+  assert.match(html, /https:\/\/github\.com\/johncharlessarwi-dot\/wpms/);
+  assert.match(app, /caseStudyUrl:"\/wpms"/);
+  assert.match(app, /caseStudyUrl:"\/bizflow-ai"/);
+  assert.match(app, /url:r\?\.html_url\|\|p\.repo\|\|null/);
+});
