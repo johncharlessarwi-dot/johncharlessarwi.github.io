@@ -23,7 +23,7 @@ module.exports = [
     ignores: ["assets/**", "node_modules/**", "coverage/**", "dist/**"]
   },
   {
-    files: ["app.js", "analytics.js", "navigation.js", "updates.js"],
+    files: ["app.js", "analytics.js", "navigation.js", "contact.js", "github-leaderboard.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "script",
