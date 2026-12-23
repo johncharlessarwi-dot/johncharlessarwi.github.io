@@ -1,11 +1,11 @@
 const USER="johncharlessarwi-dot";
 const featured=[
-{name:"bizflow-ai",title:"BizFlow AI",category:"ai",description:"AI-assisted business management for sales, stock, expenses and business intelligence.",live:"https://bizflow-ai-xi.vercel.app/",tags:["Next.js","AI","Business intelligence"]},
-{name:"fima-microfinance-management-system",title:"FIMA Microfinance Management",category:"systems",description:"A digital microfinance management platform for lending operations and financial workflows.",live:"https://fima-microfinance-management-system.vercel.app/",tags:["Next.js","Financial systems"]},
-{name:"wpms",title:"WPMS — Pharmacy ERP",category:"systems",description:"A multi-branch pharmaceutical system for stock, sales, purchasing and pharmacy operations.",live:"https://wpms-ten.vercel.app/",tags:["Next.js","Prisma","PostgreSQL"]},
-{name:"BHOKE-AGROVERT-SYSTEM",title:"Bhoke Agrovet System",category:"systems",description:"An agrovet management platform for products, inventory, sales and customer orders.",tags:["Inventory","Business system"]},
-{name:"JOB-CRAFT-AGENTIC-AI",title:"John JobCraft AI",category:"ai",description:"An AI-powered CV and career workflow concept for stronger job applications.",tags:["AI","Career tech","Automation"]},
-{name:"safe-net",title:"SafeNet",category:"systems",description:"Network access and FreeRADIUS management tooling for safer infrastructure.",tags:["Python","Flask","Networking"]}
+{name:"bizflow-ai",title:"BizFlow AI",category:"ai",status:"Demo",caseStudyUrl:"/bizflow-ai",description:"AI-assisted business management demo for sales, stock, expenses and business intelligence.",live:"https://bizflow-ai-xi.vercel.app/",tags:["Next.js","AI","Business intelligence"]},
+{name:"fima-microfinance-management-system",title:"FIMA Microfinance Management",category:"systems",status:"Demo",repo:"https://github.com/johncharlessarwi-dot/fima-microfinance-management-system",description:"A digital microfinance management platform for lending operations and financial workflows.",live:"https://fima-microfinance-management-system.vercel.app/",tags:["Next.js","Financial systems"]},
+{name:"wpms",title:"WPMS — Pharmacy ERP",category:"systems",status:"In development",caseStudyUrl:"/wpms",repo:"https://github.com/johncharlessarwi-dot/wpms",description:"A pharmacy management system for batch-aware inventory, FEFO stock control, expiry monitoring and operations.",live:"https://wpms-ten.vercel.app/",tags:["Next.js","Prisma","PostgreSQL"]},
+{name:"BHOKE-AGROVERT-SYSTEM",title:"Bhoke Agrovet System",category:"systems",status:"Concept",description:"An agrovet management platform for products, inventory, sales and customer orders.",tags:["Inventory","Business system"]},
+{name:"JOB-CRAFT-AGENTIC-AI",title:"John JobCraft AI",category:"ai",status:"In development",repo:"https://github.com/johncharlessarwi-dot/JOB-CRAFT-AGENTIC-AI",description:"A browser-based CV and career workflow tool with a local preview, not yet a production SaaS.",tags:["AI","Career tech","Automation"]},
+{name:"safe-net",title:"SafeNet",category:"systems",status:"In development",repo:"https://github.com/johncharlessarwi-dot/safe-net",description:"Network access and FreeRADIUS management tooling for safer infrastructure.",tags:["Python","Flask","Networking"]}
 ];
 let projects=[],filter="all",query="",showAllProjects=false;
 const INITIAL_PROJECT_LIMIT=6;
@@ -37,8 +37,15 @@ function category(r){const s=(r.name+" "+(r.description||"")).toLowerCase();retu
 function renderProjects(){
  const shown=projects.filter(p=>(filter==="all"||p.category===filter)&&p.searchText.includes(query));
  const visible=showAllProjects?shown:shown.slice(0,INITIAL_PROJECT_LIMIT);
+ const statusClass={"Live":"live","Demo":"demo","In development":"development","Concept":"concept"};
  $("count").textContent="SHOWING "+shown.length+" / "+projects.length+" PROJECTS";
- $("projects").innerHTML=visible.length?visible.map(p=>'<article class="card"><div class="cardtop"><span>'+({web:"WEB APPLICATION",ai:"AI & AUTOMATION",systems:"BUSINESS SYSTEM"}[p.category])+'</span><span>★ '+(p.stars||0)+'</span></div><h3>'+safe(p.title)+'</h3><p>'+safe(p.description||"A public software project by John Charles Sarwi. Explore the source for more details.")+'</p><div class="cardtags">'+p.tags.slice(0,3).map(t=>"<span>"+safe(t)+"</span>").join("")+'</div><div class="cardlinks"><button class="case-study-trigger" type="button" data-case-study="'+safe(p.name)+'">Case study ↗</button>'+(safeExternalUrl(p.url)?'<a href="'+safe(safeExternalUrl(p.url))+'" target="_blank" rel="noreferrer">Source code ↗</a>':'<span>Private source</span>')+(safeExternalUrl(p.live)?'<a href="'+safe(safeExternalUrl(p.live))+'" target="_blank" rel="noreferrer">Live preview ↗</a>':"")+'</div></article>').join(""):'<div class="empty">No projects match your search.</div>';
+ $("projects").innerHTML=visible.length?visible.map(p=>{
+  const status=statusClass[p.status]||"development";
+  const caseStudy=p.caseStudyUrl
+   ? '<a class="case-study-link" href="'+safe(p.caseStudyUrl)+'">Case study ↗</a>'
+   : '<button class="case-study-trigger" type="button" data-case-study="'+safe(p.name)+'">Case study ↗</button>';
+  return '<article class="card"><div class="cardtop"><span>'+({web:"WEB APPLICATION",ai:"AI & AUTOMATION",systems:"BUSINESS SYSTEM"}[p.category])+'</span><span class="project-status status-'+status+'">'+safe(p.status||"In development")+'</span><span>★ '+(p.stars||0)+'</span></div><h3>'+safe(p.title)+'</h3><p>'+safe(p.description||"A public software project by John Charles Sarwi. Explore the source for more details.")+'</p><div class="cardtags">'+p.tags.slice(0,3).map(t=>"<span>"+safe(t)+"</span>").join("")+'</div><div class="cardlinks">'+caseStudy+(safeExternalUrl(p.url)?'<a href="'+safe(safeExternalUrl(p.url))+'" target="_blank" rel="noopener noreferrer">Source code ↗</a>':'<span>Private source</span>')+(safeExternalUrl(p.live)?'<a href="'+safe(safeExternalUrl(p.live))+'" target="_blank" rel="noopener noreferrer">Live preview ↗</a>':"")+'</div></article>';
+ }).join(""):'<div class="empty">No projects match your search.</div>';
  setBusy("projects",false);
  const more=$("projects-more");
  if(more){
@@ -52,7 +59,7 @@ async function loadProjects(){
   const [profile,repos]=await Promise.all([api("/users/"+USER),api("/users/"+USER+"/repos?type=public&sort=updated&per_page=100")]);
   const safeProfile=profile||{public_repos:repos.length,followers:0};$("repos").textContent=safeProfile.public_repos;$("followers").textContent=safeProfile.followers;$("stars").textContent=repos.reduce((n,r)=>n+r.stargazers_count,0);$("sync").textContent=profile?"CACHED GITHUB DATA · UPDATED "+new Date().toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"}):"PARTIAL GITHUB DATA · PROFILE TEMPORARILY UNAVAILABLE";
   const map=new Map(repos.map(r=>[r.name.toLowerCase(),r]));
-  const top=featured.map(p=>{const r=map.get(p.name.toLowerCase());return {...p,url:r?.html_url||null,stars:r?.stargazers_count||0,updated_at:r?.updated_at||null}});
+  const top=featured.map(p=>{const r=map.get(p.name.toLowerCase());return {...p,url:r?.html_url||p.repo||null,stars:r?.stargazers_count||0,updated_at:r?.updated_at||null}});
   projects=top.map(p=>({...p,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();
  }catch(e){$("sync").textContent="CURATED PROJECT LIST · GITHUB TEMPORARILY UNAVAILABLE";projects=featured.map(p=>({...p,url:null,stars:0,updated_at:null,searchText:[p.title,p.description,...(p.tags||[])].join(" ").toLowerCase()}));renderProjects();}
 }
