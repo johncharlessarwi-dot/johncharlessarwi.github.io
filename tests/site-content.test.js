@@ -58,7 +58,7 @@ test("project page does not link directly to known private repositories", () => 
 
 test("resume does not publish an outdated expected graduation range", () => {
   const resume = read("resume.html");
-  assert.ok(resume.includes("Currently enrolled"));
+  assert.ok(resume.includes("Second-year student"));
   assert.ok(!resume.includes("2024 – 2027 (Expected)"));
 });
 
