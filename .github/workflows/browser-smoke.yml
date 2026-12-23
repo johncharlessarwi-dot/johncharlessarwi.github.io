@@ -28,21 +28,7 @@ jobs:
       - name: Lint JavaScript with ESLint
         run: npx eslint app.js analytics.js navigation.js contact.js github-leaderboard.js api scripts tests playwright.config.js eslint.config.js
       - name: Check formatting with Prettier
-        run: npx prettier --write .github/workflows/browser-smoke.yml .github/workflows/secret-scan.yml .github/dependabot.yml vercel.json README.md playwright.config.js eslint.config.js tests/e2e/portfolio.spec.js
-      - name: Upload Prettier-formatted sources for review
-        uses: actions/upload-artifact@v7
-        with:
-          name: prettier-formatted-sources
-          path: |
-            .github/workflows/browser-smoke.yml
-            .github/workflows/secret-scan.yml
-            .github/dependabot.yml
-            vercel.json
-            README.md
-            playwright.config.js
-            eslint.config.js
-            tests/e2e/portfolio.spec.js
-          retention-days: 3
+        run: npx prettier --check .github/workflows/browser-smoke.yml .github/workflows/secret-scan.yml .github/dependabot.yml vercel.json playwright.config.js eslint.config.js tests/e2e/portfolio.spec.js
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run static site integrity tests
