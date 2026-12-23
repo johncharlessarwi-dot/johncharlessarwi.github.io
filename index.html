@@ -285,23 +285,4 @@
 <footer class="wrap"><a class="brand" href="#home"><b>JS</b> JOHN<span>.DEV</span></a><small>DESIGNED TO BUILD · © <span id="year">2026</span></small><a href="https://github.com/johncharlessarwi-dot" target="_blank" rel="noreferrer">GitHub ↗</a><small class="last-updated" data-last-updated>Last updated: 21 December 2026</small><div class="footer-legal"><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a><a href="/pricing">Pricing</a></div><p align="center">
   Developed by John Charles Sarwi · <a href="https://wa.me/255698170989">Contact the developer on WhatsApp</a>
 </p>
-</footer><script>
-(function(){
- const root=document.getElementById("home-updates-list");
- if(!root)return;
- const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
- const safeUrl=value=>{try{const u=new URL(value);return u.origin==="https://github.com"&&u.pathname.startsWith("/johncharlessarwi-dot/")?u.href:"https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io"}catch{return "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io"}};
- fetch("./updates.json",{cache:"no-store",signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error("Updates are temporarily unavailable.");return r.json()}).then(data=>{
-  if(!Array.isArray(data.updates))throw Error("The updates feed format is invalid.");
-  root.replaceChildren();
-  const items=data.updates.slice(0,3);
-  if(!items.length){root.append(make("p","home-updates-empty","No public updates have been published yet."));return}
-  items.forEach(item=>{
-   const card=make("article","home-update-card");
-   const meta=make("div","home-update-meta",new Date(item.date).toLocaleDateString()+" · "+String(item.shortSha||"").slice(0,7));
-   card.append(meta,make("h3","",item.title||"Project update"),make("p","",item.summary||"A verified public repository update."));
-   const link=make("a","","Inspect commit ↗");link.href=safeUrl(item.url);link.target="_blank";link.rel="noopener noreferrer";card.append(link);root.append(card);
-  });
- }).catch(()=>{root.setAttribute("aria-busy","false");root.replaceChildren(make("p","home-updates-empty","The latest feed is temporarily unavailable. Visit the complete build log for updates."))});
-})();
-</script><script src="./navigation.js" defer></script><script src="./app.js" defer></script><script src="./analytics.js" defer></script><noscript><div class="noscript-fallback">JavaScript is disabled. <a href="https://github.com/johncharlessarwi-dot?tab=repositories">Browse my public repositories on GitHub</a> and <a href="/projects">view selected projects</a>.</div></noscript><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></body></html>
+</footer><script src="./home-updates.js" defer></script><script src="./navigation.js" defer></script><script src="./app.js" defer></script><script src="./analytics.js" defer></script><noscript><div class="noscript-fallback">JavaScript is disabled. <a href="https://github.com/johncharlessarwi-dot?tab=repositories">Browse my public repositories on GitHub</a> and <a href="/projects">view selected projects</a>.</div></noscript><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></body></html>
