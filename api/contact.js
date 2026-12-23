@@ -1,4 +1,4 @@
-const { randomBytes } = require("node:crypto");
+const { randomBytes, createHmac } = require("node:crypto");
 
 function readPlainRequestRecord(value) {
   try {
@@ -113,15 +113,112 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ error: "Order delivery endpoint is misconfigured." });
   }
 
+  const supabaseUrl = process.env.SUPABASE_URL || "";
+  const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+  const databaseRequired = process.env.PORTFOLIO_ENQUIRY_DATABASE_REQUIRED === "true";
+  const databaseConfigured = Boolean(supabaseUrl && supabaseServiceRoleKey);
+  if (Boolean(supabaseUrl) !== Boolean(supabaseServiceRoleKey)) {
+    return res.status(503).json({ error: "Enquiry database is not fully configured." });
+  }
+  if (databaseRequired && !databaseConfigured) {
+    return res.status(503).json({ error: "Enquiry storage is not configured yet. Please try again later or email johncharlessarwi@gmail.com directly." });
+  }
+  let databaseEndpoint = "";
+  if (databaseConfigured) {
+    try {
+      const parsedDatabaseUrl = new URL(supabaseUrl);
+      if (parsedDatabaseUrl.protocol !== "https:" || !parsedDatabaseUrl.hostname.endsWith(".supabase.co")) {
+        return res.status(503).json({ error: "Enquiry database endpoint is misconfigured." });
+      }
+      databaseEndpoint = parsedDatabaseUrl.origin;
+    } catch {
+      return res.status(503).json({ error: "Enquiry database endpoint is misconfigured." });
+    }
+  }
+
   const orderId = "JOS-" + new Date().toISOString().slice(0,10).replace(/-/g,"") + "-" + randomBytes(4).toString("hex").slice(0,8).toUpperCase();
-  const payload = { secret: webhookSecret, orderId, name, email, phone, company, service, budget, timeline, contactPreference, message, submittedAt: new Date().toISOString() };
+  const submittedAt = new Date().toISOString();
+  const payload = { secret: webhookSecret, orderId, name, email, phone, company, service, budget, timeline, contactPreference, message, submittedAt };
   try {
+    if (databaseConfigured) {
+      const forwardedFor = req.headers?.["x-forwarded-for"] || req.headers?.["X-Forwarded-For"] || "";
+      const clientIp = String(forwardedFor).split(",")[0].trim() ||
+        String(req.headers?.["x-real-ip"] || req.headers?.["X-Real-IP"] || "").trim();
+      if (!clientIp) {
+        if (databaseRequired) return res.status(503).json({ error: "Unable to verify this request. Please try again later." });
+      } else {
+        const fingerprint = createHmac("sha256", webhookSecret).update(clientIp).digest("hex");
+        const rateResponse = await fetch(databaseEndpoint + "/rest/v1/rpc/consume_portfolio_enquiry_rate_limit", {
+          method: "POST",
+          headers: {
+            apikey: supabaseServiceRoleKey,
+            Authorization: "Bearer " + supabaseServiceRoleKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ p_fingerprint_hash: fingerprint, p_limit: 3, p_window_seconds: 600 }),
+          signal: AbortSignal.timeout(8000)
+        });
+        if (!rateResponse.ok) {
+          console.error("Portfolio enquiry rate-limit check failed.");
+          return res.status(503).json({ error: "We could not verify your request safely. Please try again shortly." });
+        }
+        const rateAllowed = await rateResponse.json().catch(() => false);
+        if (rateAllowed !== true) {
+          res.setHeader("Retry-After", "600");
+          return res.status(429).json({ error: "Too many enquiries from this connection. Please wait a few minutes before trying again." });
+        }
+      }
+
+      const databaseResponse = await fetch(databaseEndpoint + "/rest/v1/portfolio_enquiries", {
+        method: "POST",
+        headers: {
+          apikey: supabaseServiceRoleKey,
+          Authorization: "Bearer " + supabaseServiceRoleKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({
+          order_id: orderId,
+          name,
+          email,
+          phone: phone || null,
+          service,
+          message,
+          notification_status: "pending",
+          submitted_at: submittedAt
+        }),
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!databaseResponse.ok) {
+        console.error("Portfolio enquiry persistence failed.");
+        return res.status(503).json({ error: "We could not save your enquiry securely. Please try again shortly." });
+      }
+    }
+
     const response = await fetch(webhookUrl, {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload), redirect: "follow", signal: AbortSignal.timeout(8000)
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || result.ok !== true || result.orderId !== orderId) return res.status(502).json({ error: "We could not deliver your order email. Please try again or contact us directly." });
+    if (databaseConfigured) {
+      try {
+        await fetch(databaseEndpoint + "/rest/v1/portfolio_enquiries?order_id=eq." + encodeURIComponent(orderId), {
+          method: "PATCH",
+          headers: {
+            apikey: supabaseServiceRoleKey,
+            Authorization: "Bearer " + supabaseServiceRoleKey,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify({ notification_status: "sent" }),
+          signal: AbortSignal.timeout(5000)
+        });
+      } catch {
+        // The enquiry is safely stored and the email was accepted; keep success even if status sync fails.
+        console.error("Portfolio enquiry notification status sync failed.");
+      }
+    }
     return res.status(200).json({ ok: true, orderId });
   } catch (error) {
     console.error("Order email delivery failed.");
