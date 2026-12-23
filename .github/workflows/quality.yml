@@ -41,5 +41,7 @@ jobs:
         run: node -e "const { chromium } = require('playwright'); console.log('CHROME_BIN=' + chromium.executablePath())" >> "$GITHUB_ENV"
       - name: Run Node.js regression tests
         run: npm test
+      - name: Check internal links and external-link safety
+        run: npm run check:links
       - name: Run Playwright browser smoke tests
         run: npm run test:e2e
