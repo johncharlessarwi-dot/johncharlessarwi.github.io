@@ -127,3 +127,9 @@ test("portfolio project cards use one consistent status vocabulary", () => {
   assert.match(app, /caseStudyUrl:"\/bizflow-ai"/);
   assert.match(app, /url:r\?\.html_url\|\|p\.repo\|\|null/);
 });
+
+test("generated project links explicitly use noopener and noreferrer", () => {
+  const app = read("app.js");
+  assert.match(app, /rel="noopener noreferrer"/);
+  assert.doesNotMatch(app, /rel="noreferrer"/);
+});
