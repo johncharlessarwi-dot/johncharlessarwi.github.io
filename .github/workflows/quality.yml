@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  contact-api-tests:
-    name: Portfolio tests, lint and browser smoke tests
+  portfolio-quality:
+    name: Regression, lint and browser smoke tests
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
