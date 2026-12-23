@@ -574,3 +574,10 @@ main#main-content>section:not(#home),.kinetic-showcase{content-visibility:auto;c
 #form-status.is-success,#job-form-status.is-success{color:var(--cyan)}
 
 .project-status{display:inline-flex;align-items:center;min-height:22px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;font:8px var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.status-live{color:#8ce7b0;border-color:#8ce7b055;background:#8ce7b00d}.status-demo{color:#55e6e0;border-color:#55e6e066;background:#55e6e00d}.status-development{color:#f3cb76;border-color:#f3cb7655;background:#f3cb760d}.status-concept{color:#aab7c8;border-color:#aab7c855;background:#aab7c80d}.cardtop{align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Keep compact metadata readable on mobile without changing the desktop type scale. */
+@media (max-width: 768px) {
+  body :where(p, li, a, button, span, small, label, summary, dt, dd, figcaption, caption) {
+    font-size: max(12px, 1em);
+  }
+}
