@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="A technical case study of WPMS Pharmacy ERP: batch-aware inventory, FEFO workflows, POS, barcode support and expiry visibility.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WPMS Pharmacy ERP Case Study | John Charles Sarwi">
+<meta property="og:description" content="A technical case study of WPMS Pharmacy ERP: batch-aware inventory, FEFO workflows, POS, barcode support and expiry visibility.">
+<meta property="og:url" content="https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms">
+<meta property="og:image" content="https://john-charles-sarwi-portfolio.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Charles Sarwi — Software Developer in Moshi, Tanzania">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WPMS Pharmacy ERP Case Study | John Charles Sarwi">
+<meta name="twitter:description" content="A technical case study of WPMS Pharmacy ERP: batch-aware inventory, FEFO workflows, POS, barcode support and expiry visibility.">
+<meta name="twitter:image" content="https://john-charles-sarwi-portfolio.vercel.app/assets/og-image.jpg">
+<link rel="canonical" href="https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+<title>WPMS Pharmacy ERP Case Study | John Charles Sarwi</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms#webpage",
+      "url": "https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms",
+      "name": "WPMS Pharmacy ERP Case Study | John Charles Sarwi",
+      "description": "Technical case study of a pharmacy management system with batch-aware stock, FEFO dispensing, POS, barcode workflows and expiry visibility.",
+      "inLanguage": "en-TZ",
+      "isPartOf": { "@id": "https://john-charles-sarwi-portfolio.vercel.app/#website" },
+      "about": { "@id": "https://john-charles-sarwi-portfolio.vercel.app/#john-charles-sarwi" },
+      "mainEntity": { "@id": "https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms#software" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms#software",
+      "name": "WPMS Pharmacy ERP",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://wpms-ten.vercel.app/",
+      "description": "Pharmacy management system focused on batch-level inventory, FEFO stock selection, point-of-sale workflows, barcode support and expiry alerts.",
+      "creator": { "@id": "https://john-charles-sarwi-portfolio.vercel.app/#john-charles-sarwi" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://john-charles-sarwi-portfolio.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://john-charles-sarwi-portfolio.vercel.app/projects" },
+        { "@type": "ListItem", "position": 3, "name": "WPMS Pharmacy ERP", "item": "https://john-charles-sarwi-portfolio.vercel.app/pharmaflow-wpms" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.case-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 48px}
+.case-meta>div{padding:18px;border:1px solid var(--line);background:#ffffff06}
+.case-meta small{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;margin-bottom:8px}
+.case-meta b{font-size:13px}
+.status-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #55e6e077;color:var(--cyan);font:9px var(--mono);letter-spacing:.08em}
+.status-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.case-section{padding:34px 0;border-top:1px solid var(--line)}
+.case-section h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.055em;margin:12px 0}
+.case-section>p{max-width:820px;color:var(--muted);font-size:13px;line-height:1.95}
+.case-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.case-card{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,#111e30,#0b1320)}
+.case-card h3{margin:12px 0 8px;font-size:17px}
+.case-card p,.case-card li{color:var(--muted);font-size:12px;line-height:1.9}
+.case-card ul{padding-left:18px;margin-bottom:0}
+.architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:24px 0;padding:20px;border:1px solid var(--line);background:#ffffff05}
+.arch-node{min-width:0;padding:18px 12px;border:1px solid #55e6e044;background:#0d1a2a;text-align:center}
+.arch-node small{display:block;color:var(--cyan);font:9px var(--mono);letter-spacing:.1em;margin-bottom:10px}
+.arch-node b{font-size:13px}
+.arch-node p{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.arch-arrow{align-self:center;color:var(--cyan);font-size:20px}
+.feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.feature-list article{padding:17px;border:1px solid var(--line);background:#ffffff05}
+.feature-list b{display:block;font-size:13px;margin-bottom:6px}
+.feature-list p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.stack-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.stack-list span{padding:8px 11px;border:1px solid var(--line);color:#c2d0e1;font:9px var(--mono)}
+.case-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.case-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border:1px solid var(--line);font-size:11px;font-weight:800}
+.case-actions a.primary{background:var(--cyan);color:#061116;border-color:var(--cyan)}
+.case-note{padding:18px;border-left:2px solid var(--cyan);background:#55e6e009;color:#b8c8dc;font-size:11px;line-height:1.9;margin-top:18px}
+@media(max-width:760px){.case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.architecture{grid-template-columns:1fr;gap:6px}.arch-arrow{transform:rotate(90deg);justify-self:center}.case-columns,.feature-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="glow"></div>
+<header>
+  <a class="brand" href="/"><b>JS</b> JOHN<span>.DEV</span></a>
+  <button id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open navigation menu">☰</button>
+  <nav id="nav" aria-label="Primary navigation">
+    <a href="/">Home</a><a href="/about">About</a><a href="/projects" aria-current="page">Projects</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/resume">Resume</a><a class="navbtn" href="/contact">Let's talk ↗</a>
+  </nav>
+</header>
+<main id="main-content" class="page-shell">
+  <section class="page-hero">
+    <label>CASE STUDY / PHARMAFLOW · WPMS</label>
+    <h1>WPMS Pharmacy ERP<br><em>Built for batch-aware operations.</em></h1>
+    <p>A pharmacy management system focused on inventory accuracy, FEFO stock selection, point-of-sale workflows, barcode support and expiry visibility.</p>
+    <div class="case-actions">
+      <a class="primary" href="https://wpms-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Open live application ↗</a>
+      <a href="/projects">Back to projects ↗</a>
+    </div>
+    <span class="status-badge">LIVE DEPLOYMENT</span>
+  </section>
+
+  <div class="case-meta">
+    <div><small>PROJECT</small><b>WPMS Pharmacy ERP</b></div>
+    <div><small>ROLE</small><b>Software Developer</b></div>
+    <div><small>STACK</small><b>Next.js · Prisma · PostgreSQL</b></div>
+    <div><small>STATUS</small><b>Live deployment</b></div>
+  </div>
+
+  <section class="case-section">
+    <label>01 / THE PROBLEM</label>
+    <h2>Inventory is more than a product count.</h2>
+    <p>Pharmacy stock needs to be managed at batch level. A single medicine can arrive in multiple batches with different quantities and expiry dates. A simple product total does not tell staff which batch should be sold first, which stock is approaching expiry, or how a sale changes the remaining quantity in each batch.</p>
+    <div class="case-columns">
+      <article class="case-card"><label>THE OPERATIONAL GAP</label><h3>Disconnected stock decisions</h3><p>Staff need inventory, expiry information and checkout workflows to agree with one another. Manual batch selection makes it harder to apply first-expiry-first-out consistently.</p></article>
+      <article class="case-card"><label>THE PRODUCT RESPONSE</label><h3>Batch-aware pharmacy workflows</h3><p>WPMS brings batch tracking, FEFO selection, expiry alerts, POS and barcode-oriented workflows into one application.</p></article>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <label>02 / USERS & WORKFLOWS</label>
+    <h2>Designed around pharmacy operations.</h2>
+    <div class="feature-list">
+      <article><b>Pharmacist / stock manager</b><p>Receive stock, manage batches, review expiry windows and maintain inventory visibility.</p></article>
+      <article><b>Cashier / POS operator</b><p>Find products, use barcode-supported workflows and complete sales while stock quantities are updated.</p></article>
+      <article><b>Owner / manager</b><p>Review stock health, expiry exposure and operational activity to support purchasing and oversight.</p></article>
+      <article><b>System administrator</b><p>Maintain application configuration and access for the people operating the pharmacy.</p></article>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <label>03 / SYSTEM ARCHITECTURE</label>
+    <h2>A clear application-to-data path.</h2>
+    <p>The core architecture uses Next.js for the application, Prisma as the data-access layer and PostgreSQL for relational persistence.</p>
+    <div class="architecture" role="img" aria-label="Architecture flow: pharmacy staff use the Next.js application, which accesses PostgreSQL through Prisma ORM.">
+      <div class="arch-node"><small>01 / USERS</small><b>Pharmacy team</b><p>Cashier · Pharmacist · Manager</p></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node"><small>02 / APPLICATION</small><b>Next.js</b><p>Web interface and application workflows</p></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node"><small>03 / DATA ACCESS</small><b>Prisma ORM</b><p>Typed queries and persistence mapping</p></div>
+      <div class="arch-arrow" aria-hidden="true">→</div>
+      <div class="arch-node"><small>04 / STORAGE</small><b>PostgreSQL</b><p>Relational pharmacy records</p></div>
+    </div>
+    <div class="stack-list"><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span><span>Progressive Web App</span></div>
+  </section>
+
+  <section class="case-section">
+    <label>04 / KEY ENGINEERING DECISIONS</label>
+    <h2>Keep stock logic explicit.</h2>
+    <div class="case-columns">
+      <article class="case-card"><label>FEFO</label><h3>First Expiry, First Out</h3><p>Prioritize batches with the nearest valid expiry date when stock is selected for dispensing, rather than treating all units of a product as interchangeable.</p></article>
+      <article class="case-card"><label>BATCH TRACEABILITY</label><h3>Track quantities per batch</h3><p>Keep expiry dates and available quantities associated with their batches so stock movement and expiry visibility remain meaningful.</p></article>
+      <article class="case-card"><label>EXPIRY VISIBILITY</label><h3>Alert before stock expires</h3><p>Use 90-, 60-, 30- and 7-day alert windows to give pharmacy teams progressively urgent visibility of approaching expiries.</p></article>
+      <article class="case-card"><label>FIELD OPERATIONS</label><h3>Support checkout and connectivity</h3><p>Combine POS and barcode workflows with an offline-capable PWA direction for pharmacy environments where connectivity may be inconsistent.</p></article>
+    </div>
+  </section>
+
+  <section class="case-section">
+    <label>05 / ENGINEERING CONSIDERATIONS</label>
+    <h2>Where correctness matters most.</h2>
+    <p>The main engineering challenge in a batch-aware pharmacy system is keeping inventory consistent across stock receipts, sales, adjustments and expiry rules. The implementation must prevent a sale from consuming more units than a batch can provide and must keep FEFO selection aligned with the latest available stock.</p>
+    <div class="case-note">The case study describes the system design and intended workflows; it does not claim clinical certification, regulatory approval, audited production usage or measured business savings.</div>
+  </section>
+
+  <section class="case-section">
+    <label>06 / OUTCOME & NEXT STEPS</label>
+    <h2>A deployed system with a clear next engineering path.</h2>
+    <p>The application is deployed and available to inspect. Its core engineering story is the connection between batch-level stock, FEFO selection, expiry alerts and pharmacy checkout workflows.</p>
+    <div class="case-columns">
+      <article class="case-card"><label>WHAT THE PROJECT SHOWCASES</label><h3>Engineering capabilities</h3><ul><li>Relational data modelling for pharmacy inventory</li><li>Expiry-aware stock selection</li><li>POS and barcode-oriented workflows</li><li>PWA considerations for field reliability</li></ul></article>
+      <article class="case-card"><label>WHAT I WOULD DO NEXT</label><h3>Further hardening</h3><ul><li>Add concurrency tests for simultaneous sales and stock adjustments</li><li>Exercise offline sync and conflict recovery under network loss</li><li>Expand audit trails, backup verification and restore drills</li><li>Measure task completion and inventory accuracy with real users</li></ul></article>
+    </div>
+  </section>
+
+  <section class="page-cta">
+    <h2>Explore WPMS Pharmacy ERP</h2>
+    <p>Open the deployed application to inspect the current experience. Source repository and demo credentials are not linked here because their public sharing status has not been verified.</p>
+    <a class="primary" href="https://wpms-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Open live application ↗</a>
+  </section>
+</main>
+<footer class="site-footer">
+  <span>© 2026 JOHN CHARLES SARWI · SOFTWARE DEVELOPER</span>
+  <div><a href="/">Home</a><a href="/projects">Projects</a><a href="/contact">Contact</a><a href="/privacy">Privacy Policy</a></div>
+  <small class="last-updated" data-last-updated>Last updated: 21 December 2026</small>
+  <p align="center">Developed by John Charles Sarwi · <a href="https://wa.me/255698170989" rel="noopener noreferrer">Contact the developer on WhatsApp</a></p>
+</footer>
+<script src="./navigation.js" defer></script>
+<script src="./analytics.js" defer></script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
