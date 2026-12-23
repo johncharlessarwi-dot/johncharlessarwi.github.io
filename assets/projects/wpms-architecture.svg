@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+<title id="title">PHARMAFLOW / WPMS application architecture</title>
+<desc id="desc">A web and progressive web app client connects to Next.js server-side application services, which apply pharmacy workflows and access controls, use Prisma ORM, and persist relational data in PostgreSQL. FEFO, batch expiry, audit and reporting services sit within the application layer.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1726"/><stop offset="1" stop-color="#101f33"/></linearGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#55e6e0"/></linearGradient>
+  <style>
+    .heading{font:700 25px Arial,sans-serif;fill:#edf4ff}.sub{font:14px Arial,sans-serif;fill:#9fb1c9}.label{font:700 12px Arial,sans-serif;letter-spacing:1.4px;fill:#55e6e0}.node{fill:#13263b;stroke:#41627b;stroke-width:1.5}.nodeStrong{fill:#12333b;stroke:#2dd4bf;stroke-width:2}.nodeText{font:700 18px Arial,sans-serif;fill:#f1f7ff}.nodeSmall{font:13px Arial,sans-serif;fill:#b5c5d8}.arrow{stroke:#55e6e0;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.pill{fill:#1d3448;stroke:#41627b;stroke-width:1}
+  </style>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#55e6e0"/></marker>
+</defs>
+<rect width="1200" height="680" rx="28" fill="url(#bg)"/>
+<text x="60" y="58" class="label">SYSTEM DESIGN / HIGH-LEVEL VIEW</text>
+<text x="60" y="98" class="heading">PHARMAFLOW / WPMS architecture</text>
+<text x="60" y="128" class="sub">Next.js · TypeScript · Prisma ORM · PostgreSQL</text>
+<rect x="60" y="178" width="220" height="158" rx="18" class="node"/>
+<text x="84" y="215" class="label">CLIENT LAYER</text>
+<text x="84" y="254" class="nodeText">Web / PWA</text>
+<text x="84" y="283" class="nodeSmall">Responsive pharmacy workspace</text>
+<text x="84" y="307" class="nodeSmall">Online + offline-oriented UX</text>
+<path d="M280 257H360" class="arrow" marker-end="url(#arrow)"/>
+<rect x="380" y="168" width="300" height="178" rx="18" class="nodeStrong"/>
+<text x="408" y="205" class="label">APPLICATION LAYER</text>
+<text x="408" y="245" class="nodeText">Next.js 14</text>
+<text x="408" y="273" class="nodeSmall">Server-side routes and domain logic</text>
+<text x="408" y="298" class="nodeSmall">Authentication · RBAC · validation</text>
+<text x="408" y="323" class="nodeSmall">Transactions · audit events</text>
+<path d="M680 257H760" class="arrow" marker-end="url(#arrow)"/>
+<rect x="780" y="178" width="170" height="158" rx="18" class="node"/>
+<text x="804" y="215" class="label">DATA ACCESS</text>
+<text x="804" y="254" class="nodeText">Prisma ORM</text>
+<text x="804" y="283" class="nodeSmall">Typed queries</text>
+<text x="804" y="307" class="nodeSmall">Schema migrations</text>
+<path d="M950 257H1010" class="arrow" marker-end="url(#arrow)"/>
+<rect x="1025" y="178" width="125" height="158" rx="18" class="nodeStrong"/>
+<text x="1044" y="215" class="label">STORAGE</text>
+<text x="1044" y="254" class="nodeText">PostgreSQL</text>
+<text x="1044" y="283" class="nodeSmall">Relational records</text>
+<text x="1044" y="307" class="nodeSmall">Stock + batches</text>
+<text x="60" y="410" class="label">DOMAIN CAPABILITIES WITHIN THE APPLICATION LAYER</text>
+<rect x="60" y="438" width="250" height="142" rx="16" class="node"/>
+<text x="86" y="476" class="nodeText">Inventory &amp; FEFO</text>
+<text x="86" y="506" class="nodeSmall">Batch quantities · expiry-aware</text>
+<text x="86" y="530" class="nodeSmall">eligible-stock allocation</text>
+<rect x="330" y="438" width="250" height="142" rx="16" class="node"/>
+<text x="356" y="476" class="nodeText">Sales &amp; procurement</text>
+<text x="356" y="506" class="nodeSmall">POS · purchase receiving</text>
+<text x="356" y="530" class="nodeSmall">supplier and customer records</text>
+<rect x="600" y="438" width="250" height="142" rx="16" class="node"/>
+<text x="626" y="476" class="nodeText">Expiry &amp; reporting</text>
+<text x="626" y="506" class="nodeSmall">90 / 60 / 30 / 7-day alerts</text>
+<text x="626" y="530" class="nodeSmall">operational summaries</text>
+<rect x="870" y="438" width="280" height="142" rx="16" class="node"/>
+<text x="896" y="476" class="nodeText">Controls &amp; insights</text>
+<text x="896" y="506" class="nodeSmall">Role-aware access · auditability</text>
+<text x="896" y="530" class="nodeSmall">read-only AI decision support</text>
+<text x="60" y="630" class="sub">Conceptual high-level view based on the documented repository stack and product workflows.</text>
+</svg>
