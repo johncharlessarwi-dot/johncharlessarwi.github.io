@@ -35,15 +35,6 @@ jobs:
         run: npm run lint
       - name: Check formatting with Prettier
         run: npm run format:check
-      - name: Export Prettier-formatted Playwright spec for repair
-        if: always()
-        run: npx prettier playwright/portfolio.smoke.spec.cjs > /tmp/portfolio.smoke.spec.cjs
-      - name: Upload formatted source diagnostic
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: prettier-formatted-playwright-spec
-          path: /tmp/portfolio.smoke.spec.cjs
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: Expose Playwright Chromium to legacy viewport tests
