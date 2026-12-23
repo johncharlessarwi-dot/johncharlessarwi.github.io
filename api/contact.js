@@ -199,8 +199,39 @@ module.exports = async function handler(req, res) {
       method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload), redirect: "follow", signal: AbortSignal.timeout(8000)
     });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.ok !== true || result.orderId !== orderId) return res.status(502).json({ error: "We could not deliver your order email. Please try again or contact us directly." });
+    const responseContentType = response.headers?.get?.("content-type") || "unknown";
+    const responseText = await response.text();
+    let result = null;
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      // Apps Script can return an HTML sign-in/error page when its Web App
+      // deployment is inaccessible or outdated. Never log the response body.
+    }
+    if (!result || typeof result !== "object" || Array.isArray(result)) {
+      console.error("Google Apps Script returned an invalid response: " + JSON.stringify({
+        httpStatus: response.status,
+        contentType: responseContentType,
+        reason: "non_json_response"
+      }));
+      return res.status(502).json({ error: "We could not deliver your order email. Please try again or contact us directly." });
+    }
+    if (!response.ok || result.ok !== true || result.orderId !== orderId) {
+      const knownScriptErrors = new Set([
+        "Unauthorized", "Invalid payload", "Invalid order reference", "Invalid customer email",
+        "Excessive customer field length", "Invalid email display fields",
+        "Unsupported directional control", "Order is busy", "Order processing failed"
+      ]);
+      const reason = !response.ok ? "http_error" :
+        result.ok !== true ? "script_rejected" : "order_reference_mismatch";
+      console.error("Google Apps Script did not confirm the project order: " + JSON.stringify({
+        httpStatus: response.status,
+        contentType: responseContentType,
+        reason,
+        scriptError: knownScriptErrors.has(result.error) ? result.error : "unclassified"
+      }));
+      return res.status(502).json({ error: "We could not deliver your order email. Please try again or contact us directly." });
+    }
     if (databaseConfigured) {
       try {
         await fetch(databaseEndpoint + "/rest/v1/portfolio_enquiries?order_id=eq." + encodeURIComponent(orderId), {
