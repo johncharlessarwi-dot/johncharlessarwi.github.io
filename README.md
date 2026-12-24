@@ -57,12 +57,22 @@ For current live products, selected case studies and project enquiries, visit th
 
 ## Run locally
 
-Open `index.html` to inspect the static interface. Vercel serverless endpoints under `/api` require Vercel environment variables and are not provided by opening the HTML file directly.
-
-Run the API tests with Node.js 20 or newer:
+The Next.js App Router implementation is being developed on the `feat/portfolio-global-transformation-2026-12-24` branch. Use Node.js 20.9+:
 
 ```bash
-node --test tests/*.test.js
+npm install
+npm run dev
+```
+
+The existing static HTML pages and Vercel API endpoints remain in the repository during the staged migration. Do not switch production framework settings until every route and API contract has been migrated and verified.
+
+Run checks with:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
 ```
 
 ## Required Vercel environment variables
