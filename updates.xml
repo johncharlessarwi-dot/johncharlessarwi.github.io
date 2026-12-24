@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Thu, 24 Dec 2026 13:53:35 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 19:14:25 GMT</lastBuildDate>
+    <item>
+  <title>docs: refresh README and remove profile photo (#48)</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</guid>
+  <pubDate>Thu, 24 Dec 2026 19:14:13 GMT</pubDate>
+  <description>docs: refresh README and remove profile photo (#48)</description>
+</item>
     <item>
   <title>fix(resume): align CV stack and add downloadable PDF</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad</link>

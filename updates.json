@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-24T13:53:35.135Z",
+  "generatedAt": "2026-12-24T19:14:25.080Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "54e69b41b7a41c38181d9ebe9abf645697143b19",
+      "shortSha": "54e69b4",
+      "date": "2026-12-24T19:14:13Z",
+      "title": "docs: refresh README and remove profile photo (#48)",
+      "summary": "docs: refresh README and remove profile photo (#48)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19"
+    },
     {
       "sha": "0142baf6b6a4550dc06606e501bddad1ddc20dad",
       "shortSha": "0142baf",
