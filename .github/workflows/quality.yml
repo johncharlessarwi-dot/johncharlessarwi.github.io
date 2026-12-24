@@ -1,6 +1,7 @@
 name: Portfolio quality checks
 
 on:
+  workflow_dispatch:
   push:
     branches: ["**"]
   pull_request:
