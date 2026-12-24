@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const projects = [
   {
     number: "01",
@@ -42,10 +44,10 @@ export default function HomePage() {
   return (
     <>
       <header className="site-header">
-        <a className="wordmark" href="/" aria-label="John Charles Sarwi home">
+        <Link className="wordmark" href="/" aria-label="John Charles Sarwi home">
           <span className="wordmark-mark">JS</span>
           <span>JOHN<span className="accent">.DEV</span></span>
-        </a>
+        </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a href="#work">Work</a>
           <a href="#approach">Approach</a>
@@ -138,7 +140,7 @@ export default function HomePage() {
       </main>
 
       <footer className="site-footer shell">
-        <a className="wordmark" href="/" aria-label="Back to top"><span className="wordmark-mark">JS</span><span>JOHN<span className="accent">.DEV</span></span></a>
+        <Link className="wordmark" href="/" aria-label="Back to top"><span className="wordmark-mark">JS</span><span>JOHN<span className="accent">.DEV</span></span></Link>
         <p>John Charles Sarwi · Software Developer · Moshi, Tanzania</p>
         <div><a href="https://github.com/johncharlessarwi-dot" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:johncharlessarwi@gmail.com">Email ↗</a></div>
         <small>© {new Date().getFullYear()} JOHN ONLINE SERVICES AND APPLICATIONS</small>
