@@ -2,7 +2,7 @@ name: Portfolio quality checks
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
     branches: [main]
 
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  contact-api-tests:
-    name: Portfolio tests
+  legacy-regression:
+    name: Existing portfolio regression tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,5 +22,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run contact API tests
+      - name: Run existing portfolio tests
         run: node --test tests/*.test.js
+
+  next-app:
+    name: Next.js type, lint and production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type-check
+        run: npm run typecheck
+      - name: Lint application
+        run: npm run lint
+      - name: Build Next.js application
+        run: npm run build
