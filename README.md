@@ -39,6 +39,10 @@ The portfolio serves two audiences:
 
 HTML, CSS, vanilla JavaScript, GitHub REST API, Vercel Node.js Functions, Google Apps Script, and Gmail.
 
+## Global transformation
+
+A staged rebuild of this portfolio is being prepared on the `feat/portfolio-global-transformation-2026-12-24` branch. The research, framework decision, design benchmarks, route-preservation requirements, and acceptance gates are documented in [docs/PORTFOLIO-GLOBAL-TRANSFORMATION.md](docs/PORTFOLIO-GLOBAL-TRANSFORMATION.md). The current production baseline remains unchanged until the new application passes its migration and quality gates and the owner explicitly approves release.
+
 ## Featured public repositories
 
 These repositories provide publicly accessible source-code examples from my software work:
