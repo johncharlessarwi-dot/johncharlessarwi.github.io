@@ -4,7 +4,7 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 23 Dec 2026 13:49:54 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 13:53:35 GMT</lastBuildDate>
     <item>
   <title>fix(resume): align CV stack and add downloadable PDF</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad</link>
@@ -95,12 +95,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3d1ed7e9d6966545e7f8c78088ba3a5ff051409d</guid>
   <pubDate>Mon, 21 Dec 2026 15:42:33 GMT</pubDate>
   <description>perf(portfolio): right-size the profile image for mobile</description>
-</item>
-    <item>
-  <title>fix(portfolio): harden cached GitHub snapshot fallbacks</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/cb4754329daed0f31776382bfcee393a61f929ad</guid>
-  <pubDate>Mon, 21 Dec 2026 06:40:05 GMT</pubDate>
-  <description>fix(portfolio): harden cached GitHub snapshot fallbacks</description>
 </item>
 </channel></rss>
