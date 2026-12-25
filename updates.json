@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-25T16:55:18.573Z",
+  "generatedAt": "2026-12-25T17:05:52.166Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "39b0f425457175460b33e66de9a4bbaf9dfe58f0",
+      "shortSha": "39b0f42",
+      "date": "2026-12-25T17:05:37Z",
+      "title": "docs(readme): make owner avatar circular",
+      "summary": "docs(readme): make owner avatar circular",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0"
+    },
     {
       "sha": "a4537276e7539953cf327ded0b117344a8b0debb",
       "shortSha": "a453727",
@@ -97,14 +105,6 @@
       "title": "perf(mobile): reduce paint-heavy animation work",
       "summary": "perf(mobile): reduce paint-heavy animation work",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9"
-    },
-    {
-      "sha": "a614707ad14aeeba219ae76283170a8fc7f3901e",
-      "shortSha": "a614707",
-      "date": "2026-12-21T15:50:03Z",
-      "title": "test(a11y): strengthen mobile navigation and zoom coverage",
-      "summary": "test(a11y): strengthen mobile navigation and zoom coverage",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e"
     }
   ]
 }
