@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-25T13:47:56.835Z",
+  "generatedAt": "2026-12-25T16:55:18.573Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "a4537276e7539953cf327ded0b117344a8b0debb",
+      "shortSha": "a453727",
+      "date": "2026-12-25T16:54:44Z",
+      "title": "docs: add owner profile photo to README (#49)",
+      "summary": "docs: add owner profile photo to README (#49)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb"
+    },
     {
       "sha": "54e69b41b7a41c38181d9ebe9abf645697143b19",
       "shortSha": "54e69b4",
@@ -97,14 +105,6 @@
       "title": "test(a11y): strengthen mobile navigation and zoom coverage",
       "summary": "test(a11y): strengthen mobile navigation and zoom coverage",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e"
-    },
-    {
-      "sha": "ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5",
-      "shortSha": "ab39c4d",
-      "date": "2026-12-21T15:46:26Z",
-      "title": "perf(home): reduce initial render work on mobile",
-      "summary": "perf(home): reduce initial render work on mobile",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5"
     }
   ]
 }

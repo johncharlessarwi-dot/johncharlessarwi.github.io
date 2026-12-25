@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Fri, 25 Dec 2026 13:47:56 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 16:55:18 GMT</lastBuildDate>
+    <item>
+  <title>docs: add owner profile photo to README (#49)</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb</guid>
+  <pubDate>Fri, 25 Dec 2026 16:54:44 GMT</pubDate>
+  <description>docs: add owner profile photo to README (#49)</description>
+</item>
     <item>
   <title>docs: refresh README and remove profile photo (#48)</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</link>
@@ -88,12 +95,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a614707ad14aeeba219ae76283170a8fc7f3901e</guid>
   <pubDate>Mon, 21 Dec 2026 15:50:03 GMT</pubDate>
   <description>test(a11y): strengthen mobile navigation and zoom coverage</description>
-</item>
-    <item>
-  <title>perf(home): reduce initial render work on mobile</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5</guid>
-  <pubDate>Mon, 21 Dec 2026 15:46:26 GMT</pubDate>
-  <description>perf(home): reduce initial render work on mobile</description>
 </item>
 </channel></rss>
