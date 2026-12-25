@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:14:25.080Z",
+  "generatedAt": "2026-12-25T13:47:56.835Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
     {
@@ -105,14 +105,6 @@
       "title": "perf(home): reduce initial render work on mobile",
       "summary": "perf(home): reduce initial render work on mobile",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5"
-    },
-    {
-      "sha": "3d1ed7e9d6966545e7f8c78088ba3a5ff051409d",
-      "shortSha": "3d1ed7e",
-      "date": "2026-12-21T15:42:33Z",
-      "title": "perf(portfolio): right-size the profile image for mobile",
-      "summary": "perf(portfolio): right-size the profile image for mobile",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3d1ed7e9d6966545e7f8c78088ba3a5ff051409d"
     }
   ]
 }

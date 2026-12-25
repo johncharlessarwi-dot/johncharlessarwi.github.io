@@ -4,7 +4,7 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Thu, 24 Dec 2026 19:14:25 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 13:47:56 GMT</lastBuildDate>
     <item>
   <title>docs: refresh README and remove profile photo (#48)</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</link>
@@ -95,12 +95,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/ab39c4da53ff7c2cb2127ba93ba3df2542a55ce5</guid>
   <pubDate>Mon, 21 Dec 2026 15:46:26 GMT</pubDate>
   <description>perf(home): reduce initial render work on mobile</description>
-</item>
-    <item>
-  <title>perf(portfolio): right-size the profile image for mobile</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3d1ed7e9d6966545e7f8c78088ba3a5ff051409d</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3d1ed7e9d6966545e7f8c78088ba3a5ff051409d</guid>
-  <pubDate>Mon, 21 Dec 2026 15:42:33 GMT</pubDate>
-  <description>perf(portfolio): right-size the profile image for mobile</description>
 </item>
 </channel></rss>
