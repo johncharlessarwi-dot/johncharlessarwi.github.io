@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:24:23.726Z",
+  "generatedAt": "2026-12-26T13:03:24.822Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
     {
@@ -105,14 +105,6 @@
       "title": "seo(portfolio): clean URLs and self-hosted social assets",
       "summary": "seo(portfolio): clean URLs and self-hosted social assets",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a"
-    },
-    {
-      "sha": "bef04ee53dcf8d1356515053e9ee39c8e9f61805",
-      "shortSha": "bef04ee",
-      "date": "2026-12-21T16:01:08Z",
-      "title": "feat(contact): improve project enquiries and conversion tracking",
-      "summary": "feat(contact): improve project enquiries and conversion tracking",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805"
     }
   ]
 }
