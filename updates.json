@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-25T17:05:52.166Z",
+  "generatedAt": "2026-12-26T11:24:23.726Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "a502bf154b732228cfc899d6216f13d2182e4b86",
+      "shortSha": "a502bf1",
+      "date": "2026-12-23T13:54:07Z",
+      "title": "Test safe diagnostics for Apps Script HTML responses",
+      "summary": "Test safe diagnostics for Apps Script HTML responses",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a502bf154b732228cfc899d6216f13d2182e4b86"
+    },
+    {
+      "sha": "3afe06fca035f7635938a28ef0642e13ea3026a2",
+      "shortSha": "3afe06f",
+      "date": "2026-12-23T13:53:58Z",
+      "title": "Add safe diagnostics for project email webhook failures",
+      "summary": "Add safe diagnostics for project email webhook failures",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3afe06fca035f7635938a28ef0642e13ea3026a2"
+    },
     {
       "sha": "39b0f425457175460b33e66de9a4bbaf9dfe58f0",
       "shortSha": "39b0f42",
@@ -97,14 +113,6 @@
       "title": "feat(contact): improve project enquiries and conversion tracking",
       "summary": "feat(contact): improve project enquiries and conversion tracking",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805"
-    },
-    {
-      "sha": "b2930aa88d99d192c98926c598ee8dfd1da211d9",
-      "shortSha": "b2930aa",
-      "date": "2026-12-21T15:52:16Z",
-      "title": "perf(mobile): reduce paint-heavy animation work",
-      "summary": "perf(mobile): reduce paint-heavy animation work",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9"
     }
   ]
 }

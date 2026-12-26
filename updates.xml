@@ -4,7 +4,21 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Fri, 25 Dec 2026 17:05:52 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 11:24:23 GMT</lastBuildDate>
+    <item>
+  <title>Test safe diagnostics for Apps Script HTML responses</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a502bf154b732228cfc899d6216f13d2182e4b86</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a502bf154b732228cfc899d6216f13d2182e4b86</guid>
+  <pubDate>Wed, 23 Dec 2026 13:54:07 GMT</pubDate>
+  <description>Test safe diagnostics for Apps Script HTML responses</description>
+</item>
+    <item>
+  <title>Add safe diagnostics for project email webhook failures</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3afe06fca035f7635938a28ef0642e13ea3026a2</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3afe06fca035f7635938a28ef0642e13ea3026a2</guid>
+  <pubDate>Wed, 23 Dec 2026 13:53:58 GMT</pubDate>
+  <description>Add safe diagnostics for project email webhook failures</description>
+</item>
     <item>
   <title>docs(readme): make owner avatar circular</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0</link>
@@ -88,12 +102,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/bef04ee53dcf8d1356515053e9ee39c8e9f61805</guid>
   <pubDate>Mon, 21 Dec 2026 16:01:08 GMT</pubDate>
   <description>feat(contact): improve project enquiries and conversion tracking</description>
-</item>
-    <item>
-  <title>perf(mobile): reduce paint-heavy animation work</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b2930aa88d99d192c98926c598ee8dfd1da211d9</guid>
-  <pubDate>Mon, 21 Dec 2026 15:52:16 GMT</pubDate>
-  <description>perf(mobile): reduce paint-heavy animation work</description>
 </item>
 </channel></rss>
