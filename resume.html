@@ -35,10 +35,10 @@
 .level{display:inline-block;color:var(--accent);font-weight:700;font-size:10px;letter-spacing:.04em;margin-bottom:3px}
 
 @media(max-width:700px){.sheet{padding:28px 22px;margin:0 10px 20px}.toolbar{margin:12px 10px}.top{display:block}.contact{text-align:left;margin-top:12px}.entry-head{display:block}.grid{grid-template-columns:1fr}.name{font-size:27px}}
-@media print{@page{size:A4;margin:13mm}.toolbar{display:none}body{background:#fff;font-size:10.5px}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}.section{margin-top:17px}.name{font-size:27px}.entry{margin-bottom:10px}}
+@media print{@page{size:A4;margin:13mm}.toolbar,.footer{display:none}body{background:#fff;font-size:10.5px}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}.section{margin-top:17px}.name{font-size:27px}.entry{margin-bottom:10px}}
 .skip-link{position:fixed;top:10px;left:10px;z-index:10000;transform:translateY(-160%);padding:12px 16px;border:2px solid #176b78;border-radius:6px;background:#172235;color:#fff;font-weight:700;text-decoration:none}
 .skip-link:focus,.skip-link:focus-visible{transform:translateY(0);outline:3px solid #176b78;outline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #176b78;outline-offset:3px}
-</style>
+@media screen{.footer{max-width:920px;margin:0 auto 24px;padding:12px 20px;color:#526176;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer a{color:inherit;text-decoration:none}}\n</style>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -95,6 +95,7 @@
 <p class="sub">Mwenge Catholic University (MWECAU) — Moshi, Tanzania</p>
 <ul><li>First-semester GPA: <b>3.7</b>.</li><li>Academic foundations: programming, data structures, database systems, computer networks, operating systems and software engineering.</li></ul></div></section>
 
+<div class="footer"><span>© 2026 JOHN CHARLES SARWI</span><small class="last-updated" data-last-updated>Last updated: 27 December 2026</small><a href="/terms">Terms of Service</a><a href="/privacy">Privacy Policy</a></div>
 </main>
 <script src="./analytics.js" defer></script><script src="./navigation.js" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
