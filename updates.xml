@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 27 Dec 2026 13:35:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 13:47:56 GMT</lastBuildDate>
+    <item>
+  <title>Fix Tanzania GitHub ranking with verified dynamic position (#51)</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/33f4379ec869708f85956af2e2af6f0757e03f9d</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/33f4379ec869708f85956af2e2af6f0757e03f9d</guid>
+  <pubDate>Sun, 27 Dec 2026 13:47:45 GMT</pubDate>
+  <description>Fix Tanzania GitHub ranking with verified dynamic position (#51)</description>
+</item>
     <item>
   <title>Fix ProfilePage mainEntity structured data</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff</link>
@@ -88,12 +95,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</guid>
   <pubDate>Mon, 21 Dec 2026 16:50:33 GMT</pubDate>
   <description>test(a11y): strengthen navigation and zoom coverage</description>
-</item>
-    <item>
-  <title>perf(home): reduce offscreen rendering and curate projects</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757</guid>
-  <pubDate>Mon, 21 Dec 2026 16:45:19 GMT</pubDate>
-  <description>perf(home): reduce offscreen rendering and curate projects</description>
 </item>
 </channel></rss>

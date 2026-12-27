@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-27T13:35:00.668Z",
+  "generatedAt": "2026-12-27T13:47:56.981Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "33f4379ec869708f85956af2e2af6f0757e03f9d",
+      "shortSha": "33f4379",
+      "date": "2026-12-27T13:47:45Z",
+      "title": "Fix Tanzania GitHub ranking with verified dynamic position (#51)",
+      "summary": "Fix Tanzania GitHub ranking with verified dynamic position (#51)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/33f4379ec869708f85956af2e2af6f0757e03f9d"
+    },
     {
       "sha": "7a5ada98b59176f3e50d05b3a2a513a42a6872ff",
       "shortSha": "7a5ada9",
@@ -97,14 +105,6 @@
       "title": "test(a11y): strengthen navigation and zoom coverage",
       "summary": "test(a11y): strengthen navigation and zoom coverage",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d"
-    },
-    {
-      "sha": "01590611df8a7f61555ff7e241d74d5cc2761757",
-      "shortSha": "0159061",
-      "date": "2026-12-21T16:45:19Z",
-      "title": "perf(home): reduce offscreen rendering and curate projects",
-      "summary": "perf(home): reduce offscreen rendering and curate projects",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757"
     }
   ]
 }
