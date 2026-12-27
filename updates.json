@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-27T13:16:53.864Z",
+  "generatedAt": "2026-12-27T13:35:00.668Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "7a5ada98b59176f3e50d05b3a2a513a42a6872ff",
+      "shortSha": "7a5ada9",
+      "date": "2026-12-27T13:34:44Z",
+      "title": "Fix ProfilePage mainEntity structured data",
+      "summary": "Fix ProfilePage mainEntity structured data",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff"
+    },
     {
       "sha": "a502bf154b732228cfc899d6216f13d2182e4b86",
       "shortSha": "a502bf1",
@@ -97,14 +105,6 @@
       "title": "perf(home): reduce offscreen rendering and curate projects",
       "summary": "perf(home): reduce offscreen rendering and curate projects",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757"
-    },
-    {
-      "sha": "84bc0fd9566f316ba4a5a9f214f1d663354e846a",
-      "shortSha": "84bc0fd",
-      "date": "2026-12-21T16:40:31Z",
-      "title": "seo(portfolio): clean URLs and self-hosted social assets",
-      "summary": "seo(portfolio): clean URLs and self-hosted social assets",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a"
     }
   ]
 }

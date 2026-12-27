@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 27 Dec 2026 13:16:53 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 13:35:00 GMT</lastBuildDate>
+    <item>
+  <title>Fix ProfilePage mainEntity structured data</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff</guid>
+  <pubDate>Sun, 27 Dec 2026 13:34:44 GMT</pubDate>
+  <description>Fix ProfilePage mainEntity structured data</description>
+</item>
     <item>
   <title>Test safe diagnostics for Apps Script HTML responses</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a502bf154b732228cfc899d6216f13d2182e4b86</link>
@@ -88,12 +95,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/01590611df8a7f61555ff7e241d74d5cc2761757</guid>
   <pubDate>Mon, 21 Dec 2026 16:45:19 GMT</pubDate>
   <description>perf(home): reduce offscreen rendering and curate projects</description>
-</item>
-    <item>
-  <title>seo(portfolio): clean URLs and self-hosted social assets</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/84bc0fd9566f316ba4a5a9f214f1d663354e846a</guid>
-  <pubDate>Mon, 21 Dec 2026 16:40:31 GMT</pubDate>
-  <description>seo(portfolio): clean URLs and self-hosted social assets</description>
 </item>
 </channel></rss>
