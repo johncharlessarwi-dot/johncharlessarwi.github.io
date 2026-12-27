@@ -183,25 +183,28 @@
 <section class="section wrap github-stage national-stage" id="github-standing" data-ranking-scope="tanzania" data-ranking-source="https://committed.top/tanzania/commits" data-github-profile="https://github.com/johncharlessarwi-dot" aria-labelledby="github-standing-title">
   <div class="github-stage-glow" aria-hidden="true"></div>
   <div class="github-stage-head">
-    <div><label>🇹🇿 TANZANIA / NATIONAL GITHUB RANKING</label><h2 id="github-standing-title">Built in Tanzania.<br><em>Ranked nationally.</em></h2><p>My position among active GitHub committers across Tanzania — measured across developers, not contributors to one repository.</p></div>
+    <div><label>🇹🇿 TANZANIA / NATIONAL GITHUB RANKING</label><h2 id="github-standing-title">Built in Tanzania.<br><em>Ranked nationally.</em></h2><p>My verified position among GitHub committers across Tanzania, based on the rolling 12-month public commits leaderboard.</p></div>
     <a class="github-profile-link" href="https://committed.top/tanzania/commits" target="_blank" rel="noopener noreferrer">View national leaderboard ↗</a>
   </div>
   <div class="national-rank-layout">
-    <article class="national-rank-card">
-      <div class="national-rank-top"><span>🇹🇿 TANZANIA · PUBLIC COMMITS</span><span class="national-live-tag"><i></i> SOURCE VERIFIED</span></div>
-      <div class="national-rank-value"><span>#</span><strong>15</strong></div>
-      <h3>Top 15 GitHub Committers in Tanzania</h3>
+    <article class="national-rank-card" aria-live="polite" aria-busy="true">
+      <div class="national-rank-top"><span>🇹🇿 TANZANIA · PUBLIC COMMITS</span><span class="national-live-tag"><i></i> SYNCING SOURCE</span></div>
+      <div class="national-rank-value"><span>#</span><strong data-national-commits-rank>—</strong></div>
+      <h3 data-national-rank-title>Loading verified Tanzania position…</h3>
       <p class="national-rank-user">John Charles <a href="https://github.com/johncharlessarwi-dot" target="_blank" rel="noopener noreferrer">@johncharlessarwi-dot ↗</a></p>
-      <div class="national-rank-stats"><div><strong>334</strong><small>DEVELOPERS RANKED</small></div><div><strong>12 MO</strong><small>ROLLING PERIOD</small></div><div><strong>20 DEC</strong><small>2026 SNAPSHOT</small></div></div>
-      <a class="national-source-button" href="https://committed.top/tanzania/commits" target="_blank" rel="noopener noreferrer">VERIFY MY NATIONAL POSITION <b>↗</b></a>
+      <div class="national-rank-stats">
+        <div><strong>12 MO</strong><small>ROLLING WINDOW</small></div>
+        <div><strong data-national-updated>—</strong><small>SOURCE UPDATED</small></div>
+        <div><strong>AUTO</strong><small>POSITION SYNC</small></div>
+      </div>
+      <a class="national-source-button" href="https://committed.top/dev/johncharlessarwi-dot" target="_blank" rel="noopener noreferrer">VERIFY MY SOURCE PROFILE <b>↗</b></a>
     </article>
     <div class="national-top-list">
-      <div class="national-list-head"><div><span>THE NATIONAL FIELD</span><h3>Leading committers</h3></div><span>TOP 3</span></div>
-      <article class="national-person"><span class="national-person-rank">01</span><div><strong>Nyanda Freddy</strong><small>@nyandajr</small></div><b>103,000 <small>commits</small></b></article>
-      <article class="national-person"><span class="national-person-rank">02</span><div><strong>Ebrahim Tayabali</strong><small>@ebrahimHakimuddin</small></div><b>54,890 <small>commits</small></b></article>
-      <article class="national-person"><span class="national-person-rank">03</span><div><strong>ajmaljs</strong><small>@Ajmalleonard</small></div><b>24,909 <small>commits</small></b></article>
-      <div class="national-you-row"><span>15</span><div><strong>John Charles · YOU</strong><small>@johncharlessarwi-dot</small></div><a href="https://committed.top/tanzania/commits" target="_blank" rel="noopener noreferrer">VIEW ↗</a></div>
-      <p class="national-data-note">Source: committed.top · GitHub public API · rolling 12 months. The source ranks accounts listing Tanzania as their GitHub location and requires at least 7 followers. Rankings update over time.</p>
+      <div class="national-list-head"><div><span>MY TANZANIA PLACEMENTS</span><h3>Other national rankings</h3></div><span>12 MONTHS</span></div>
+      <article class="national-person" data-national-metric="score"><span class="national-person-rank">#—</span><div><strong>Overall score</strong><small>Balanced ranking</small></div><b>—</b></article>
+      <article class="national-person" data-national-metric="merged"><span class="national-person-rank">#—</span><div><strong>Merged pull requests</strong><small>Accepted contributions</small></div><b>—</b></article>
+      <article class="national-person" data-national-metric="reviews"><span class="national-person-rank">#—</span><div><strong>Code reviews</strong><small>Review activity</small></div><b>—</b></article>
+      <p class="national-data-note" data-ranking-updated>Ranking data is being requested from the public source. No position is shown until it is verified.</p>
     </div>
   </div>
   <div class="github-proof-strip"><div><span class="proof-icon">🇹🇿</span><strong>National ranking</strong><small>Compared across Tanzania</small></div><div><span class="proof-icon">↗</span><strong>Source-backed</strong><small>Public GitHub activity</small></div><div><span class="proof-icon">✳</span><strong>Rolling 12 months</strong><small>Not a single-repository count</small></div></div>
@@ -303,5 +306,76 @@
    const link=make("a","","Inspect commit ↗");link.href=safeUrl(item.url);link.target="_blank";link.rel="noopener noreferrer";card.append(link);root.append(card);
   });
  }).catch(()=>{root.setAttribute("aria-busy","false");root.replaceChildren(make("p","home-updates-empty","The latest feed is temporarily unavailable. Visit the complete build log for updates."))});
+})();
+</script><script>
+(function () {
+  const section = document.getElementById("github-standing");
+  if (!section) return;
+
+  const rankValue = section.querySelector("[data-national-commits-rank]");
+  const rankTitle = section.querySelector("[data-national-rank-title]");
+  const updatedValue = section.querySelector("[data-national-updated]");
+  const updatedNote = section.querySelector("[data-ranking-updated]");
+  const card = section.querySelector(".national-rank-card");
+  const status = section.querySelector(".national-live-tag");
+  const sourceProfile = "https://committed.top/dev/johncharlessarwi-dot";
+  const numberFormat = new Intl.NumberFormat("en-US");
+  const dateFormat = new Intl.DateTimeFormat("en-TZ", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Dar_es_Salaam"
+  });
+
+  function setMetric(key, rank) {
+    const row = section.querySelector('[data-national-metric="' + key + '"]');
+    if (!row) return;
+    row.querySelector(".national-person-rank").textContent = "#" + numberFormat.format(rank);
+    row.querySelector("b").textContent = "#" + numberFormat.format(rank);
+  }
+
+  async function refreshRanking() {
+    try {
+      const response = await fetch("/api/national-ranking", {
+        method: "GET",
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(10000)
+      });
+      if (!response.ok) throw new Error("The ranking source is temporarily unavailable.");
+      const data = await response.json();
+      if (data.login !== "johncharlessarwi-dot" || data.country !== "Tanzania" ||
+          data.metric !== "commits" || !Number.isInteger(data.rank) || data.rank < 1 ||
+          !data.ranks || !Number.isInteger(data.ranks.score) ||
+          !Number.isInteger(data.ranks.merged) || !Number.isInteger(data.ranks.reviews) ||
+          !data.updatedAt || Number.isNaN(Date.parse(data.updatedAt))) {
+        throw new Error("The source returned incomplete ranking data.");
+      }
+
+      const updated = new Date(data.updatedAt);
+      rankValue.textContent = numberFormat.format(data.rank);
+      rankTitle.textContent = "Ranked #" + numberFormat.format(data.rank) + " among Tanzania GitHub committers";
+      updatedValue.textContent = dateFormat.format(updated);
+      setMetric("score", data.ranks.score);
+      setMetric("merged", data.ranks.merged);
+      setMetric("reviews", data.ranks.reviews);
+      updatedNote.textContent = "Verified from committed.top · " + dateFormat.format(updated) +
+        " · rolling 12 months · commits-only position. The source refreshes its GitHub data periodically.";
+      status.lastChild.textContent = " SOURCE SYNCED";
+      card.setAttribute("aria-busy", "false");
+      card.dataset.rankingState = "verified";
+    } catch (error) {
+      status.lastChild.textContent = " SOURCE UNAVAILABLE";
+      updatedNote.textContent = "Could not verify a fresh Tanzania ranking right now. The position is intentionally left blank rather than showing an outdated or guessed number. " +
+        "Check the source profile directly: " + sourceProfile;
+      card.setAttribute("aria-busy", "false");
+      card.dataset.rankingState = "unavailable";
+    }
+  }
+
+  refreshRanking();
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") refreshRanking();
+  }, 6 * 60 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && card.dataset.rankingState !== "verified") refreshRanking();
+  });
 })();
 </script><script src="./navigation.js" defer></script><script src="./app.js" defer></script><script src="./analytics.js" defer></script><noscript><div class="noscript-fallback">JavaScript is disabled. <a href="https://github.com/johncharlessarwi-dot?tab=repositories">Browse my public repositories on GitHub</a> and <a href="/projects">view selected projects</a>.</div></noscript><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script></body></html>
