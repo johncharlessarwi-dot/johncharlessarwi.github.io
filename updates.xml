@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Sun, 27 Dec 2026 13:47:56 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 14:15:29 GMT</lastBuildDate>
+    <item>
+  <title>fix(seo): correct ProfilePage mainEntity schema</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/d590ef9a5d41e01aa2c9efd7cf7cc66b3f1535ed</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/d590ef9a5d41e01aa2c9efd7cf7cc66b3f1535ed</guid>
+  <pubDate>Mon, 28 Dec 2026 14:15:16 GMT</pubDate>
+  <description>fix(seo): correct ProfilePage mainEntity schema</description>
+</item>
     <item>
   <title>Fix Tanzania GitHub ranking with verified dynamic position (#51)</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/33f4379ec869708f85956af2e2af6f0757e03f9d</link>
@@ -88,12 +95,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659</guid>
   <pubDate>Wed, 23 Dec 2026 06:51:34 GMT</pubDate>
   <description>a11y(portfolio): improve mobile navigation keyboard focus</description>
-</item>
-    <item>
-  <title>test(a11y): strengthen navigation and zoom coverage</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/253e419b948698c57f7f79f9804bf2481379d95d</guid>
-  <pubDate>Mon, 21 Dec 2026 16:50:33 GMT</pubDate>
-  <description>test(a11y): strengthen navigation and zoom coverage</description>
 </item>
 </channel></rss>
