@@ -78,7 +78,7 @@ test("touch controls and keyboard focus indicators meet the site-wide minimum", 
   assert.match(css, /nav a,#menu,button,\.primary,\.secondary,\.case-study-links a\{min-height:44px\}/);
   assert.match(css, /:focus-visible/);
   const resume = fs.readFileSync(path.join(root, "resume.html"), "utf8");
-  assert.match(resume, /color:#556274/);
+  assert.match(resume, /color:#526176/);
   assert.match(resume, /\.contact a\{display:inline-flex;align-items:center;min-height:44px/);
 });
 
