@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:39:54.878Z",
+  "generatedAt": "2026-12-29T15:00:43.103Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
     {
@@ -97,14 +97,6 @@
       "title": "security(portfolio): strengthen CSP and privacy controls",
       "summary": "security(portfolio): strengthen CSP and privacy controls",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d"
-    },
-    {
-      "sha": "3003380754da525645a6468f97388d1a7f45c659",
-      "shortSha": "3003380",
-      "date": "2026-12-23T06:51:34Z",
-      "title": "a11y(portfolio): improve mobile navigation keyboard focus",
-      "summary": "a11y(portfolio): improve mobile navigation keyboard focus",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659"
     }
   ]
 }

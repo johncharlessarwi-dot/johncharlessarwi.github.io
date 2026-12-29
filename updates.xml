@@ -4,7 +4,7 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Mon, 28 Dec 2026 16:39:54 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 15:00:43 GMT</lastBuildDate>
     <item>
   <title>fix(seo): correct ProfilePage mainEntity schema</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/d590ef9a5d41e01aa2c9efd7cf7cc66b3f1535ed</link>
@@ -88,12 +88,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d</guid>
   <pubDate>Wed, 23 Dec 2026 06:55:47 GMT</pubDate>
   <description>security(portfolio): strengthen CSP and privacy controls</description>
-</item>
-    <item>
-  <title>a11y(portfolio): improve mobile navigation keyboard focus</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3003380754da525645a6468f97388d1a7f45c659</guid>
-  <pubDate>Wed, 23 Dec 2026 06:51:34 GMT</pubDate>
-  <description>a11y(portfolio): improve mobile navigation keyboard focus</description>
 </item>
 </channel></rss>
