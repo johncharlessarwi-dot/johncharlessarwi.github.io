@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-29T15:00:43.103Z",
+  "generatedAt": "2026-12-30T09:12:26.982Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "b5c1e231a178f2b4c1700c93449c7951be4559c1",
+      "shortSha": "b5c1e23",
+      "date": "2026-12-30T09:12:13Z",
+      "title": "feat(ui): add seasonal Santa accents to app icons (#57)",
+      "summary": "feat(ui): add seasonal Santa accents to app icons (#57)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b5c1e231a178f2b4c1700c93449c7951be4559c1"
+    },
     {
       "sha": "d590ef9a5d41e01aa2c9efd7cf7cc66b3f1535ed",
       "shortSha": "d590ef9",
@@ -89,14 +97,6 @@
       "title": "feat(contact): add private enquiry storage and rate limiting",
       "summary": "feat(contact): add private enquiry storage and rate limiting",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392"
-    },
-    {
-      "sha": "8c7a4009743271ca2c43825f1ae83a0193ee695d",
-      "shortSha": "8c7a400",
-      "date": "2026-12-23T06:55:47Z",
-      "title": "security(portfolio): strengthen CSP and privacy controls",
-      "summary": "security(portfolio): strengthen CSP and privacy controls",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d"
     }
   ]
 }

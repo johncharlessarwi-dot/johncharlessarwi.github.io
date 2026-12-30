@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Tue, 29 Dec 2026 15:00:43 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 09:12:26 GMT</lastBuildDate>
+    <item>
+  <title>feat(ui): add seasonal Santa accents to app icons (#57)</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b5c1e231a178f2b4c1700c93449c7951be4559c1</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b5c1e231a178f2b4c1700c93449c7951be4559c1</guid>
+  <pubDate>Wed, 30 Dec 2026 09:12:13 GMT</pubDate>
+  <description>feat(ui): add seasonal Santa accents to app icons (#57)</description>
+</item>
     <item>
   <title>fix(seo): correct ProfilePage mainEntity schema</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/d590ef9a5d41e01aa2c9efd7cf7cc66b3f1535ed</link>
@@ -81,12 +88,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392</guid>
   <pubDate>Wed, 23 Dec 2026 07:00:28 GMT</pubDate>
   <description>feat(contact): add private enquiry storage and rate limiting</description>
-</item>
-    <item>
-  <title>security(portfolio): strengthen CSP and privacy controls</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/8c7a4009743271ca2c43825f1ae83a0193ee695d</guid>
-  <pubDate>Wed, 23 Dec 2026 06:55:47 GMT</pubDate>
-  <description>security(portfolio): strengthen CSP and privacy controls</description>
 </item>
 </channel></rss>
