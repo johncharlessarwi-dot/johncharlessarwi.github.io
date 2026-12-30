@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T10:42:37.796Z",
+  "generatedAt": "2026-12-30T14:19:56.848Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
     {
@@ -137,14 +137,6 @@
       "title": "Add safe diagnostics for project email webhook failures",
       "summary": "Add safe diagnostics for project email webhook failures",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3afe06fca035f7635938a28ef0642e13ea3026a2"
-    },
-    {
-      "sha": "39b0f425457175460b33e66de9a4bbaf9dfe58f0",
-      "shortSha": "39b0f42",
-      "date": "2026-12-25T17:05:37Z",
-      "title": "docs(readme): make owner avatar circular",
-      "summary": "docs(readme): make owner avatar circular",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0"
     }
   ]
 }

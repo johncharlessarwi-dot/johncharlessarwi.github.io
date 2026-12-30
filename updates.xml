@@ -4,7 +4,7 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 30 Dec 2026 10:42:37 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 14:19:56 GMT</lastBuildDate>
     <item>
   <title>test(seo): verify sitemap canonical integrity</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/330f017f32500a88516cc9fa0468d7beee25ef42</link>
@@ -123,12 +123,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3afe06fca035f7635938a28ef0642e13ea3026a2</guid>
   <pubDate>Wed, 23 Dec 2026 13:53:58 GMT</pubDate>
   <description>Add safe diagnostics for project email webhook failures</description>
-</item>
-    <item>
-  <title>docs(readme): make owner avatar circular</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0</guid>
-  <pubDate>Fri, 25 Dec 2026 17:05:37 GMT</pubDate>
-  <description>docs(readme): make owner avatar circular</description>
 </item>
 </channel></rss>
