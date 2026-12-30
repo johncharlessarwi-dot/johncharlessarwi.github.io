@@ -4,7 +4,14 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 30 Dec 2026 10:01:26 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 10:10:24 GMT</lastBuildDate>
+    <item>
+  <title>fix(ui): refine the favicon into a clear Santa hat (#58)</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/24947f791af39ddb2bf826efe937ffb3e0859b87</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/24947f791af39ddb2bf826efe937ffb3e0859b87</guid>
+  <pubDate>Wed, 30 Dec 2026 10:10:13 GMT</pubDate>
+  <description>fix(ui): refine the favicon into a clear Santa hat (#58)</description>
+</item>
     <item>
   <title>test(a11y): align resume muted-color assertion with current stylesheet</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/da30e99476b6877116bea7b8f76e80ba3c8f8181</link>
@@ -109,12 +116,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb</guid>
   <pubDate>Fri, 25 Dec 2026 16:54:44 GMT</pubDate>
   <description>docs: add owner profile photo to README (#49)</description>
-</item>
-    <item>
-  <title>docs: refresh README and remove profile photo (#48)</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</guid>
-  <pubDate>Thu, 24 Dec 2026 19:14:13 GMT</pubDate>
-  <description>docs: refresh README and remove profile photo (#48)</description>
 </item>
 </channel></rss>

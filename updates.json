@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-30T10:01:26.153Z",
+  "generatedAt": "2026-12-30T10:10:24.597Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "24947f791af39ddb2bf826efe937ffb3e0859b87",
+      "shortSha": "24947f7",
+      "date": "2026-12-30T10:10:13Z",
+      "title": "fix(ui): refine the favicon into a clear Santa hat (#58)",
+      "summary": "fix(ui): refine the favicon into a clear Santa hat (#58)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/24947f791af39ddb2bf826efe937ffb3e0859b87"
+    },
     {
       "sha": "da30e99476b6877116bea7b8f76e80ba3c8f8181",
       "shortSha": "da30e99",
@@ -121,14 +129,6 @@
       "title": "docs: add owner profile photo to README (#49)",
       "summary": "docs: add owner profile photo to README (#49)",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb"
-    },
-    {
-      "sha": "54e69b41b7a41c38181d9ebe9abf645697143b19",
-      "shortSha": "54e69b4",
-      "date": "2026-12-24T19:14:13Z",
-      "title": "docs: refresh README and remove profile photo (#48)",
-      "summary": "docs: refresh README and remove profile photo (#48)",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19"
     }
   ]
 }
