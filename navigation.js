@@ -121,4 +121,8 @@
   }, { rootMargin: "0px 0px -36px 0px", threshold: 0.08 });
 
   revealItems.forEach(item => observer.observe(item));
+  const christmasScript = document.createElement("script");
+  christmasScript.src = "/christmas-theme/christmas-theme.js";
+  christmasScript.defer = true;
+  document.body.appendChild(christmasScript);
 })();
