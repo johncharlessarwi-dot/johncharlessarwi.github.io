@@ -4,4 +4,4 @@
 <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="#f2bd45" stroke-width="2.5"/>
 <path d="M18 18h11v19c0 7-4 11-12 11-3 0-6-1-8-2l4-8c1 1 2 1 4 1 1 0 1-1 1-2z" fill="#08cfe8"/>
 <path d="M40 18c-7 0-11 4-11 9 0 5 3 7 9 9l3 1c2 1 3 2 3 3 0 2-2 3-5 3-3 0-6-1-9-3l-4 8c4 3 9 4 14 4 8 0 13-4 13-10 0-5-3-8-9-10l-4-1c-2-1-3-1-3-2 0-1 1-2 4-2 2 0 5 1 7 2l4-8c-3-2-7-3-12-3z" fill="url(#g)"/>
-<path d="M7 18 17 5l12 2 8-3 9 7-2 8-9-3-9 2-7-1z" fill="#e53935" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="8" r="3" fill="#fff"/></svg>
+<path d="M8 24C11 12 22 5 34 5c-1 8 5 14 16 18l4 6H9Z" fill="#e53935" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 25h47c4 0 5 8 0 8H10c-5 0-6-8-2-8Z" fill="#fff"/><circle cx="34" cy="6" r="5" fill="#fff"/></svg>
