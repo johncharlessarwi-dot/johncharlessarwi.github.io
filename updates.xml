@@ -4,7 +4,56 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 30 Dec 2026 09:12:26 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 10:01:26 GMT</lastBuildDate>
+    <item>
+  <title>test(a11y): align resume muted-color assertion with current stylesheet</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/da30e99476b6877116bea7b8f76e80ba3c8f8181</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/da30e99476b6877116bea7b8f76e80ba3c8f8181</guid>
+  <pubDate>Tue, 29 Dec 2026 05:06:13 GMT</pubDate>
+  <description>test(a11y): align resume muted-color assertion with current stylesheet</description>
+</item>
+    <item>
+  <title>fix(resume): remove escaped newline from stylesheet</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/63664ac0b5295bdbdb98e885bcd3447ef49bdc77</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/63664ac0b5295bdbdb98e885bcd3447ef49bdc77</guid>
+  <pubDate>Mon, 28 Dec 2026 05:09:00 GMT</pubDate>
+  <description>fix(resume): remove escaped newline from stylesheet</description>
+</item>
+    <item>
+  <title>Keep web legal metadata outside printable resume</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/5438e794784babe894b31bc7e9ab0f956de40f47</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/5438e794784babe894b31bc7e9ab0f956de40f47</guid>
+  <pubDate>Sun, 27 Dec 2026 14:07:20 GMT</pubDate>
+  <description>Keep web legal metadata outside printable resume</description>
+</item>
+    <item>
+  <title>Rewrite resume with verified projects and clean layout</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fefcb08f1d7f2daac0a8bb267431f40c390274ef</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fefcb08f1d7f2daac0a8bb267431f40c390274ef</guid>
+  <pubDate>Sun, 27 Dec 2026 14:04:10 GMT</pubDate>
+  <description>Rewrite resume with verified projects and clean layout</description>
+</item>
+    <item>
+  <title>Align resume metadata with site description limits</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/13fc6dac924a9dbdfc97b6efc55a0b59b3bf5ddd</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/13fc6dac924a9dbdfc97b6efc55a0b59b3bf5ddd</guid>
+  <pubDate>Sun, 27 Dec 2026 13:52:18 GMT</pubDate>
+  <description>Align resume metadata with site description limits</description>
+</item>
+    <item>
+  <title>Refresh downloadable CV to match stronger resume content</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7c34ec10939103b75b466bebf065c50d821aca00</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7c34ec10939103b75b466bebf065c50d821aca00</guid>
+  <pubDate>Sun, 27 Dec 2026 13:51:13 GMT</pubDate>
+  <description>Refresh downloadable CV to match stronger resume content</description>
+</item>
+    <item>
+  <title>Strengthen resume content for software engineering roles</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/11643d85ce9710d12c8c9a9a1be6035121293194</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/11643d85ce9710d12c8c9a9a1be6035121293194</guid>
+  <pubDate>Sun, 27 Dec 2026 13:49:19 GMT</pubDate>
+  <description>Strengthen resume content for software engineering roles</description>
+</item>
     <item>
   <title>feat(ui): add seasonal Santa accents to app icons (#57)</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/b5c1e231a178f2b4c1700c93449c7951be4559c1</link>
@@ -67,26 +116,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19</guid>
   <pubDate>Thu, 24 Dec 2026 19:14:13 GMT</pubDate>
   <description>docs: refresh README and remove profile photo (#48)</description>
-</item>
-    <item>
-  <title>fix(resume): align CV stack and add downloadable PDF</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad</guid>
-  <pubDate>Wed, 23 Dec 2026 07:09:44 GMT</pubDate>
-  <description>fix(resume): align CV stack and add downloadable PDF</description>
-</item>
-    <item>
-  <title>feat(projects): add PHARMAFLOW WPMS case study</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162</guid>
-  <pubDate>Wed, 23 Dec 2026 07:05:09 GMT</pubDate>
-  <description>feat(projects): add PHARMAFLOW WPMS case study</description>
-</item>
-    <item>
-  <title>feat(contact): add private enquiry storage and rate limiting</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392</guid>
-  <pubDate>Wed, 23 Dec 2026 07:00:28 GMT</pubDate>
-  <description>feat(contact): add private enquiry storage and rate limiting</description>
 </item>
 </channel></rss>

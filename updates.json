@@ -1,7 +1,63 @@
 {
-  "generatedAt": "2026-12-30T09:12:26.982Z",
+  "generatedAt": "2026-12-30T10:01:26.153Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "da30e99476b6877116bea7b8f76e80ba3c8f8181",
+      "shortSha": "da30e99",
+      "date": "2026-12-29T05:06:13Z",
+      "title": "test(a11y): align resume muted-color assertion with current stylesheet",
+      "summary": "test(a11y): align resume muted-color assertion with current stylesheet",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/da30e99476b6877116bea7b8f76e80ba3c8f8181"
+    },
+    {
+      "sha": "63664ac0b5295bdbdb98e885bcd3447ef49bdc77",
+      "shortSha": "63664ac",
+      "date": "2026-12-28T05:09:00Z",
+      "title": "fix(resume): remove escaped newline from stylesheet",
+      "summary": "fix(resume): remove escaped newline from stylesheet",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/63664ac0b5295bdbdb98e885bcd3447ef49bdc77"
+    },
+    {
+      "sha": "5438e794784babe894b31bc7e9ab0f956de40f47",
+      "shortSha": "5438e79",
+      "date": "2026-12-27T14:07:20Z",
+      "title": "Keep web legal metadata outside printable resume",
+      "summary": "Keep web legal metadata outside printable resume",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/5438e794784babe894b31bc7e9ab0f956de40f47"
+    },
+    {
+      "sha": "fefcb08f1d7f2daac0a8bb267431f40c390274ef",
+      "shortSha": "fefcb08",
+      "date": "2026-12-27T14:04:10Z",
+      "title": "Rewrite resume with verified projects and clean layout",
+      "summary": "Rewrite resume with verified projects and clean layout",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/fefcb08f1d7f2daac0a8bb267431f40c390274ef"
+    },
+    {
+      "sha": "13fc6dac924a9dbdfc97b6efc55a0b59b3bf5ddd",
+      "shortSha": "13fc6da",
+      "date": "2026-12-27T13:52:18Z",
+      "title": "Align resume metadata with site description limits",
+      "summary": "Align resume metadata with site description limits",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/13fc6dac924a9dbdfc97b6efc55a0b59b3bf5ddd"
+    },
+    {
+      "sha": "7c34ec10939103b75b466bebf065c50d821aca00",
+      "shortSha": "7c34ec1",
+      "date": "2026-12-27T13:51:13Z",
+      "title": "Refresh downloadable CV to match stronger resume content",
+      "summary": "Refresh downloadable CV to match stronger resume content",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7c34ec10939103b75b466bebf065c50d821aca00"
+    },
+    {
+      "sha": "11643d85ce9710d12c8c9a9a1be6035121293194",
+      "shortSha": "11643d8",
+      "date": "2026-12-27T13:49:19Z",
+      "title": "Strengthen resume content for software engineering roles",
+      "summary": "Strengthen resume content for software engineering roles",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/11643d85ce9710d12c8c9a9a1be6035121293194"
+    },
     {
       "sha": "b5c1e231a178f2b4c1700c93449c7951be4559c1",
       "shortSha": "b5c1e23",
@@ -73,30 +129,6 @@
       "title": "docs: refresh README and remove profile photo (#48)",
       "summary": "docs: refresh README and remove profile photo (#48)",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/54e69b41b7a41c38181d9ebe9abf645697143b19"
-    },
-    {
-      "sha": "0142baf6b6a4550dc06606e501bddad1ddc20dad",
-      "shortSha": "0142baf",
-      "date": "2026-12-23T07:09:44Z",
-      "title": "fix(resume): align CV stack and add downloadable PDF",
-      "summary": "fix(resume): align CV stack and add downloadable PDF",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/0142baf6b6a4550dc06606e501bddad1ddc20dad"
-    },
-    {
-      "sha": "e5576af4d3535c099739205893ccadb02eae6162",
-      "shortSha": "e5576af",
-      "date": "2026-12-23T07:05:09Z",
-      "title": "feat(projects): add PHARMAFLOW WPMS case study",
-      "summary": "feat(projects): add PHARMAFLOW WPMS case study",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/e5576af4d3535c099739205893ccadb02eae6162"
-    },
-    {
-      "sha": "316f13cf7b9d53adf5c9861de062af258be0f392",
-      "shortSha": "316f13c",
-      "date": "2026-12-23T07:00:28Z",
-      "title": "feat(contact): add private enquiry storage and rate limiting",
-      "summary": "feat(contact): add private enquiry storage and rate limiting",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/316f13cf7b9d53adf5c9861de062af258be0f392"
     }
   ]
 }
