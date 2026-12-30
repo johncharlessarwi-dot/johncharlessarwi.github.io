@@ -4,7 +4,28 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Wed, 30 Dec 2026 10:10:24 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 10:42:37 GMT</lastBuildDate>
+    <item>
+  <title>test(seo): verify sitemap canonical integrity</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/330f017f32500a88516cc9fa0468d7beee25ef42</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/330f017f32500a88516cc9fa0468d7beee25ef42</guid>
+  <pubDate>Mon, 28 Dec 2026 14:22:44 GMT</pubDate>
+  <description>test(seo): verify sitemap canonical integrity</description>
+</item>
+    <item>
+  <title>test(seo): guard ProfilePage Person schema integrity</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/78950f37aa92d1e1c3c576fc7ef1905b0129a086</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/78950f37aa92d1e1c3c576fc7ef1905b0129a086</guid>
+  <pubDate>Mon, 28 Dec 2026 14:19:34 GMT</pubDate>
+  <description>test(seo): guard ProfilePage Person schema integrity</description>
+</item>
+    <item>
+  <title>fix(seo): remove duplicate Open Graph locale</title>
+  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/738595b0ad3320c68216d943fb608d0a644ba373</link>
+  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/738595b0ad3320c68216d943fb608d0a644ba373</guid>
+  <pubDate>Mon, 28 Dec 2026 14:19:23 GMT</pubDate>
+  <description>fix(seo): remove duplicate Open Graph locale</description>
+</item>
     <item>
   <title>fix(ui): refine the favicon into a clear Santa hat (#58)</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/24947f791af39ddb2bf826efe937ffb3e0859b87</link>
@@ -109,12 +130,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0</guid>
   <pubDate>Fri, 25 Dec 2026 17:05:37 GMT</pubDate>
   <description>docs(readme): make owner avatar circular</description>
-</item>
-    <item>
-  <title>docs: add owner profile photo to README (#49)</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb</guid>
-  <pubDate>Fri, 25 Dec 2026 16:54:44 GMT</pubDate>
-  <description>docs: add owner profile photo to README (#49)</description>
 </item>
 </channel></rss>

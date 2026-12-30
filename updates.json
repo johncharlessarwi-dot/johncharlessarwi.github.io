@@ -1,7 +1,31 @@
 {
-  "generatedAt": "2026-12-30T10:10:24.597Z",
+  "generatedAt": "2026-12-30T10:42:37.796Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "330f017f32500a88516cc9fa0468d7beee25ef42",
+      "shortSha": "330f017",
+      "date": "2026-12-28T14:22:44Z",
+      "title": "test(seo): verify sitemap canonical integrity",
+      "summary": "test(seo): verify sitemap canonical integrity",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/330f017f32500a88516cc9fa0468d7beee25ef42"
+    },
+    {
+      "sha": "78950f37aa92d1e1c3c576fc7ef1905b0129a086",
+      "shortSha": "78950f3",
+      "date": "2026-12-28T14:19:34Z",
+      "title": "test(seo): guard ProfilePage Person schema integrity",
+      "summary": "test(seo): guard ProfilePage Person schema integrity",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/78950f37aa92d1e1c3c576fc7ef1905b0129a086"
+    },
+    {
+      "sha": "738595b0ad3320c68216d943fb608d0a644ba373",
+      "shortSha": "738595b",
+      "date": "2026-12-28T14:19:23Z",
+      "title": "fix(seo): remove duplicate Open Graph locale",
+      "summary": "fix(seo): remove duplicate Open Graph locale",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/738595b0ad3320c68216d943fb608d0a644ba373"
+    },
     {
       "sha": "24947f791af39ddb2bf826efe937ffb3e0859b87",
       "shortSha": "24947f7",
@@ -121,14 +145,6 @@
       "title": "docs(readme): make owner avatar circular",
       "summary": "docs(readme): make owner avatar circular",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/39b0f425457175460b33e66de9a4bbaf9dfe58f0"
-    },
-    {
-      "sha": "a4537276e7539953cf327ded0b117344a8b0debb",
-      "shortSha": "a453727",
-      "date": "2026-12-25T16:54:44Z",
-      "title": "docs: add owner profile photo to README (#49)",
-      "summary": "docs: add owner profile photo to README (#49)",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a4537276e7539953cf327ded0b117344a8b0debb"
     }
   ]
 }
