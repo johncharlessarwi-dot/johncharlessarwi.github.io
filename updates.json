@@ -1,7 +1,15 @@
 {
-  "generatedAt": "2026-12-31T14:32:27.985Z",
+  "generatedAt": "2026-12-31T20:37:11.648Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "56c31a97ca87b8a72ceaef1a6b02e5b31c076b81",
+      "shortSha": "56c31a9",
+      "date": "2026-12-31T20:36:52Z",
+      "title": "docs(readme): add 2027 New Year GIF (#60)",
+      "summary": "docs(readme): add 2027 New Year GIF (#60)",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/56c31a97ca87b8a72ceaef1a6b02e5b31c076b81"
+    },
     {
       "sha": "2ae63837b677564c5fd96fa80e5025e4056f9af9",
       "shortSha": "2ae6383",
