@@ -1,7 +1,23 @@
 {
-  "generatedAt": "2026-12-30T14:19:56.848Z",
+  "generatedAt": "2026-12-31T05:27:09.788Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
+    {
+      "sha": "2ae63837b677564c5fd96fa80e5025e4056f9af9",
+      "shortSha": "2ae6383",
+      "date": "2026-12-30T18:35:02Z",
+      "title": "fix(ui): load Christmas theme across portfolio pages",
+      "summary": "fix(ui): load Christmas theme across portfolio pages",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/2ae63837b677564c5fd96fa80e5025e4056f9af9"
+    },
+    {
+      "sha": "1d4208fd865c370fd4b124180842a91f7ea4640c",
+      "shortSha": "1d4208f",
+      "date": "2026-12-30T18:23:32Z",
+      "title": "feat(ui): add removable animated Christmas decorations",
+      "summary": "feat(ui): add removable animated Christmas decorations",
+      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/1d4208fd865c370fd4b124180842a91f7ea4640c"
+    },
     {
       "sha": "330f017f32500a88516cc9fa0468d7beee25ef42",
       "shortSha": "330f017",
@@ -121,22 +137,6 @@
       "title": "Fix ProfilePage mainEntity structured data",
       "summary": "Fix ProfilePage mainEntity structured data",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff"
-    },
-    {
-      "sha": "a502bf154b732228cfc899d6216f13d2182e4b86",
-      "shortSha": "a502bf1",
-      "date": "2026-12-23T13:54:07Z",
-      "title": "Test safe diagnostics for Apps Script HTML responses",
-      "summary": "Test safe diagnostics for Apps Script HTML responses",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/a502bf154b732228cfc899d6216f13d2182e4b86"
-    },
-    {
-      "sha": "3afe06fca035f7635938a28ef0642e13ea3026a2",
-      "shortSha": "3afe06f",
-      "date": "2026-12-23T13:53:58Z",
-      "title": "Add safe diagnostics for project email webhook failures",
-      "summary": "Add safe diagnostics for project email webhook failures",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/3afe06fca035f7635938a28ef0642e13ea3026a2"
     }
   ]
 }
