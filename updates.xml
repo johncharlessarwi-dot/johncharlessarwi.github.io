@@ -4,7 +4,7 @@
   <link>https://john-charles-sarwi-portfolio.vercel.app/updates.html</link>
   <description>Verified public software engineering updates from John Charles Sarwi, based in Moshi, Kilimanjaro, Tanzania.</description>
   <language>en-TZ</language>
-  <lastBuildDate>Thu, 31 Dec 2026 20:37:11 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 14:57:50 GMT</lastBuildDate>
     <item>
   <title>docs(readme): add 2027 New Year GIF (#60)</title>
   <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/56c31a97ca87b8a72ceaef1a6b02e5b31c076b81</link>
@@ -123,12 +123,5 @@
   <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/33f4379ec869708f85956af2e2af6f0757e03f9d</guid>
   <pubDate>Sun, 27 Dec 2026 13:47:45 GMT</pubDate>
   <description>Fix Tanzania GitHub ranking with verified dynamic position (#51)</description>
-</item>
-    <item>
-  <title>Fix ProfilePage mainEntity structured data</title>
-  <link>https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff</link>
-  <guid isPermaLink="true">https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff</guid>
-  <pubDate>Sun, 27 Dec 2026 13:34:44 GMT</pubDate>
-  <description>Fix ProfilePage mainEntity structured data</description>
 </item>
 </channel></rss>

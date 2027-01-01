@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T20:37:11.648Z",
+  "generatedAt": "2027-01-01T14:57:50.630Z",
   "source": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io",
   "updates": [
     {
@@ -137,14 +137,6 @@
       "title": "Fix Tanzania GitHub ranking with verified dynamic position (#51)",
       "summary": "Fix Tanzania GitHub ranking with verified dynamic position (#51)",
       "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/33f4379ec869708f85956af2e2af6f0757e03f9d"
-    },
-    {
-      "sha": "7a5ada98b59176f3e50d05b3a2a513a42a6872ff",
-      "shortSha": "7a5ada9",
-      "date": "2026-12-27T13:34:44Z",
-      "title": "Fix ProfilePage mainEntity structured data",
-      "summary": "Fix ProfilePage mainEntity structured data",
-      "url": "https://github.com/johncharlessarwi-dot/johncharlessarwi.github.io/commit/7a5ada98b59176f3e50d05b3a2a513a42a6872ff"
     }
   ]
 }
